@@ -1,24 +1,24 @@
 # Matter Commons
 
-**Matter Commons is building an open-source (AGPL-3.0) AI hardware copilot whose 12-month goal is helping senior mechanical and electronics engineers in heavy and regulated industries generate manufacturing-ready enclosures and PCBs in one click—backed by traceable requirements, parametric CAD/KiCad outputs, automated fit and DFM checks, and human-gated purchasing and manufacturing handoff.**
+**Turn 8 weeks of industrial mechanical + PCB engineering into 10 minutes.**
+Matter Commons is building an open-source (AGPL-3.0) **AI hardware copilot** for **senior mechanical and electronics engineers in heavy and regulated industries** whose 12-month goal is generating **manufacturing-ready, editable enclosures and PCBs in one click**—complete with worst-case tolerance stackup checks, DFM/DFA and electrical/thermal gates, native FreeCAD/OpenSCAD and KiCad sources, and human-gated direct purchasing and fabrication handoff.
 
-> **Current state:** Pre-v0.1 repository scaffold and quest catalog; one-click generation (`MC-09`) is the 12-month goal, and v0.1 (`MC-01`..`MC-05`) is the planned end-to-end industrial environmental sensor proof.
+> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-06`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end.
 
 ![Matter Commons: aspirational vision reference, not a product screenshot](assets/vision-concept.png)
 
-## Status
+## Why this matters
 
-**Pre-v0.1 (Active build — Contributor-ready).**
-The repository is open for contributions ahead of v0.1, which proves the reference **industrial environmental sensor** end-to-end: specification, units/tolerances and design-lineage engine, parametric enclosure CAD adapter, KiCad board & BOM adapter, and automated board-to-case fit verification.
+Hardware teams still lose 6–14 weeks per revision to fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Matter Commons replaces that loop with one unified, traceable constraint graph that compiles directly into native FreeCAD/OpenSCAD and KiCad files and verifies fit, tolerances, DFM, and sourcing before a single chip is cut.
 
-- **Roadmap:** [ROADMAP.md](ROADMAP.md)
+- **12-Month Vision & Q1–Q4 Roadmap:** [ROADMAP.md](ROADMAP.md)
 - **Live progress:** [PROGRESS.md](PROGRESS.md)
-- **Pickable quests:** [tanduna/quests.json](tanduna/quests.json) and GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
+- **Pickable quests (Q1–Q4):** [tanduna/quests.json](tanduna/quests.json) and GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
 - **Owner-only blockers:** [BLOCKERS.md](BLOCKERS.md)
 
 ## Scope boundary
 
-- **In scope (Year 1):** Traceable parametric enclosures, KiCad PCB/BOM generation, automated board-to-case fit and DFM checks, one-click AI copilot synthesis, and direct purchasing/manufacturing integration (always gated by explicit human approval before spend).
+- **In scope (Year 1):** Unified MCAD/ECAD/BOM constraint graph, editable FreeCAD/OpenSCAD & KiCad generation, automated 3D fit/tolerance-stackup/DFM/electrical gates, one-click AI copilot synthesis, portable `.mcpack` archives, and direct purchasing & manufacturing integration (always gated by explicit human approval before any spend).
 - **Out of scope:** Regulated certification and safety-critical compliance signoff (e.g., UL, CE, FDA, ATEX, IEC 61508). Accredited labs and licensed engineers own formal certification.
 
 ## How to run
@@ -31,20 +31,20 @@ python3 -m venv .venv
 .venv/bin/pytest
 ```
 
-All PRs run automated checks via GitHub Actions (`.github/workflows/ci.yml`).
+All PRs run automated checks on GitHub Actions (`.github/workflows/ci.yml`, `ubuntu-latest`).
 
 ## How to contribute
 
-You can contribute either through **[Tanduna](https://tanduna.com/projects/matter-commons)** or directly via a **GitHub Pull Request**:
+Contribute via **[Tanduna](https://tanduna.com/projects/matter-commons)** or directly via a **GitHub Pull Request**:
 
-1. **Pick a quest:** Browse [Matter Commons on Tanduna](https://tanduna.com/projects/matter-commons), inspect [tanduna/quests.json](tanduna/quests.json), or pick an open GitHub issue labeled `quest` (start with `good first issue` if you are new).
-2. **Read the rules:** Review [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
-3. **Build test-first:** Create a focused branch, add a test that fails before your change and passes after, and keep changes inside the quest's declared `scope_paths`.
-4. **Submit a PR:** Open a GitHub PR referencing the quest ID (e.g. `MC-01`) with the exact test command output and acceptance-criteria evidence.
+1. **Pick a quest:** Browse [Matter Commons on Tanduna](https://tanduna.com/projects/matter-commons), inspect [tanduna/quests.json](tanduna/quests.json), or claim an open GitHub issue labeled `quest` (`good first issue` marks zero-prerequisite starter quests).
+2. **Read the rules:** Review [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md).
+3. **Build test-first:** Create a focused branch, add a failing test before your change and prove it passes after, and keep edits inside the quest's declared `scope_paths`.
+4. **Submit a PR:** Open a GitHub PR referencing the quest ID (e.g., `Refs #3 (MC-01)`) with exact test output and acceptance-criteria evidence.
 
-## Related open ecosystems
+## Open engineering foundations
 
-Matter Commons builds on and interoperates with established open engineering tools rather than replacing their geometry kernels or schematic editors:
+Matter Commons compiles to and interoperates with established open engineering tools rather than locking engineers into black-box geometry:
 
 - [FreeCAD](https://github.com/FreeCAD/FreeCAD) & [OpenSCAD](https://openscad.org/)
 - [KiCad](https://www.kicad.org/)

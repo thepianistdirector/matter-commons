@@ -1,6 +1,6 @@
 # Matter Commons: legacy planning task contracts (superseded)
 
-> **Superseded for new contributions:** Active quests (`MC-01`..`MC-10`) live in [`tanduna/quests.json`](tanduna/quests.json) and GitHub issues labeled `quest`. Keep this file only as historical reference for anyone holding an older saved `W*-T*` Tanduna revision until those revisions are re-synced via Tanduna MCP (see [`BLOCKERS.md`](BLOCKERS.md)).
+> **Superseded for new contributions:** Active quests (`MC-01`..`MC-12`) live in [`tanduna/quests.json`](tanduna/quests.json) and GitHub issues labeled `quest`. Keep this file only as historical reference for anyone holding an older saved `W*-T*` Tanduna revision until those revisions are re-synced via Tanduna MCP (see [`BLOCKERS.md`](BLOCKERS.md)).
 
 Twelve proposed work packages, with named waves and dependency order. None is completed by publishing this document. The linked Tanduna revision is the contribution authority; this repository records the maintainer's intended contract while Tanduna's structured requirement support is being updated.
 
