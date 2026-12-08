@@ -16,6 +16,9 @@ dev = [
   "pytest>=8.0",
 ]
 
+[project.scripts]
+matter-commons = "matter_commons.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

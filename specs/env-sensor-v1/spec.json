@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "id": "MC-ENV-01",
+    "name": "Industrial Environmental Sensor Reference",
+    "revision": "1.0.0",
+    "target_audience": "Senior mechanical and electronics engineers in heavy and regulated industries",
+    "regulated_certification_excluded": true,
+    "certification_boundary_note": "Excludes regulated certification and safety-critical compliance signoff (e.g., UL, CE, FDA, ATEX, IEC 61508). Accredited labs and licensed engineers own formal certification."
+  },
+  "operating_envelope": {
+    "ambient_temp_c": {"min": -20.0, "max": 70.0, "unit": "C"},
+    "ingress_target": "IP65 (requires physical PT-02 verification before claims)",
+    "supply_voltage_v": {"min": 18.0, "nominal": 24.0, "max": 30.0, "unit": "V"},
+    "max_power_w": {"max": 1.5, "unit": "W"},
+    "communications": "RS-485 Modbus RTU over M12-A 4-pin circular bulkhead connector"
+  },
+  "requirements": [
+    {
+      "id": "REQ-ENV-001",
+      "category": "mechanical",
+      "statement": "External enclosure envelope fits within 96.0 x 64.0 x 34.0 mm nominal CNC 6061-T6 aluminum housing.",
+      "status": "verified_check",
+      "check": {
+        "metric": "enclosure_outer_length",
+        "unit": "mm",
+        "nominal": 96.0,
+        "tolerance": 0.15,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-002",
+      "category": "mechanical",
+      "statement": "Enclosure wall thickness is at least 3.0 mm nominal for CNC rigidity and gasket compression.",
+      "status": "verified_check",
+      "check": {
+        "metric": "enclosure_wall_thickness",
+        "unit": "mm",
+        "min": 2.9,
+        "nominal": 3.0,
+        "tolerance": 0.1,
+        "verification_method": "automated_dfm_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-003",
+      "category": "mechanical",
+      "statement": "4-layer FR-4 PCB outline is 84.0 x 52.0 mm nominal with 1.6 mm thickness to leave >= 2.0 mm worst-case radial wall clearance.",
+      "status": "verified_check",
+      "check": {
+        "metric": "board_to_wall_clearance",
+        "unit": "mm",
+        "min": 2.0,
+        "nominal": 3.0,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-004",
+      "category": "mechanical",
+      "statement": "Four M3 mounting bosses and PCB Ø3.2 mm clearance holes align on a 74.0 x 44.0 mm pitch.",
+      "status": "verified_check",
+      "check": {
+        "metric": "mounting_hole_pitch_x",
+        "unit": "mm",
+        "nominal": 74.0,
+        "tolerance": 0.1,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-005",
+      "category": "interface",
+      "statement": "Left enclosure end-wall accommodates an M12-A 4-pin circular bulkhead cutout of Ø16.2 mm.",
+      "status": "verified_check",
+      "check": {
+        "metric": "m12_cutout_diameter",
+        "unit": "mm",
+        "nominal": 16.2,
+        "tolerance": 0.1,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-006",
+      "category": "electrical",
+      "statement": "Sensor operates from 18.0 to 30.0 VDC (24.0 VDC industrial rail nominal) with steady-state dissipation <= 1.5 W.",
+      "status": "verified_check",
+      "check": {
+        "metric": "steady_state_power",
+        "unit": "W",
+        "max": 1.5,
+        "verification_method": "automated_electrical_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-007",
+      "category": "environmental",
+      "statement": "Selected electronic components and enclosure seals are rated for -20 C to +70 C continuous ambient operation.",
+      "status": "verified_check",
+      "check": {
+        "metric": "ambient_temperature_max",
+        "unit": "C",
+        "min": -20.0,
+        "max": 70.0,
+        "verification_method": "automated_electrical_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-008",
+      "category": "interface",
+      "statement": "Sensor exposes isolated RS-485 Modbus RTU telemetry with +/-15 kV ESD transceiver protection.",
+      "status": "verified_check",
+      "check": {
+        "metric": "rs485_esd_rating",
+        "unit": "kV",
+        "min": 15.0,
+        "verification_method": "automated_electrical_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-009",
+      "category": "manufacturing",
+      "statement": "All PCB copper features maintain >= 0.5 mm clearance from board edges and M3 mounting hole pads.",
+      "status": "verified_check",
+      "check": {
+        "metric": "pcb_copper_edge_clearance",
+        "unit": "mm",
+        "min": 0.5,
+        "verification_method": "automated_dfm_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-010",
+      "category": "environmental",
+      "statement": "Conformal coating chemistry and hard-anodize thickness for corrosive chemical plant atmospheres.",
+      "status": "unresolved",
+      "unresolved_rationale": "Depends on site-specific chemical exposure profile; deploying engineers must select IPC-CC-830 coating class and MIL-A-8625 Type III finish prior to production release."
+    }
+  ],
+  "physical_tests_required": [
+    {
+      "id": "PT-01",
+      "name": "CMM/caliper dimensional inspection and board-to-enclosure assembly fit test",
+      "verifies": ["REQ-ENV-001", "REQ-ENV-002", "REQ-ENV-003", "REQ-ENV-004", "REQ-ENV-005"],
+      "status": "not_run",
+      "procedure": "Measure machined 6061-T6 enclosure cavity, boss pitch, wall thickness, and M12 cutout on first-article unit; verify 4x M3 fastener assembly without PCB bow."
+    },
+    {
+      "id": "PT-02",
+      "name": "IP65 dust and low-pressure water jet ingress verification",
+      "verifies": ["REQ-ENV-002", "REQ-ENV-005"],
+      "status": "not_run",
+      "procedure": "Perform IEC 60529 IP65 dust chamber and 6.3 mm nozzle spray test on gasketed prototype with mated M12 connector."
+    },
+    {
+      "id": "PT-03",
+      "name": "Thermal soak (-20 C to +70 C) and sensor accuracy verification",
+      "verifies": ["REQ-ENV-007"],
+      "status": "not_run",
+      "procedure": "Soak powered assembly at -20 C, +25 C, and +70 C for 4 hours each in calibrated environmental chamber; verify RS-485 readout drift within sensor datasheet limits."
+    },
+    {
+      "id": "PT-04",
+      "name": "24 VDC input range, reverse-polarity, and power dissipation bench test",
+      "verifies": ["REQ-ENV-006", "REQ-ENV-008"],
+      "status": "not_run",
+      "procedure": "Sweep bench supply from 18 VDC to 30 VDC, verify steady-state dissipation <= 1.5 W, and confirm RS-485 bus communication under nominal load."
+    }
+  ]
+}
