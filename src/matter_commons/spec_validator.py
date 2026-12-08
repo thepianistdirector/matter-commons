@@ -10,10 +10,10 @@ REGULATED_CLAIM_RE = re.compile(
     r"\b("
     r"iec\s*61508|"
     r"sil\s*[1-4]|"
-    r"ul\s+certif\w*|"
-    r"ce\s+certif\w*|"
-    r"fda\s+(approv\w*|clear\w*|certif\w*)|"
-    r"atex\s+certif\w*|"
+    r"ul[\s-]+(certif\w*|listed|recogni[sz]ed)|"
+    r"ce[\s-]+(certif\w*|marked)|"
+    r"fda[\s-]+(approv\w*|clear\w*|certif\w*)|"
+    r"atex[\s-]+(certif\w*|approv\w*)|"
     r"safety[- ]critical\s+(shutdown|control|signoff)|"
     r"certified\s+safety"
     r")\b",
@@ -144,7 +144,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                 )
 
             status = req.get("status")
-            if status not in VALID_REQ_STATUSES:
+            if not isinstance(status, str) or status not in VALID_REQ_STATUSES:
                 errors.append(
                     ValidationIssue(
                         "INVALID_REQ_STATUS",
@@ -173,6 +173,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                         or not metric.strip()
                         or not isinstance(unit, str)
                         or not unit.strip()
+                        or not isinstance(method, str)
                         or method not in VALID_VERIFICATION_METHODS
                         or not has_bound
                     ):
@@ -235,7 +236,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                         ValidationIssue("MISSING_PHYSICAL_TEST_FIELD", f"{prefix}.{key}", f"Missing non-empty {key}.")
                     )
             tstatus = test.get("status")
-            if tstatus not in VALID_TEST_STATUSES:
+            if not isinstance(tstatus, str) or tstatus not in VALID_TEST_STATUSES:
                 errors.append(
                     ValidationIssue(
                         "INVALID_PHYSICAL_TEST_STATUS",

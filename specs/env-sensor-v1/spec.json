@@ -8,10 +8,22 @@
     "certification_boundary_note": "Excludes regulated certification and safety-critical compliance signoff (e.g., UL, CE, FDA, ATEX, IEC 61508). Accredited labs and licensed engineers own formal certification."
   },
   "operating_envelope": {
-    "ambient_temp_c": {"min": -20.0, "max": 70.0, "unit": "C"},
+    "ambient_temp_c": {
+      "min": -20.0,
+      "max": 70.0,
+      "unit": "C"
+    },
     "ingress_target": "IP65 (requires physical PT-02 verification before claims)",
-    "supply_voltage_v": {"min": 18.0, "nominal": 24.0, "max": 30.0, "unit": "V"},
-    "max_power_w": {"max": 1.5, "unit": "W"},
+    "supply_voltage_v": {
+      "min": 18.0,
+      "nominal": 24.0,
+      "max": 30.0,
+      "unit": "V"
+    },
+    "max_power_w": {
+      "max": 1.5,
+      "unit": "W"
+    },
     "communications": "RS-485 Modbus RTU over M12-A 4-pin circular bulkhead connector"
   },
   "requirements": [
@@ -96,13 +108,12 @@
     {
       "id": "REQ-ENV-007",
       "category": "environmental",
-      "statement": "Selected electronic components and enclosure seals are rated for -20 C to +70 C continuous ambient operation.",
+      "statement": "Selected electronic components and enclosure seals have a minimum operating temperature rating of -20 C or lower.",
       "status": "verified_check",
       "check": {
-        "metric": "ambient_temperature_max",
+        "metric": "component_min_operating_temperature_rating",
         "unit": "C",
-        "min": -20.0,
-        "max": 70.0,
+        "max": -20.0,
         "verification_method": "automated_electrical_check"
       }
     },
@@ -136,34 +147,103 @@
       "statement": "Conformal coating chemistry and hard-anodize thickness for corrosive chemical plant atmospheres.",
       "status": "unresolved",
       "unresolved_rationale": "Depends on site-specific chemical exposure profile; deploying engineers must select IPC-CC-830 coating class and MIL-A-8625 Type III finish prior to production release."
+    },
+    {
+      "id": "REQ-ENV-011",
+      "category": "mechanical",
+      "statement": "External enclosure width is 64.0 mm nominal.",
+      "status": "verified_check",
+      "check": {
+        "metric": "enclosure_outer_width",
+        "unit": "mm",
+        "nominal": 64.0,
+        "tolerance": 0.15,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-012",
+      "category": "mechanical",
+      "statement": "External enclosure height is 34.0 mm nominal.",
+      "status": "verified_check",
+      "check": {
+        "metric": "enclosure_outer_height",
+        "unit": "mm",
+        "nominal": 34.0,
+        "tolerance": 0.15,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-013",
+      "category": "mechanical",
+      "statement": "M3 mounting bosses and PCB clearance holes align on a 44.0 mm Y pitch.",
+      "status": "verified_check",
+      "check": {
+        "metric": "mounting_hole_pitch_y",
+        "unit": "mm",
+        "nominal": 44.0,
+        "tolerance": 0.1,
+        "verification_method": "automated_fit_check"
+      }
+    },
+    {
+      "id": "REQ-ENV-014",
+      "category": "environmental",
+      "statement": "Selected electronic components and enclosure seals have a maximum operating temperature rating of +70 C or higher.",
+      "status": "verified_check",
+      "check": {
+        "metric": "component_max_operating_temperature_rating",
+        "unit": "C",
+        "min": 70.0,
+        "verification_method": "automated_electrical_check"
+      }
     }
   ],
   "physical_tests_required": [
     {
       "id": "PT-01",
       "name": "CMM/caliper dimensional inspection and board-to-enclosure assembly fit test",
-      "verifies": ["REQ-ENV-001", "REQ-ENV-002", "REQ-ENV-003", "REQ-ENV-004", "REQ-ENV-005"],
+      "verifies": [
+        "REQ-ENV-001",
+        "REQ-ENV-002",
+        "REQ-ENV-003",
+        "REQ-ENV-004",
+        "REQ-ENV-005",
+        "REQ-ENV-011",
+        "REQ-ENV-012",
+        "REQ-ENV-013"
+      ],
       "status": "not_run",
       "procedure": "Measure machined 6061-T6 enclosure cavity, boss pitch, wall thickness, and M12 cutout on first-article unit; verify 4x M3 fastener assembly without PCB bow."
     },
     {
       "id": "PT-02",
       "name": "IP65 dust and low-pressure water jet ingress verification",
-      "verifies": ["REQ-ENV-002", "REQ-ENV-005"],
+      "verifies": [
+        "REQ-ENV-002",
+        "REQ-ENV-005"
+      ],
       "status": "not_run",
       "procedure": "Perform IEC 60529 IP65 dust chamber and 6.3 mm nozzle spray test on gasketed prototype with mated M12 connector."
     },
     {
       "id": "PT-03",
       "name": "Thermal soak (-20 C to +70 C) and sensor accuracy verification",
-      "verifies": ["REQ-ENV-007"],
+      "verifies": [
+        "REQ-ENV-007",
+        "REQ-ENV-014"
+      ],
       "status": "not_run",
       "procedure": "Soak powered assembly at -20 C, +25 C, and +70 C for 4 hours each in calibrated environmental chamber; verify RS-485 readout drift within sensor datasheet limits."
     },
     {
       "id": "PT-04",
       "name": "24 VDC input range, reverse-polarity, and power dissipation bench test",
-      "verifies": ["REQ-ENV-006", "REQ-ENV-008"],
+      "verifies": [
+        "REQ-ENV-006",
+        "REQ-ENV-008"
+      ],
       "status": "not_run",
       "procedure": "Sweep bench supply from 18 VDC to 30 VDC, verify steady-state dissipation <= 1.5 W, and confirm RS-485 bus communication under nominal load."
     }

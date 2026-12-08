@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -90,6 +91,12 @@ def test_rejects_regulated_or_safety_critical_scope() -> None:
     assert not res2.ok
     assert "REGULATED_USE_FORBIDDEN" in {e.code for e in res2.errors}
 
+    for claim in ("Enclosure must be UL-listed.", "Housing is UL listed.", "Unit is CE-certified.", "ATEX-certified housing."):
+        spec_hyphen = _load_ref_spec()
+        spec_hyphen["requirements"][0]["statement"] = claim
+        res = validate_spec_data(spec_hyphen)
+        assert "REGULATED_USE_FORBIDDEN" in {e.code for e in res.errors}, claim
+
 
 def test_rejects_missing_or_unbacked_physical_tests() -> None:
     from matter_commons.spec_validator import validate_spec_data
@@ -121,8 +128,10 @@ def test_rejects_duplicate_requirement_ids() -> None:
 
 
 def test_cli_validate_spec_exit_codes_and_json_output(tmp_path: pathlib.Path) -> None:
+    cli = shutil.which("matter-commons") or str(pathlib.Path(sys.executable).parent / "matter-commons")
+    assert pathlib.Path(cli).is_file(), "matter-commons console script is not installed"
     ok_proc = subprocess.run(
-        [sys.executable, "-m", "matter_commons.cli", "validate-spec", str(REF_SPEC_PATH), "--json"],
+        [cli, "validate-spec", str(REF_SPEC_PATH), "--json"],
         capture_output=True,
         text=True,
         check=False,
@@ -137,7 +146,7 @@ def test_cli_validate_spec_exit_codes_and_json_output(tmp_path: pathlib.Path) ->
     bad_path.write_text(json.dumps(bad_spec), encoding="utf-8")
 
     bad_proc = subprocess.run(
-        [sys.executable, "-m", "matter_commons.cli", "validate-spec", str(bad_path), "--json"],
+        [cli, "validate-spec", str(bad_path), "--json"],
         capture_output=True,
         text=True,
         check=False,
@@ -162,3 +171,30 @@ def test_rejects_malformed_physical_test_verifies() -> None:
     res2 = validate_spec_data(spec_str)
     assert not res2.ok
     assert "INVALID_VERIFIES" in {e.code for e in res2.errors}
+
+
+def test_malformed_enum_fields_return_diagnostics() -> None:
+    from matter_commons.spec_validator import validate_spec_data
+
+    spec = _load_ref_spec()
+    spec["requirements"][0]["status"] = []
+    spec["requirements"][1]["check"]["verification_method"] = ["physical_test"]
+    spec["physical_tests_required"][0]["status"] = {"x": 1}
+    result = validate_spec_data(spec)
+    codes = {e.code for e in result.errors}
+    assert {"INVALID_REQ_STATUS", "REQ_MISSING_CHECK", "INVALID_PHYSICAL_TEST_STATUS"} <= codes
+
+
+def test_reference_spec_checks_every_axis_and_both_temperature_limits() -> None:
+    spec = _load_ref_spec()
+    checks = {r["check"]["metric"]: r["check"] for r in spec["requirements"] if r["status"] == "verified_check"}
+    for metric in (
+        "enclosure_outer_length",
+        "enclosure_outer_width",
+        "enclosure_outer_height",
+        "mounting_hole_pitch_x",
+        "mounting_hole_pitch_y",
+    ):
+        assert metric in checks, metric
+    assert checks["component_min_operating_temperature_rating"]["max"] <= -20.0
+    assert checks["component_max_operating_temperature_rating"]["min"] >= 70.0
