@@ -25,13 +25,43 @@ An ambitious vision is worthless without naming the hard engineering problems it
 
 ---
 
+## Long-Term Horizons
+
+The machine-readable version of this roadmap lives in [`tanduna/roadmap.json`](tanduna/roadmap.json); this section says the same in prose.
+
+**In five years**, Matter Commons is the open, default way rugged industrial hardware is specified and verified. Shops, utilities and integrators share designs as self-checking packages that anyone can rebuild byte for byte. Fabs and distributors publish capability and stock data the checks read directly, and field and lab measurements flow back into tolerances with estimates, datasheet claims and measurements kept apart. Certification labs receive traceable requirement-to-evidence packs, while the tool itself never claims compliance.
+
+**In three years**, the copilot covers the hardware industrial teams build most: sensor nodes, I/O modules, motor controllers and multi-board assemblies with harnesses. Thermal, power and creepage checks cover 24–48 V rails. At least ten prototypes built from generated files have been measured and their results published against the predictions. Quote and order packages for several fabs and distributors sit behind a hard human approval gate.
+
+**In twelve months**, a senior engineer types a brief for a rugged sensor node and, in one click, gets a parametric enclosure, a KiCad board, a sourced parts list, fit, manufacturing and electrical proofs, and a quote pack that a human approves. People outside the project reproduce the reference sensor, and two more device classes go through the same pipeline.
+
+---
+
 ## Quarterly Arc (12 Months)
 
-### Q1 — v0.1 "Industrial Reference Proof" (Months 1–3 · Milestones M1–M3)
+### Q1 — v0.1 "Industrial Reference Proof" (Dec 2026–Feb 2027 · Milestones M1–M3)
 
-**What ships:** The reference **industrial environmental sensor (`MC-ENV-01`)** proved end-to-end (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`): formal spec validator, typed units/tolerances/coordinate-frame/design-lineage engine, editable OpenSCAD & FreeCAD-Python enclosure adapter, KiCad `.kicad_pcb` & BOM adapter, and automated board-to-case 3D fit + worst-case tolerance-stackup verifier—plus Q1 follow-on work for the industrial component provenance catalog (`MC-07`) and typed change-proposal impact analyzer (`MC-06`).
+**What ships:** The reference **industrial environmental sensor (`MC-ENV-01`)** is proved end to end (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`). Q1 delivers:
+- a formal spec validator;
+- a typed engine for units, tolerances, coordinate frames and design lineage;
+- editable OpenSCAD and FreeCAD-Python enclosures;
+- a KiCad board and parts-list adapter;
+- an automated board-to-case fit check under worst-case tolerances;
+- manufacturing and temperature checks;
+- reviewed design changes with their history;
+- a design review pack;
+- a portable `.mcpack` file per design.
 
-**What a senior engineer can do:** Open a versioned industrial sensor design, modify any enclosure or PCB dimension, regenerate native FreeCAD/OpenSCAD and KiCad artifacts in seconds, automatically catch unit mismatches, oversized boards, displaced mounting holes, and wall/cutout collisions under worst-case tolerances, and inspect exact cross-artifact impact before accepting a change.
+**What a senior engineer can do:** Open the reference sensor, change any enclosure or board dimension, rebuild native FreeCAD/OpenSCAD and KiCad files with one command, and see at once whether the board still fits under worst-case tolerances, whether every part survives −20 to +70 °C, and what the change touches before accepting it.
+
+**Q1 in six two-week waves** (56 quests: MC-02, MC-07 and MC-08 are already published, and 53 new quests are in one Tanduna plan; the grouping is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)):
+
+1. **Dec 8–21 — Foundations anyone can start on today.** Units and lineage engine, component and DFM catalogs, a published JSON Schema for specs, the board's electronics record, a KiCad file reader, evidence labels on every number, lint in CI, a contributor quickstart and a plain-language guide to the sensor.
+2. **Dec 22–Jan 4 — Every dimension traces back to a requirement.** Lineage and coverage commands, absolute versus relative temperatures, a written assumptions register, a lineage graph, a materials catalog, the 24 V power budget, the parts-list export, the KiCad outline and holes, and the change-proposal format.
+3. **Jan 5–18 — Enclosure and board exist as editable files.** The enclosure parameter model, OpenSCAD and FreeCAD generators, a geometry manifest, `export-cad`, the gasket groove, component placement and `export-kicad`.
+4. **Jan 19–Feb 1 — The computer proves the board fits the box.** Wall, height, hole and connector checks under worst-case tolerances, `verify-fit` with its report, four deliberately broken designs, mounting flanges and the gland boss, KiCad clearance rules and a cross-section drawing.
+5. **Feb 2–15 — Design changes are reviewed before they land.** Impact analysis, safe apply and reject, change history, manufacturing rules on the real design, parts checked against the catalog, catalog drift detection, tolerance sensitivity, the temperature-rating check, a Markdown impact summary and the first deterministic copilot step (requirements to parameter ranges).
+6. **Feb 16–Mar 1 — v0.1: the reference sensor end to end.** One `build` command, a reproducible golden build, a 15-minute tutorial, `.mcpack` pack and unpack, a second sensor variant, a design review pack, the diagnostics reference and the v0.1.0 release candidate.
 
 ### Q2 — v0.4 "DFM-Hardened One-Click Copilot" (Months 4–6 · Milestone M4)
 
@@ -43,7 +73,7 @@ An ambitious vision is worthless without naming the hard engineering problems it
 
 **What ships:** Pluggable distributor BOM sourcing engine (real-time stock, lifecycle/obsolescence checks, lead-time and multi-source alternate matching), fab-house DFM capability profiles and quote-pack adapters (PCB/PCBA + CNC/injection enclosure), unit-cost/lead-time optimizer, and a mandatory human-approval spend gate for order submission.
 
-**What a senior engineer can do:** Turn a verified design bundle into live distributor stock checks, automated obsolete-part swap proposals, multi-fab cost and lead-time quotes, and a single human-approved purchasing & fabrication order payload—collapsing weeks of procurement and vendor emails into one audited signoff.
+**What a senior engineer can do:** Turn a verified design bundle into live distributor stock checks, automated obsolete-part swap proposals, multi-fab cost and lead-time quotes, and a single human-approved purchasing & fabrication order payload—collapsing weeks of procurement and vendor emails into one audited signoff. The first physical prototype of the reference sensor is built from generated files and measured this quarter.
 
 ### Q4 — v1.0 "Multi-Device Industrial Hardware Copilot & Open Ecosystem" (Months 10–12 · Milestone M6)
 

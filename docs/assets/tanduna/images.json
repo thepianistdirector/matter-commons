@@ -1,0 +1,19 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "Exploded view of an industrial sensor enclosure: a brushed aluminium lid floating above a green circuit board, which floats above the machined base, with thin light lines showing each board hole lining up with its mounting boss.",
+    "cover": true
+  },
+  {
+    "file": "workbench.jpg",
+    "altText": "Engineering workbench with a closed aluminium sensor enclosure beside an open one holding a green circuit board, a blank digital caliper, loose screws and a round connector in front."
+  },
+  {
+    "file": "pipeline.jpg",
+    "altText": "Four-step manufacturing flow from left to right: a sketched specification, the enclosure and matching board, sorted electronic parts, and a desktop CNC mill beside a stack of finished boards, linked by thin lines of light."
+  },
+  {
+    "file": "interface.jpg",
+    "altText": "Floating software panel showing a cut-away 3D view of the enclosure with its board on the left and a top-down board layout with copper traces on the right, with green check marks and one amber warning."
+  }
+]
