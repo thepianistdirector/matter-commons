@@ -33,7 +33,7 @@ The machine-readable version of this roadmap lives in [`tanduna/roadmap.json`](t
 
 **In three years**, the copilot covers the hardware industrial teams build most: sensor nodes, I/O modules, motor controllers and multi-board assemblies with harnesses. Thermal, power and creepage checks cover 24–48 V rails. At least ten prototypes built from generated files have been measured and their results published against the predictions. Quote and order packages for several fabs and distributors sit behind a hard human approval gate.
 
-**In twelve months**, a senior engineer types a brief for a rugged sensor node and, in one click, gets a parametric enclosure, a KiCad board, a sourced parts list, fit, manufacturing and electrical proofs, and a quote pack that a human approves. People outside the project reproduce the reference sensor, and two more device classes go through the same pipeline.
+**In twelve months** (by November 2027, when Q4 closes), a senior engineer types a brief for a rugged sensor node and, in one click, gets a parametric enclosure, a KiCad board, a sourced parts list, fit, manufacturing and electrical proofs, and a quote pack that a human approves. People outside the project reproduce the reference sensor, and two more device classes go through the same pipeline.
 
 ---
 
