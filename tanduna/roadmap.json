@@ -1,0 +1,93 @@
+{
+  "vision": "An engineer in a plant, a utility or a robotics shop writes down what a device must survive and do, and minutes later holds an enclosure, a circuit board and a parts list they can open, edit and defend in a design review. Every dimension points back to the requirement it serves. The computer has already proved the board fits the box under worst-case tolerances, that the parts survive the temperature range, that the fab can make it, and where the margins are thin. Ordering stays one human signature away: quotes and order packages are prepared, never sent on their own. Work that took a cross-discipline team eight weeks of handoffs, stackup spreadsheets and fab back-and-forth takes ten minutes, and the files stay open source, in native formats, owned by the people who use them. Certification stays with accredited labs; Matter Commons makes sure engineers arrive there with a design that is traceable, checked and honest about what was measured and what was only estimated.",
+  "horizons": [
+    {
+      "label": "5 years",
+      "summary": "Matter Commons is the open, default way rugged industrial hardware is specified and verified. Shops, utilities and integrators share designs as self-checking packages; suppliers publish capability profiles the checks read directly; field measurements flow back into the design so every revision starts from evidence. A new device class needs a requirement set and a reference design, not a new toolchain.",
+      "goals": [
+        "Hundreds of industrial device designs are shared as open, self-verifying packages that any team can rebuild byte for byte.",
+        "Fabs and distributors publish machine-readable capability and stock data that the checks use directly.",
+        "Field and lab measurements feed back into tolerances automatically, with estimate, datasheet and measured evidence kept apart.",
+        "Certification labs receive traceable requirement-to-evidence packs that shorten their review, without the tool claiming compliance.",
+        "An independent contributor community maintains adapters for the major open CAD and EDA tools."
+      ]
+    },
+    {
+      "label": "3 years",
+      "summary": "The copilot covers the families of hardware that industrial teams build most: sensor nodes, I/O modules, motor controllers and multi-board assemblies with harnesses. Engineers start from a brief, review a proposed design with its proofs, change what they disagree with and order with one signature. Real prototypes built from the tool's output confirm the checks.",
+      "goals": [
+        "Five industrial device classes generate from a brief to editable enclosure, board and parts list with all checks passing.",
+        "Multi-board designs with cable harnesses are checked for fit, routing clearance and connector mating.",
+        "Thermal, power and creepage checks cover 24 to 48 V industrial rails with stated evidence classes.",
+        "At least ten physical prototypes built from generated files are measured and their results published against the predictions.",
+        "Quote and order packages for several fabs and distributors are produced behind a hard human approval gate."
+      ]
+    },
+    {
+      "label": "12 months",
+      "summary": "By the end of 2027, a senior engineer types a brief for a rugged sensor node and in one click gets a parametric enclosure, a KiCad board, a sourced parts list, fit, manufacturing and electrical proofs, and a human-approved quote pack. The reference sensor is reproduced by people outside the project, and the same pipeline handles a second and third device class.",
+      "goals": [
+        "One command turns a written brief into an editable enclosure, board and parts list for the reference sensor class in under ten minutes.",
+        "Every generated dimension traces to a requirement or written assumption, and every check failure names the requirement it protects.",
+        "Fit, manufacturing, temperature and power checks run on every design and on every proposed change.",
+        "Live distributor stock and fab capability feed a quote pack that a human approves before any order leaves.",
+        "Designs travel as one verified .mcpack file that an outside team can open and rebuild.",
+        "Two more industrial device classes go through the same pipeline as the reference sensor."
+      ]
+    }
+  ],
+  "quarters": [
+    {
+      "label": "Q1 · Dec 2026–Feb 2027",
+      "status": "now",
+      "theme": "v0.1: the reference sensor from specification to checked, editable files",
+      "summary": "Six two-week waves take the reference industrial environmental sensor from its written specification to one build command. Engineers get typed units and tolerances, a lineage that links every dimension to a requirement, editable OpenSCAD, FreeCAD and KiCad files, a parts list, automatic board-to-box fit checks under worst-case tolerances, manufacturing and temperature checks, reviewed design changes with history, a design review pack and one portable file per design. A second, smaller sensor variant proves the pipeline is not hard-wired.",
+      "goals": [
+        "Every critical dimension of the reference sensor traces to a requirement or a written assumption.",
+        "Editable OpenSCAD, FreeCAD and KiCad files and a parts list come from one build command, identical on every run.",
+        "Fit checks catch an oversized board, a displaced hole, a too-tall part and a misaligned connector, each for the right reason.",
+        "Design changes show their impact before they land and leave the design untouched when rejected.",
+        "v0.1.0 release candidate with a tutorial a new engineer finishes in fifteen minutes."
+      ]
+    },
+    {
+      "label": "Q2 · Mar–May 2027",
+      "status": "next",
+      "theme": "One-click copilot: from a written brief to a checked fabrication bundle",
+      "summary": "The deterministic engine from Q1 becomes the backbone of the copilot. An engineer writes a brief; the copilot proposes parameters inside the allowed ranges, builds the design, runs every check and repairs what fails, or stops and names the conflicting requirements. Electrical checks grow to temperature derating and creepage for 24 to 48 V rails, and the output becomes a full fabrication bundle: editable CAD, KiCad with Gerber plan, pick-and-place, parts list and all reports.",
+      "goals": [
+        "matter-commons generate turns a brief into a design that passes every check, or explains which requirements conflict.",
+        "The copilot never edits a file a check has not re-verified, and every change it makes is a reviewable proposal.",
+        "Electrical gate covers power budget, temperature derating and creepage for 24 to 48 V industrial rails.",
+        "A fabrication bundle with Gerber plan, pick-and-place and reports opens directly in FreeCAD and KiCad.",
+        "Three outside engineers reproduce the reference sensor bundle from the docs alone."
+      ]
+    },
+    {
+      "label": "Q3 · Jun–Aug 2027",
+      "status": "later",
+      "theme": "Sourcing and manufacturing handoff, always behind a human signature",
+      "summary": "Verified designs meet the real supply chain. Parts are checked against live distributor stock, lifecycle status and lead time, with alternates proposed for obsolete or scarce parts. Fab capability profiles drive the manufacturing checks, and quote packs for boards, assembly and machined enclosures are prepared side by side. Nothing is ordered until a named person approves the exact payload, and every approval is recorded.",
+      "goals": [
+        "Every parts-list line shows stock, lifecycle and lead time from at least two distributors, with alternates for at-risk parts.",
+        "Fab capability profiles replace generic manufacturing limits for the selected shops.",
+        "Quote packs for PCB, assembly and enclosure are generated and compared on cost and lead time.",
+        "A hard approval gate blocks any spend or external submission until a named human signs the exact payload.",
+        "First physical prototype of the reference sensor is built from generated files and measured."
+      ]
+    },
+    {
+      "label": "Q4 · Sep–Nov 2027",
+      "status": "later",
+      "theme": "Many device classes, measured feedback and an open design format",
+      "summary": "The pipeline grows from one sensor to a family of industrial hardware: a DIN-rail I/O module and a rugged motor controller join the sensor node, including multi-board designs with harnesses. Measurements from real prototypes flow back into tolerances with their evidence class, and the .mcpack format becomes a documented open standard with tool-version locks and license checks that outside teams can rely on.",
+      "goals": [
+        "A DIN-rail I/O module and a rugged motor controller generate and pass every check through the same pipeline.",
+        "Multi-board designs with harnesses are checked for fit and connector mating.",
+        "First-article CMM and bench measurements update tolerances and are labelled as measured evidence.",
+        "The .mcpack format is documented, versioned and reproduced by an independent team.",
+        "v1.0 release with an adapter conformance suite contributors can run on their own tools."
+      ]
+    }
+  ]
+}

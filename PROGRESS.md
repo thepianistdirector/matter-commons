@@ -18,9 +18,10 @@ Current status of **Matter Commons** (`main`).
 
 - **MC-01 delivered (PR #17, closes #3):** `specs/env-sensor-v1/spec.json` + `SPEC.md` (14 requirements: 13 measurable, 1 explicitly unresolved; 4 physical tests `not_run`), `matter-commons validate-spec` with structured diagnostics for missing checks, missing rationale, regulated-certification claims, unbacked physical-test results and malformed input.
 
+- **Q1 quarter planned (2026-12-08):** 56 quests in six two-week waves (W1 11, W2 10, W3 8, W4 9, W5 10, W6 8). `MC-02`, `MC-07` and `MC-08` are published on Tanduna (plan `tpub_abdc78aed4fb786239ddfc0412035219`). The 53 new quests (`MC-03`..`MC-06`, `MC-09`, `MC-11`..`MC-58`) are submitted as one plan (`tpub_bb8b8f4209321506e47295fff26a76fb`, proposal `prp_572e81193aa6a24b0632bdd29c90ce83`); its pre-publication review asked for one fix (MC-24 allowed paths), which waits on Tanduna quest editing (see BLOCKERS.md). The grouping is in `tanduna/quarter-plan.json`; the long-term roadmap is in `tanduna/roadmap.json`, and the project images are in `docs/assets/tanduna/`.
+
 ## Next up (open quests for contributors)
 
 - **`MC-02`** (#4): Units, tolerances, coordinate frames & cross-artifact design lineage engine (builds on `MC-01`).
-- **`MC-03`** (#5) & **`MC-04`** (#6): Parametric enclosure CAD adapter and KiCad board & BOM adapter.
-- **`MC-05`** (#7): Automated board-to-case fit & clearance verifier.
 - Starter quests with no prerequisites: **`MC-07`** (#9) provenance catalog, **`MC-08`** (#10) DFM/DFA rule catalog.
+- Wave 1 new quests once the quarter plan is published: `MC-17` spec JSON Schema, `MC-25` electronics record, `MC-26` KiCad file reader, `MC-46` evidence labels, `MC-47` lint in CI, `MC-48` unresolved-requirements view, `MC-49` contributor quickstart, `MC-51` reference sensor guide.
