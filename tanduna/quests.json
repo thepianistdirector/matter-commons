@@ -1,0 +1,235 @@
+{
+  "project": {
+    "slug": "matter-commons",
+    "name": "Matter Commons",
+    "repo": "https://github.com/thepianistdirector/matter-commons",
+    "license": "AGPL-3.0",
+    "north_star": "AI copilot to generate manufacturing-ready enclosures and PCBs in one click for senior mechanical and electronics engineers in heavy and regulated industries.",
+    "v0_1_proof": "Reference industrial environmental sensor end-to-end: specification, units/tolerances/lineage model, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit check."
+  },
+  "quests": [
+    {
+      "id": "MC-01",
+      "title": "Specify the industrial environmental sensor reference and CLI validator",
+      "milestone": "M1",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "depends_on": [],
+      "objective": "Author the bounded industrial environmental sensor reference specification (purpose, envelope dimensions, interfaces, power, environmental envelope, explicit exclusion of regulated certification, and required physical tests) and implement `matter-commons validate-spec` to validate it.",
+      "acceptance_criteria": [
+        "Every requirement in `specs/env-sensor-v1/spec.json` defines either a measurable acceptance check with units/tolerances or an explicit `unresolved` rationale.",
+        "The specification explicitly excludes regulated certification and lists the physical validation tests required before production claims.",
+        "Negative tests prove that missing checks or regulated-certification claims fail `matter-commons validate-spec` with structured diagnostics."
+      ],
+      "scope_paths": [
+        "specs/env-sensor-v1/**",
+        "src/matter_commons/**",
+        "tests/test_spec_validator.py"
+      ],
+      "test_command": "pytest tests/test_spec_validator.py",
+      "expected_deliverable": "Reference spec (`specs/env-sensor-v1/spec.json` and `SPEC.md`), Python CLI validator (`matter-commons validate-spec`), and passing positive/negative pytest suite."
+    },
+    {
+      "id": "MC-02",
+      "title": "Build units, tolerances, coordinate frames and design lineage engine",
+      "milestone": "M1",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-01"
+      ],
+      "objective": "Implement typed physical quantities (`mm`, `um`, `in`, `deg`, `C`, `V`, `mA`, `W`), bilateral/unilateral tolerances, coordinate frames, and cross-artifact design lineage linking enclosure, PCB, and BOM dimensions back to requirement IDs.",
+      "acceptance_criteria": [
+        "Unit mismatches (e.g., comparing `in` to `mm` without explicit conversion or incompatible physical dimensions) are caught and reported in fixtures.",
+        "Conflicting clearance requirements across enclosure and board are detected with worst-case tolerance bounds.",
+        "Every critical dimension links to a valid requirement ID or explicit assumption; orphan dimensions fail validation."
+      ],
+      "scope_paths": [
+        "src/matter_commons/units.py",
+        "src/matter_commons/lineage.py",
+        "specs/env-sensor-v1/lineage.json",
+        "tests/test_lineage_engine.py"
+      ],
+      "test_command": "pytest tests/test_lineage_engine.py",
+      "expected_deliverable": "Typed units/tolerances and lineage modules, reference sensor lineage graph, and pytest fixtures proving mismatch, conflict, and orphan detection."
+    },
+    {
+      "id": "MC-03",
+      "title": "Build the parametric mechanical enclosure CAD adapter",
+      "milestone": "M2",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-02"
+      ],
+      "objective": "Implement a deterministic mechanical CAD adapter that compiles the reference sensor enclosure parameters into editable OpenSCAD (`.scad`) and FreeCAD-Python (`.py`) sources plus a structured geometric envelope and mounting-boss manifest.",
+      "acceptance_criteria": [
+        "Changing a declared enclosure dimension (e.g., internal length, wall thickness, or boss pitch) regenerates updated editable `.scad` and `.py` sources and geometric manifest deterministically.",
+        "Unsupported geometry operations or invalid parameter bounds fail explicitly without substituting an opaque mesh or render.",
+        "Generated geometry metadata preserves requirement IDs, units, tolerances, and coordinate-frame origin."
+      ],
+      "scope_paths": [
+        "src/matter_commons/adapters/cad.py",
+        "tests/test_cad_adapter.py"
+      ],
+      "test_command": "pytest tests/test_cad_adapter.py",
+      "expected_deliverable": "Parametric CAD adapter module, CLI command (`matter-commons export-cad`), and pytest suite verifying dimensional regeneration and explicit unsupported-operation failures."
+    },
+    {
+      "id": "MC-04",
+      "title": "Build the KiCad board outline, mounting-hole and BOM adapter",
+      "milestone": "M2",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-02"
+      ],
+      "objective": "Implement a KiCad `.kicad_pcb` S-expression generator/parser and structured BOM exporter linking board outline, mounting holes, connector keepouts, and electrical components across schematic, board, and BOM.",
+      "acceptance_criteria": [
+        "Component reference designators, footprints, and mounting holes remain consistent across schematic records, generated `.kicad_pcb`, and exported BOM CSV/JSON.",
+        "A missing footprint, duplicate refdes, or incompatible component (e.g., voltage/temperature rating outside sensor envelope) fails validation before export.",
+        "Round-trip parsing of the emitted `.kicad_pcb` recovers the exact board outline dimensions and mounting-hole coordinates."
+      ],
+      "scope_paths": [
+        "src/matter_commons/adapters/kicad_bom.py",
+        "tests/test_kicad_bom_adapter.py"
+      ],
+      "test_command": "pytest tests/test_kicad_bom_adapter.py",
+      "expected_deliverable": "KiCad/BOM adapter module, CLI command (`matter-commons export-kicad`), and pytest suite covering round-trip parsing and invalid-component rejection."
+    },
+    {
+      "id": "MC-05",
+      "title": "Implement automated board-to-case fit and tolerance-stackup verification",
+      "milestone": "M3",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-03",
+        "MC-04"
+      ],
+      "objective": "Implement automated mechanical fit verification checking PCB-to-enclosure 3D envelope, wall clearance, mounting-hole alignment under worst-case tolerance stackup, and connector cutout alignment.",
+      "acceptance_criteria": [
+        "A deliberately oversized board, displaced mounting hole, or violated wall/height clearance fails verification with requirement-linked diagnostics.",
+        "Worst-case tolerance stackup is calculated explicitly and reported alongside nominal clearance.",
+        "Verification output explicitly discloses checked tolerances and lists geometry aspects not covered by the check."
+      ],
+      "scope_paths": [
+        "src/matter_commons/fit_check.py",
+        "tests/test_fit_verifier.py"
+      ],
+      "test_command": "pytest tests/test_fit_verifier.py",
+      "expected_deliverable": "Fit verification engine, CLI command (`matter-commons verify-fit`), and pytest fixtures exercising passing and fault-injected assemblies."
+    },
+    {
+      "id": "MC-06",
+      "title": "Implement typed design change proposals and cross-artifact impact analysis",
+      "milestone": "M3",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-05"
+      ],
+      "objective": "Allow engineers or AI agents to submit typed parameter/component change proposals and compute an auditable diff showing affected dimensions, fit checks, drawings, and estimated BOM impact before acceptance.",
+      "acceptance_criteria": [
+        "A proposed change produces a deterministic impact report naming every affected requirement, dimension, fit check, and BOM line item.",
+        "Rejecting a proposal leaves the accepted design package byte-for-byte unchanged.",
+        "Applying an approved proposal re-runs fit verification automatically and blocks merge if any constraint regresses."
+      ],
+      "scope_paths": [
+        "src/matter_commons/changes.py",
+        "tests/test_change_proposals.py"
+      ],
+      "test_command": "pytest tests/test_change_proposals.py",
+      "expected_deliverable": "Typed change-proposal engine, CLI command (`matter-commons propose-change`), and pytest suite verifying impact analysis and rollback safety."
+    },
+    {
+      "id": "MC-07",
+      "title": "Create industrial component provenance schema and validator",
+      "milestone": "M1",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "depends_on": [],
+      "objective": "Define a structured schema and validator for industrial electronic and mechanical components that separates manufacturer datasheet claims from community/lab physical measurements and enforces license compatibility.",
+      "acceptance_criteria": [
+        "Component records distinguish `datasheet_specs` (with source document/revision) from `measured_observations` (with built revision, test equipment, and ambient conditions).",
+        "Validator rejects records that label unmeasured datasheet values as physical test evidence or mix incompatible third-party licenses.",
+        "Includes at least 5 reference components suitable for an industrial environmental sensor (MCU, temp/humidity sensor, industrial connector, M3 brass insert, IP65 gasket)."
+      ],
+      "scope_paths": [
+        "catalog/components/**",
+        "src/matter_commons/catalog.py",
+        "tests/test_component_catalog.py"
+      ],
+      "test_command": "pytest tests/test_component_catalog.py",
+      "expected_deliverable": "Component provenance schema, validator module, 5 industrial reference component records, and passing pytest suite."
+    },
+    {
+      "id": "MC-08",
+      "title": "Author machine-checkable DFM/DFA rule catalog for industrial enclosures and PCBs",
+      "milestone": "M2",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "depends_on": [],
+      "objective": "Author a structured, versioned DFM/DFA rule catalog and evaluator covering CNC aluminum/injection-molded industrial enclosures (minimum wall thickness, internal corner radii, boss aspect ratio) and 2/4-layer PCBs (trace/space, annular ring, edge clearance).",
+      "acceptance_criteria": [
+        "Catalog defines at least 10 measurable DFM/DFA rules with explicit units, thresholds, process tags (CNC, injection, 2L-PCB, 4L-PCB), and engineering rationale.",
+        "Evaluator checks a design parameter dict against selected process profiles and reports PASS/FAIL with violated rule IDs and margins.",
+        "Negative fixtures prove thin enclosure walls, undersized PCB edge clearances, and unsupported process profiles fail deterministically."
+      ],
+      "scope_paths": [
+        "rules/dfm/**",
+        "src/matter_commons/dfm.py",
+        "tests/test_dfm_rules.py"
+      ],
+      "test_command": "pytest tests/test_dfm_rules.py",
+      "expected_deliverable": "DFM/DFA rule catalog (`rules/dfm/`), Python evaluator (`src/matter_commons/dfm.py`), and passing pytest suite."
+    },
+    {
+      "id": "MC-09",
+      "title": "Build one-click requirement-to-enclosure+PCB copilot pipeline and fab export bundle",
+      "milestone": "M4",
+      "difficulty": "hard",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-05",
+        "MC-06",
+        "MC-08"
+      ],
+      "objective": "Implement the deterministic synthesis pipeline (`matter-commons generate`) that takes a concise engineering brief, synthesizes editable enclosure CAD + KiCad PCB + BOM, gates output through automated fit and DFM checks, and emits a reproducible manufacturing export bundle.",
+      "acceptance_criteria": [
+        "Single CLI invocation produces a versioned bundle containing editable `.scad`/`.py` enclosure sources, `.kicad_pcb`, BOM CSV/JSON, fit report, and DFM report.",
+        "Bundle generation refuses to mark a design manufacturing-ready if any fit check or DFM rule fails.",
+        "End-to-end test proves two different engineering briefs produce distinct, fit-verified, editable bundles deterministically."
+      ],
+      "scope_paths": [
+        "src/matter_commons/copilot/**",
+        "tests/test_copilot_pipeline.py"
+      ],
+      "test_command": "pytest tests/test_copilot_pipeline.py",
+      "expected_deliverable": "One-click copilot synthesis pipeline, `matter-commons generate` CLI entrypoint, and end-to-end pytest verification."
+    },
+    {
+      "id": "MC-10",
+      "title": "Implement supplier BOM sourcing, quote-pack adapter and human-gated order handoff",
+      "milestone": "M5",
+      "difficulty": "hard",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-07",
+        "MC-09"
+      ],
+      "objective": "Implement a pluggable supplier/manufacturer quote adapter that maps a verified BOM and fab bundle to distributor/fab payloads, flags stock/obsolescence/lead-time risks, and enforces an explicit human-approval gate before any purchase or fabrication submission.",
+      "acceptance_criteria": [
+        "Adapter generates deterministic offline quote-request payloads for PCB fab, enclosure fab, and electronic BOM sourcing using mock/fixture provider feeds (no live spend in tests).",
+        "Obsolete, out-of-stock, or unapproved-lifecycle parts are flagged before quote handoff.",
+        "Attempting to submit an order without an explicit human-approval token/signature raises a hard authorization error."
+      ],
+      "scope_paths": [
+        "src/matter_commons/sourcing/**",
+        "tests/test_sourcing_handoff.py"
+      ],
+      "test_command": "pytest tests/test_sourcing_handoff.py",
+      "expected_deliverable": "Sourcing & quote-pack adapter, human-approval spend gate, fixture provider implementations, and passing pytest suite."
+    }
+  ]
+}

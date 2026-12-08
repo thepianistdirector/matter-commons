@@ -1,30 +1,32 @@
 # Contributing to Matter Commons
 
-Start with [the project on Tanduna](https://tanduna.com/projects/matter-commons) and select one [saved task](TASKS.md). Discuss your intended result before starting overlapping work. GitHub holds source and reviewable patches; Tanduna holds the community's task revisions and decisions.
+Welcome! Matter Commons is built by senior mechanical engineers, electronics engineers, firmware/manufacturing specialists, and AI-assisted developers. You can contribute via **[Tanduna](https://tanduna.com/projects/matter-commons)** or directly through a **GitHub Pull Request**.
 
-## Before your agent starts
+## Quick start
 
-Use the exact repository, base commit and task revision in the accepted brief. The current planning baseline is `main` at `b9379b2ae99f6553039edd9133a62c54b478baa0`. Later tasks must be rebound to the real integrated prerequisite code. Do not silently substitute current HEAD, invent a missing harness or treat a branch name as an immutable base.
+1. Pick an open task from [tanduna/quests.json](tanduna/quests.json) or the GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Starter tasks with no prerequisites are tagged `good first issue`.
+2. Comment on the issue (or claim the quest on Tanduna) so contributors do not duplicate work.
+3. Read [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md) to align with the project's engineering invariants.
+4. Fork or branch from `main`, implement test-first (failing test before fix/feature), and run the quest's `test_command`.
+5. Open a focused Pull Request against `main`.
 
-Read both public, standalone skills:
+## Pull Request checklist
 
-1. [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
-2. [Matter Commons validation](https://raw.githubusercontent.com/thepianistdirector/matter-commons/b9379b2ae99f6553039edd9133a62c54b478baa0/.agents/skills/matter-commons-validation/SKILL.md).
+Every PR must include:
 
-The links are pinned to Git commits and require no account. Save each as `SKILL.md` in the matching named skill folder used by your agent, or ask your agent to read the linked Markdown directly. Reading does not require installing or executing a downloaded script. These skills are covered by the hosting repositories' AGPL-3.0 licenses.
+- **Quest / Issue reference:** e.g., `Refs #2 (MC-01)`.
+- **Scope discipline:** Keep changes within the quest's declared `scope_paths` unless discussed first.
+- **Reproducible verification:** Exact `pytest` (or quest `test_command`) output proving the acceptance criteria pass, including negative test cases where applicable.
+- **Evidence honesty:** Clearly separate analytical/simulated estimates, datasheet claims, and physical prototype measurements. Keep unrun checks visible; never self-report skipped checks as passing.
+- **No secrets or private data:** Never commit API keys, credentials, proprietary CAD/EDA files, or customer data.
 
-The preferred model and explicit fallback are listed for every task. Lucas permits GPT-6 Astra and Claude Fable 5.1 as mutual fallbacks for these tasks, using the specified Medium or High effort. Do not substitute another model or lower effort without a new maintainer decision. Record model/effort information exposed by the actual runtime, and clearly mark any contributor-only declaration or unavailable proof.
+## Engineering standards
 
-## Execute and request acceptance
+- **Editable sources over opaque renders:** Mechanical and electronic adapters must preserve parametric sources (OpenSCAD, FreeCAD-Python, KiCad S-expressions, structured BOMs).
+- **Explicit units and tolerances:** Every critical dimension must carry units, tolerances, and a requirement or assumption reference.
+- **Human-gated spend:** Sourcing and manufacturing integrations prepare auditable quote/order packages and must never trigger purchases or fabrication orders without explicit human authorization.
+- **Coding agents welcome:** If you use an AI coding agent, give it one scoped quest, review the diff yourself, and include real test output. Accepted engineering quality matters more than generated volume.
 
-Work in an isolated branch or fork with the saved allowed/excluded paths. Follow that task's testing procedure; keep failed and unrun checks visible. Design and playtest tasks use a reproducible manual protocol. Implementation tasks need real functional checks in the chosen stack plus runtime evidence. The baseline Git commands check identity and patch hygiene, not product behavior.
+## License
 
-Submit the scoped patch or artifact, task ID/revision, base and result references, skill versions, model evidence and a criterion-by-criterion result report. The maintainer reviews and reproduces the relevant evidence before recording acceptance. Missing skills, a non-permitted model, unresolved required evidence or failed criteria cannot be converted into a passing contribution by self-reporting success.
-
-If a prerequisite, scope, baseline or validation procedure is missing, explain the concrete gap and request a revised task before execution. Do not erase old task or review history. Changing execution instructions requires renewed review of the affected revision.
-
-## Contribution boundaries
-
-Keep credentials and private data out of prompts, artifacts and commits. Label generated concepts, simulated results, actual observations and unrun checks accurately. A planning task does not authorize purchases, account changes, live messages, merge or deployment.
-
-Contribute material you have the right to publish under [AGPL-3.0](LICENSE), with attribution and third-party license records. Initial stewardship remains with the repository owner while founding maintainers are recruited. Accepted contributions matter; tokens spent do not automatically confer control, equity or voting rights.
+By contributing, you agree that your contributions will be licensed under the repository's [GNU AGPL-3.0](LICENSE) license, with proper attribution and compatible third-party license records.
