@@ -1,4 +1,5 @@
 {
+  "supersededBy": "tanduna/quests.json",
   "name": "Matter Commons",
   "slug": "matter-commons",
   "stage": "Planning; task contracts prepared, execution and product implementation not approved or completed",

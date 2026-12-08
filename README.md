@@ -1,6 +1,8 @@
 # Matter Commons
 
-**Matter Commons is an open-source (AGPL-3.0) AI hardware copilot that helps senior mechanical and electronics engineers in heavy and regulated industries generate manufacturing-ready enclosures and PCBs in one click—backed by traceable requirements, parametric CAD/KiCad outputs, automated fit and DFM checks, and human-gated purchasing and manufacturing handoff.**
+**Matter Commons is building an open-source (AGPL-3.0) AI hardware copilot whose 12-month goal is helping senior mechanical and electronics engineers in heavy and regulated industries generate manufacturing-ready enclosures and PCBs in one click—backed by traceable requirements, parametric CAD/KiCad outputs, automated fit and DFM checks, and human-gated purchasing and manufacturing handoff.**
+
+> **Current state:** Pre-v0.1 repository scaffold and quest catalog; one-click generation (`MC-09`) is the 12-month goal, and v0.1 (`MC-01`..`MC-05`) is the planned end-to-end industrial environmental sensor proof.
 
 ![Matter Commons: aspirational vision reference, not a product screenshot](assets/vision-concept.png)
 

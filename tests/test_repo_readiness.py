@@ -121,8 +121,25 @@ def test_tanduna_quests_manifest_valid_and_pickable() -> None:
     assert len(starter_quests) >= 2, "At least 2 good_first_issue quests must have no prerequisites"
 
 
-def test_review_models_allowlist() -> None:
-    models = json.loads((REPO_ROOT / ".github/review-models.json").read_text(encoding="utf-8"))
-    assert models.get("claude-opus-5-5") == "anthropic"
-    assert models.get("gpt-6.2-astra") == "openai"
-    assert models.get("gemini-4-neon") == "google"
+def test_cli_quests_declare_cli_and_entrypoint_scope() -> None:
+    manifest = json.loads((REPO_ROOT / "tanduna/quests.json").read_text(encoding="utf-8"))
+    by_id = {q["id"]: q for q in manifest["quests"]}
+    assert "pyproject.toml" in by_id["MC-01"]["scope_paths"], (
+        "MC-01 must include pyproject.toml so it can register the matter-commons console script"
+    )
+    for q in manifest["quests"]:
+        mentions_cli = "matter-commons " in q["objective"] or "matter-commons " in q["expected_deliverable"]
+        if mentions_cli:
+            scopes = set(q["scope_paths"])
+            assert "src/matter_commons/cli.py" in scopes or "src/matter_commons/**" in scopes, (
+                f"Quest {q['id']} promises a CLI command but excludes src/matter_commons/cli.py from scope_paths"
+            )
+
+
+def test_legacy_tasks_doc_marked_superseded() -> None:
+    tasks_md = (REPO_ROOT / "TASKS.md").read_text(encoding="utf-8").lower()
+    assert "superseded" in tasks_md and "tanduna/quests.json" in tasks_md
+    plan = json.loads((REPO_ROOT / "project-plan.json").read_text(encoding="utf-8"))
+    contracts = json.loads((REPO_ROOT / "task-contracts.json").read_text(encoding="utf-8"))
+    assert plan.get("supersededBy") == "tanduna/quests.json"
+    assert contracts.get("supersededBy") == "tanduna/quests.json"

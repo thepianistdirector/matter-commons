@@ -19,11 +19,13 @@
       "acceptance_criteria": [
         "Every requirement in `specs/env-sensor-v1/spec.json` defines either a measurable acceptance check with units/tolerances or an explicit `unresolved` rationale.",
         "The specification explicitly excludes regulated certification and lists the physical validation tests required before production claims.",
-        "Negative tests prove that missing checks or regulated-certification claims fail `matter-commons validate-spec` with structured diagnostics."
+        "Negative tests prove that missing checks or regulated-certification claims fail validation with structured diagnostics, and the installed `matter-commons validate-spec` CLI command exits 0 on the reference spec and non-zero on invalid specs."
       ],
       "scope_paths": [
+        "pyproject.toml",
         "specs/env-sensor-v1/**",
         "src/matter_commons/**",
+        "src/matter_commons/cli.py",
         "tests/test_spec_validator.py"
       ],
       "test_command": "pytest tests/test_spec_validator.py",
@@ -70,6 +72,7 @@
       ],
       "scope_paths": [
         "src/matter_commons/adapters/cad.py",
+        "src/matter_commons/cli.py",
         "tests/test_cad_adapter.py"
       ],
       "test_command": "pytest tests/test_cad_adapter.py",
@@ -92,6 +95,7 @@
       ],
       "scope_paths": [
         "src/matter_commons/adapters/kicad_bom.py",
+        "src/matter_commons/cli.py",
         "tests/test_kicad_bom_adapter.py"
       ],
       "test_command": "pytest tests/test_kicad_bom_adapter.py",
@@ -115,6 +119,7 @@
       ],
       "scope_paths": [
         "src/matter_commons/fit_check.py",
+        "src/matter_commons/cli.py",
         "tests/test_fit_verifier.py"
       ],
       "test_command": "pytest tests/test_fit_verifier.py",
@@ -137,6 +142,7 @@
       ],
       "scope_paths": [
         "src/matter_commons/changes.py",
+        "src/matter_commons/cli.py",
         "tests/test_change_proposals.py"
       ],
       "test_command": "pytest tests/test_change_proposals.py",
@@ -170,7 +176,7 @@
       "difficulty": "easy",
       "good_first_issue": true,
       "depends_on": [],
-      "objective": "Author a structured, versioned DFM/DFA rule catalog and evaluator covering CNC aluminum/injection-molded industrial enclosures (minimum wall thickness, internal corner radii, boss aspect ratio) and 2/4-layer PCBs (trace/space, annular ring, edge clearance).",
+      "objective": "Author a structured, versioned DFM/DFA rule catalog and evaluator covering CNC aluminum/injection-molded industrial enclosures (minimum wall thickness, internal corner radii, boss aspect ratio) and 2/4-layer PCBs (trace/space, annular ring, edge clearance). Use plain numeric thresholds with explicit `unit` string fields until MC-02's typed units module lands.",
       "acceptance_criteria": [
         "Catalog defines at least 10 measurable DFM/DFA rules with explicit units, thresholds, process tags (CNC, injection, 2L-PCB, 4L-PCB), and engineering rationale.",
         "Evaluator checks a design parameter dict against selected process profiles and reports PASS/FAIL with violated rule IDs and margins.",
@@ -203,6 +209,7 @@
       ],
       "scope_paths": [
         "src/matter_commons/copilot/**",
+        "src/matter_commons/cli.py",
         "tests/test_copilot_pipeline.py"
       ],
       "test_command": "pytest tests/test_copilot_pipeline.py",
