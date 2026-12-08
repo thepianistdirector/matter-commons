@@ -5,7 +5,7 @@
     "repo": "https://github.com/thepianistdirector/matter-commons",
     "license": "AGPL-3.0",
     "north_star": "Compress 8 weeks of industrial hardware engineering into 10 minutes: an open-source AI copilot generating tolerance-verified, DFM-clean, editable FreeCAD/OpenSCAD enclosures, KiCad PCBs, and human-gated manufacturing & purchasing packages in one click for senior engineers in heavy and regulated industries.",
-    "v0_1_proof": "Q1 reference industrial environmental sensor (MC-ENV-01) end-to-end: formal specification, typed units/tolerances/lineage engine, parametric CAD and KiCad/BOM adapters, automated board-to-case fit verification, and typed change-impact review."
+    "v0_1_proof": "Q1 reference industrial environmental sensor (MC-ENV-01) end-to-end: formal specification, typed units/tolerances/lineage engine, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit verification."
   },
   "quests": [
     {
@@ -208,10 +208,10 @@
         "MC-04",
         "MC-07"
       ],
-      "objective": "Implement automated electrical and thermal sanity verification checking steady-state power budgets, ambient-to-junction temperature derating across -20 C..+70 C industrial envelopes, and IPC-2221 copper creepage/clearance margins for 24-48 VDC rails.",
+      "objective": "Implement automated electrical and thermal sanity verification checking steady-state power budgets, ambient-to-junction temperature derating across -20 C..+70 C industrial envelopes, and IPC-2221 copper creepage/clearance margins for 24-48 VDC rails using declared electrical/net-spacing fixture inputs.",
       "acceptance_criteria": [
         "Validator calculates total BOM power dissipation and rejects designs exceeding the spec power ceiling or component temperature ratings.",
-        "Creepage/clearance checker flags 24-48 VDC net spacings below configured IPC-2221 thresholds and discloses assumptions explicitly.",
+        "Creepage/clearance checker evaluates declared 24-48 VDC net-spacing fixture inputs against configured IPC-2221 thresholds and discloses assumptions explicitly.",
         "Reports separate analytical estimates from measured lab thermal data."
       ],
       "scope_paths": [
@@ -237,9 +237,9 @@
       ],
       "objective": "Implement the closed-loop synthesis pipeline (`matter-commons generate`) that takes a concise industrial engineering brief, synthesizes editable enclosure CAD + KiCad PCB + BOM, gates output through automated fit, DFM, and electrical checks (repairing violated clearances automatically), and emits a reproducible manufacturing export bundle.",
       "acceptance_criteria": [
-        "Single CLI invocation produces a versioned bundle containing editable `.scad`/`.py` enclosure sources, `.kicad_pcb`, BOM CSV/JSON, fit report, DFM report, and electrical report.",
+        "Single CLI invocation produces a versioned bundle containing editable `.scad`/`.py` enclosure sources, `.kicad_pcb`, pick-and-place CSV (component refdes and XY coordinates verified against the generated board), BOM CSV/JSON, fit report, DFM report, and electrical report.",
         "Bundle generation refuses to mark a design manufacturing-ready if any fit, DFM, or electrical gate fails.",
-        "End-to-end test proves two distinct industrial briefs produce distinct, fit-verified, editable bundles deterministically."
+        "End-to-end test proves two distinct industrial briefs produce distinct, fit-verified, editable bundles deterministically, with pick-and-place coordinates matching the generated `.kicad_pcb`."
       ],
       "scope_paths": [
         "src/matter_commons/copilot/**",
@@ -284,13 +284,14 @@
       "depends_on": [
         "MC-09"
       ],
-      "objective": "Implement the self-contained `.mcpack` open design archive exporter/importer (requirements, lineage, editable CAD/KiCad sources, BOM, tool-version lockfile, license manifest) plus an ingestor that compares first-article CMM/bench physical measurements against model tolerances.",
+      "objective": "Implement the self-contained `.mcpack` open design archive exporter/importer (requirements, lineage, editable CAD/KiCad sources, BOM, tool-version lockfile, license manifest), an ingestor that compares first-article CMM/bench physical measurements against model tolerances, and an independent reproduction conformance check exercising a second industrial device fixture through the core adapters without core changes.",
       "acceptance_criteria": [
         "Exported `.mcpack` archive reopens cleanly in a clean directory without private files and fails clearly if required tool versions or licenses are missing/incompatible.",
-        "Physical measurement ingestor records built revision and test equipment, computes measured-vs-nominal deviations, and flags out-of-tolerance features.",
-        "Measured records stay strictly tagged as physical observations separate from analytical estimates."
+        "Physical measurement ingestor records built revision and test equipment, computes measured-vs-nominal deviations, and flags out-of-tolerance features while tagging measured records separately from analytical estimates.",
+        "Independent reproduction test validates a second industrial device fixture (e.g., DIN-rail I/O node) through the existing CAD/KiCad/fit adapters without core adapter changes."
       ],
       "scope_paths": [
+        "specs/din-rail-io-v1/**",
         "src/matter_commons/pack.py",
         "src/matter_commons/cli.py",
         "tests/test_mcpack_and_measurements.py"

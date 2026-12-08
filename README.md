@@ -3,13 +3,13 @@
 **Turn 8 weeks of industrial mechanical + PCB engineering into 10 minutes.**
 Matter Commons is building an open-source (AGPL-3.0) **AI hardware copilot** for **senior mechanical and electronics engineers in heavy and regulated industries** whose 12-month goal is generating **manufacturing-ready, editable enclosures and PCBs in one click**—complete with worst-case tolerance stackup checks, DFM/DFA and electrical/thermal gates, native FreeCAD/OpenSCAD and KiCad sources, and human-gated direct purchasing and fabrication handoff.
 
-> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-06`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end.
+> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-05`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end (with `MC-06` and `MC-07` following in Q1).
 
 ![Matter Commons: aspirational vision reference, not a product screenshot](assets/vision-concept.png)
 
 ## Why this matters
 
-Hardware teams still lose 6–14 weeks per revision to fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Matter Commons replaces that loop with one unified, traceable constraint graph that compiles directly into native FreeCAD/OpenSCAD and KiCad files and verifies fit, tolerances, DFM, and sourcing before a single chip is cut.
+By our project estimate, industrial hardware teams typically spend an estimated 6–14 weeks per revision on fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Our 12-month target is to compress that estimated 8-week engineering cycle into 10 minutes: Matter Commons is designed to replace that loop with one unified, traceable constraint graph that will compile directly into native FreeCAD/OpenSCAD and KiCad files and verify fit, tolerances, DFM, and sourcing before a single chip is cut.
 
 - **12-Month Vision & Q1–Q4 Roadmap:** [ROADMAP.md](ROADMAP.md)
 - **Live progress:** [PROGRESS.md](PROGRESS.md)

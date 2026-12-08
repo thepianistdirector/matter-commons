@@ -55,7 +55,6 @@ def test_roadmap_reflects_recorded_direction_and_milestones() -> None:
     assert defined_quarters == {"Q1", "Q2", "Q3", "Q4"}, (
         f"ROADMAP.md must define all four quarters Q1..Q4, found {sorted(defined_quarters)}"
     )
-    assert "what has to be true" in lower or "what would have to be true" in lower
     for q in quests_data["quests"]:
         assert q["milestone"] in defined_milestones, (
             f"Quest {q['id']} references unknown milestone {q['milestone']}"

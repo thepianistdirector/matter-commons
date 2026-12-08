@@ -2,9 +2,9 @@
 
 ## Purpose: What Changes for Engineers (and the World)
 
-Today, turning a two-page industrial hardware specification into a machined or molded enclosure, a 4-layer PCB, a sourced BOM, and a fab-ready order package burns **6 to 14 weeks** of senior mechanical and electronics engineering time—most of it lost in MCAD/ECAD handoffs, manual tolerance stackups, mounting-hole collisions caught after cutting metal, obsolete parts discovered at procurement, and weeks of fab-house DFM ping-pong.
+By our project estimate, turning a two-page industrial hardware specification into a machined or molded enclosure, a 4-layer PCB, a sourced BOM, and a fab-ready order package typically burns an estimated **6 to 14 weeks** of senior mechanical and electronics engineering time—most of it lost in MCAD/ECAD handoffs, manual tolerance stackups, mounting-hole collisions caught after cutting metal, obsolete parts discovered at procurement, and weeks of fab-house DFM ping-pong.
 
-**Our 12-month target:** compress **8 weeks of cross-discipline industrial hardware engineering into 10 minutes**. A senior mechanical or electronics engineer in heavy or regulated industry inputs a structured engineering brief (operating envelope, ingress target, power/I/O rails, target manufacturing process, and unit-cost/lead-time bounds) and in **one click** generates:
+**Our 12-month target:** compress an estimated **8 weeks of cross-discipline industrial hardware engineering into 10 minutes**. A senior mechanical or electronics engineer in heavy or regulated industry inputs a structured engineering brief (operating envelope, ingress target, power/I/O rails, target manufacturing process, and unit-cost/lead-time bounds) and in **one click** generates:
 
 - a **tolerance-verified, parametric FreeCAD / OpenSCAD enclosure**,
 - a **matching KiCad PCB layout, schematic link, and sourced BOM**,
@@ -21,7 +21,7 @@ An ambitious vision is worthless without naming the hard engineering problems it
 2. **Zero Opaque Meshes:** Every AI-synthesized output compiles into native, human-editable FreeCAD-Python, OpenSCAD, and KiCad S-expression sources. Senior engineers never accept black-box STLs they cannot edit or defend in a design review.
 3. **Closed-Loop Deterministic Self-Correction (`Synthesize → Verify → Repair`):** Generation is gated by real worst-case fit checks, CNC/injection/PCB DFM rules, and 24–48 VDC electrical/thermal sanity checks—iterating automatically until every check passes or surfacing the exact conflicting requirement.
 4. **Live Supply-Chain & Fab-Capability Grounding:** Part selection and geometry synthesis run against real distributor stock, lifecycle status, pricing, and fab-house capability envelopes, producing human-approved quote and order payloads without ever spending money autonomously.
-5. **Strict Evidence Boundaries:** Analytical/simulated estimates, manufacturer datasheet claims, and physical prototype measurements stay explicitly separated. **Regulated certification** (UL, CE, FDA, ATEX, IEC 61508 compliance signoff) stays permanently out of scope (`owner: 2026-12-08-matter-commons-matter-commons-out-of-scope-221f99`) so senior engineers always know what software verifies versus what accredited labs must certify.
+5. **Strict Evidence Boundaries:** Analytical/simulated estimates, manufacturer datasheet claims, and physical prototype measurements stay explicitly separated. **Regulated certification** (UL, CE, FDA, ATEX, IEC 61508 compliance signoff) stays out of scope (`owner: 2026-12-08-matter-commons-matter-commons-out-of-scope-221f99`) so senior engineers always know what software verifies versus what accredited labs must certify.
 
 ---
 
@@ -29,13 +29,13 @@ An ambitious vision is worthless without naming the hard engineering problems it
 
 ### Q1 — v0.1 "Industrial Reference Proof" (Months 1–3 · Milestones M1–M3)
 
-**What ships:** The reference **industrial environmental sensor (`MC-ENV-01`)** proved end-to-end (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`): formal spec validator, typed units/tolerances/coordinate-frame/design-lineage engine, editable OpenSCAD & FreeCAD-Python enclosure adapter, KiCad `.kicad_pcb` & BOM adapter, automated board-to-case 3D fit + worst-case tolerance-stackup verifier, and typed change-proposal impact analyzer.
+**What ships:** The reference **industrial environmental sensor (`MC-ENV-01`)** proved end-to-end (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`): formal spec validator, typed units/tolerances/coordinate-frame/design-lineage engine, editable OpenSCAD & FreeCAD-Python enclosure adapter, KiCad `.kicad_pcb` & BOM adapter, and automated board-to-case 3D fit + worst-case tolerance-stackup verifier—plus Q1 follow-on work for the industrial component provenance catalog (`MC-07`) and typed change-proposal impact analyzer (`MC-06`).
 
 **What a senior engineer can do:** Open a versioned industrial sensor design, modify any enclosure or PCB dimension, regenerate native FreeCAD/OpenSCAD and KiCad artifacts in seconds, automatically catch unit mismatches, oversized boards, displaced mounting holes, and wall/cutout collisions under worst-case tolerances, and inspect exact cross-artifact impact before accepting a change.
 
 ### Q2 — v0.4 "DFM-Hardened One-Click Copilot" (Months 4–6 · Milestone M4)
 
-**What ships:** Industrial component provenance catalog (separating datasheet claims from lab measurements), machine-checkable DFM/DFA rule engine (CNC 6061-T6 aluminum, sheet metal, injection molding, 2/4-layer industrial PCBs), electrical power-budget / temperature-derating / creepage-clearance gate for 24–48 VDC rails, and the closed-loop `matter-commons generate` AI copilot emitting complete fabrication bundles (editable CAD, KiCad PCB/Gerber plan, pick-and-place, BOM, fit + DFM + electrical reports).
+**What ships:** Machine-checkable DFM/DFA rule engine (CNC 6061-T6 aluminum, sheet metal, injection molding, 2/4-layer industrial PCBs), electrical power-budget / temperature-derating / creepage-clearance gate for 24–48 VDC rails, and the closed-loop `matter-commons generate` AI copilot emitting complete fabrication bundles (editable CAD, KiCad PCB/Gerber plan, pick-and-place CSV, BOM, fit + DFM + electrical reports).
 
 **What a senior engineer can do:** Supply a concise industrial hardware brief to `matter-commons generate` and receive a fit-verified, DFM-clean, editable enclosure + PCB + BOM fabrication bundle in minutes—with every tolerance, cutout, and copper clearance linked to its requirement and ready to open directly in FreeCAD and KiCad.
 
@@ -47,7 +47,7 @@ An ambitious vision is worthless without naming the hard engineering problems it
 
 ### Q4 — v1.0 "Multi-Device Industrial Hardware Copilot & Open Ecosystem" (Months 10–12 · Milestone M6)
 
-**What ships:** Multi-board and harness-aware synthesis across three distinct industrial hardware classes (environmental telemetry node, DIN-rail PLC/I/O module, rugged industrial motor/actuator controller), portable `.mcpack` open design archive with tool-version lockfiles and license auditing, first-article CMM/bench physical measurement ingestion closing the model-to-prototype loop, and an independent engineering reproduction & adapter conformance suite.
+**What ships:** Portable `.mcpack` open design archive with tool-version lockfiles and license auditing, first-article CMM/bench physical measurement ingestion closing the model-to-prototype loop, independent engineering reproduction & adapter conformance across a second industrial device class (`MC-12`), and follow-on Q4 multi-board/harness-aware synthesis across three industrial hardware classes (environmental telemetry node, DIN-rail PLC/I/O module, rugged motor/actuator controller). Follow-on Q4 quests for multi-board/harness synthesis and the third device class open once `MC-09` (Q2) lands.
 
 **What a senior engineer can do:** Go from industrial requirements to first-spin-right metal and PCBs across multiple hardware families in days instead of months, feed measured CMM/bench deviations straight back into parametric tolerances, and share self-contained `.mcpack` packages that any external team can reproduce without proprietary lock-in.
 

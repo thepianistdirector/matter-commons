@@ -8,14 +8,14 @@ All strategic decisions below are recorded by Lucas (owner) on 2026-12-08:
 
 - **12-month north star:** Compress 8 weeks of cross-discipline industrial hardware engineering into 10 minutes via an open-source AI copilot that generates manufacturing-ready, editable enclosures and PCBs in one click (`owner: 2026-12-08-matter-commons-matter-commons-north-star-347ae2`, `2026-12-08-matter-commons-matter-commons-ambition-direct-e5c671`).
 - **First users and contributors:** Senior mechanical and electronics engineers in heavy or regulated industry (`owner: 2026-12-08-matter-commons-matter-commons-audience-13426e`).
-- **First release (v0.1, Q1) proof:** The reference industrial environmental sensor (`MC-ENV-01`) end-to-end — formal specification, typed units/tolerances/design-lineage engine, parametric CAD and KiCad/BOM adapters, automated board-to-case fit verification, and typed change proposals (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`).
-- **Scope boundary:** Regulated certification (UL, CE, FDA, ATEX, IEC 61508 compliance signoff) is permanently out of scope. Direct purchasing and manufacturing integration (BOM sourcing, multi-fab quote packs, order-package handoff) IS in scope for Year 1 (Q3), always gated by explicit human approval before any spend (`owner: 2026-12-08-matter-commons-matter-commons-out-of-scope-221f99`).
+- **First release (v0.1, Q1) proof:** The reference industrial environmental sensor (`MC-ENV-01`) end-to-end — formal specification, typed units/tolerances/design-lineage engine, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit verification (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`).
+- **Scope boundary:** Regulated certification (UL, CE, FDA, ATEX, IEC 61508 compliance signoff) is out of scope. Direct purchasing and manufacturing integration (BOM sourcing, multi-fab quote packs, order-package handoff) IS in scope for Year 1 (Q3), always gated by explicit human approval before any spend (`owner: 2026-12-08-matter-commons-matter-commons-out-of-scope-221f99`).
 - **CI runner:** This is a public OSS repository; GitHub Actions runs on GitHub's free hosted `ubuntu-latest` runners (`owner: 2026-12-08-global-oss-public-repos-github-free-r-d5c787`).
 
 ## Architecture and stack
 
-- **Language & packaging:** Python 3.11+ (`pyproject.toml`), `pytest` for verification, `matter-commons` CLI (`src/matter_commons/cli.py`).
-- **Core engine (`src/matter_commons/`):** Pure-Python, deterministic modules for specifications, typed units/tolerances, coordinate frames, unified MCAD/ECAD/BOM constraint lineage, CAD & KiCad/BOM adapters, 3D fit/stackup verification, DFM/DFA & electrical/thermal gates, closed-loop copilot synthesis (`copilot/`), human-gated sourcing (`sourcing/`), and `.mcpack` portable archives.
+- **Language & packaging:** Python 3.11+ (`pyproject.toml`), `pytest` for verification, `matter-commons` CLI (`src/matter_commons/cli.py`, planned in `MC-01`).
+- **Core engine (`src/matter_commons/`, planned across M1–M6):** Pure-Python, deterministic modules for specifications, typed units/tolerances, coordinate frames, unified MCAD/ECAD/BOM constraint lineage, CAD & KiCad/BOM adapters, 3D fit/stackup verification, DFM/DFA & electrical/thermal gates, closed-loop copilot synthesis (`copilot/`), human-gated sourcing (`sourcing/`), and `.mcpack` portable archives.
 - **Native tool interoperability:** Compile to and parse real editable engineering formats (OpenSCAD `.scad`, FreeCAD-Python `.py`, KiCad `.kicad_pcb` S-expressions, structured CSV/JSON BOMs). Never substitute opaque meshes or uneditable renders.
 
 ## Engineering invariants
