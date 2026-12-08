@@ -4,13 +4,14 @@
     "name": "Matter Commons",
     "repo": "https://github.com/thepianistdirector/matter-commons",
     "license": "AGPL-3.0",
-    "north_star": "AI copilot to generate manufacturing-ready enclosures and PCBs in one click for senior mechanical and electronics engineers in heavy and regulated industries.",
-    "v0_1_proof": "Reference industrial environmental sensor end-to-end: specification, units/tolerances/lineage model, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit check."
+    "north_star": "Compress 8 weeks of industrial hardware engineering into 10 minutes: an open-source AI copilot generating tolerance-verified, DFM-clean, editable FreeCAD/OpenSCAD enclosures, KiCad PCBs, and human-gated manufacturing & purchasing packages in one click for senior engineers in heavy and regulated industries.",
+    "v0_1_proof": "Q1 reference industrial environmental sensor (MC-ENV-01) end-to-end: formal specification, typed units/tolerances/lineage engine, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit verification."
   },
   "quests": [
     {
       "id": "MC-01",
       "title": "Specify the industrial environmental sensor reference and CLI validator",
+      "quarter": "Q1",
       "milestone": "M1",
       "difficulty": "easy",
       "good_first_issue": true,
@@ -25,7 +26,6 @@
         "pyproject.toml",
         "specs/env-sensor-v1/**",
         "src/matter_commons/**",
-        "src/matter_commons/cli.py",
         "tests/test_spec_validator.py"
       ],
       "test_command": "pytest tests/test_spec_validator.py",
@@ -34,6 +34,7 @@
     {
       "id": "MC-02",
       "title": "Build units, tolerances, coordinate frames and design lineage engine",
+      "quarter": "Q1",
       "milestone": "M1",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -58,6 +59,7 @@
     {
       "id": "MC-03",
       "title": "Build the parametric mechanical enclosure CAD adapter",
+      "quarter": "Q1",
       "milestone": "M2",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -81,6 +83,7 @@
     {
       "id": "MC-04",
       "title": "Build the KiCad board outline, mounting-hole and BOM adapter",
+      "quarter": "Q1",
       "milestone": "M2",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -104,6 +107,7 @@
     {
       "id": "MC-05",
       "title": "Implement automated board-to-case fit and tolerance-stackup verification",
+      "quarter": "Q1",
       "milestone": "M3",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -128,6 +132,7 @@
     {
       "id": "MC-06",
       "title": "Implement typed design change proposals and cross-artifact impact analysis",
+      "quarter": "Q1",
       "milestone": "M3",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -151,6 +156,7 @@
     {
       "id": "MC-07",
       "title": "Create industrial component provenance schema and validator",
+      "quarter": "Q1",
       "milestone": "M1",
       "difficulty": "easy",
       "good_first_issue": true,
@@ -172,6 +178,7 @@
     {
       "id": "MC-08",
       "title": "Author machine-checkable DFM/DFA rule catalog for industrial enclosures and PCBs",
+      "quarter": "Q2",
       "milestone": "M2",
       "difficulty": "easy",
       "good_first_issue": true,
@@ -191,21 +198,48 @@
       "expected_deliverable": "DFM/DFA rule catalog (`rules/dfm/`), Python evaluator (`src/matter_commons/dfm.py`), and passing pytest suite."
     },
     {
+      "id": "MC-11",
+      "title": "Implement 24-48 VDC electrical power-budget, thermal derating and clearance gate",
+      "quarter": "Q2",
+      "milestone": "M4",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-04",
+        "MC-07"
+      ],
+      "objective": "Implement automated electrical and thermal sanity verification checking steady-state power budgets, ambient-to-junction temperature derating across -20 C..+70 C industrial envelopes, and IPC-2221 copper creepage/clearance margins for 24-48 VDC rails using declared electrical/net-spacing fixture inputs.",
+      "acceptance_criteria": [
+        "Validator calculates total BOM power dissipation and rejects designs exceeding the spec power ceiling or component temperature ratings.",
+        "Creepage/clearance checker flags declared 24-48 VDC net-spacing fixture inputs below configured IPC-2221 thresholds as failures and discloses assumptions explicitly.",
+        "Reports separate analytical estimates from measured lab thermal data."
+      ],
+      "scope_paths": [
+        "src/matter_commons/electrical_check.py",
+        "src/matter_commons/cli.py",
+        "tests/test_electrical_check.py"
+      ],
+      "test_command": "pytest tests/test_electrical_check.py",
+      "expected_deliverable": "Electrical/thermal gate module, CLI command (`matter-commons verify-electrical`), and pytest suite with positive and fault-injected fixtures."
+    },
+    {
       "id": "MC-09",
       "title": "Build one-click requirement-to-enclosure+PCB copilot pipeline and fab export bundle",
+      "quarter": "Q2",
       "milestone": "M4",
       "difficulty": "hard",
       "good_first_issue": false,
       "depends_on": [
         "MC-05",
         "MC-06",
-        "MC-08"
+        "MC-08",
+        "MC-11"
       ],
-      "objective": "Implement the deterministic synthesis pipeline (`matter-commons generate`) that takes a concise engineering brief, synthesizes editable enclosure CAD + KiCad PCB + BOM, gates output through automated fit and DFM checks, and emits a reproducible manufacturing export bundle.",
+      "objective": "Implement the closed-loop synthesis pipeline (`matter-commons generate`) that takes a concise industrial engineering brief, synthesizes editable enclosure CAD + KiCad PCB + BOM, gates output through automated fit, DFM, and electrical checks (repairing violated clearances automatically), and emits a reproducible manufacturing export bundle.",
       "acceptance_criteria": [
-        "Single CLI invocation produces a versioned bundle containing editable `.scad`/`.py` enclosure sources, `.kicad_pcb`, BOM CSV/JSON, fit report, and DFM report.",
-        "Bundle generation refuses to mark a design manufacturing-ready if any fit check or DFM rule fails.",
-        "End-to-end test proves two different engineering briefs produce distinct, fit-verified, editable bundles deterministically."
+        "Single CLI invocation produces a versioned bundle containing editable `.scad`/`.py` enclosure sources, `.kicad_pcb`, pick-and-place CSV (component refdes and XY coordinates verified against the generated board), BOM CSV/JSON, fit report, DFM report, and electrical report.",
+        "Bundle generation refuses to mark a design manufacturing-ready if any fit, DFM, or electrical gate fails.",
+        "End-to-end test proves two distinct industrial briefs produce distinct, fit-verified, editable bundles deterministically, with pick-and-place coordinates matching the generated `.kicad_pcb`."
       ],
       "scope_paths": [
         "src/matter_commons/copilot/**",
@@ -213,11 +247,12 @@
         "tests/test_copilot_pipeline.py"
       ],
       "test_command": "pytest tests/test_copilot_pipeline.py",
-      "expected_deliverable": "One-click copilot synthesis pipeline, `matter-commons generate` CLI entrypoint, and end-to-end pytest verification."
+      "expected_deliverable": "One-click closed-loop copilot synthesis pipeline, `matter-commons generate` CLI entrypoint, and end-to-end pytest verification."
     },
     {
       "id": "MC-10",
       "title": "Implement supplier BOM sourcing, quote-pack adapter and human-gated order handoff",
+      "quarter": "Q3",
       "milestone": "M5",
       "difficulty": "hard",
       "good_first_issue": false,
@@ -225,18 +260,44 @@
         "MC-07",
         "MC-09"
       ],
-      "objective": "Implement a pluggable supplier/manufacturer quote adapter that maps a verified BOM and fab bundle to distributor/fab payloads, flags stock/obsolescence/lead-time risks, and enforces an explicit human-approval gate before any purchase or fabrication submission.",
+      "objective": "Implement a pluggable supplier and fab-house quote adapter that maps a verified BOM and fab bundle to distributor/manufacturer payloads, flags stock, obsolescence, and lead-time risks, proposes verified alternates, and enforces a hard human-approval gate before any spend or order submission.",
       "acceptance_criteria": [
-        "Adapter generates deterministic offline quote-request payloads for PCB fab, enclosure fab, and electronic BOM sourcing using mock/fixture provider feeds (no live spend in tests).",
-        "Obsolete, out-of-stock, or unapproved-lifecycle parts are flagged before quote handoff.",
-        "Attempting to submit an order without an explicit human-approval token/signature raises a hard authorization error."
+        "Adapter generates deterministic offline quote-request payloads for PCB/PCBA fab, enclosure fab, and electronic BOM sourcing using fixture provider feeds (zero live spend in tests).",
+        "Obsolete, out-of-stock, or unapproved-lifecycle parts are flagged with alternate candidates before quote handoff.",
+        "Attempting to execute an order without an explicit human-approval authorization token raises a hard authorization error."
       ],
       "scope_paths": [
         "src/matter_commons/sourcing/**",
+        "src/matter_commons/cli.py",
         "tests/test_sourcing_handoff.py"
       ],
       "test_command": "pytest tests/test_sourcing_handoff.py",
-      "expected_deliverable": "Sourcing & quote-pack adapter, human-approval spend gate, fixture provider implementations, and passing pytest suite."
+      "expected_deliverable": "Sourcing & quote-pack adapter, CLI command (`matter-commons quote-order`), hard human-approval spend gate, and passing pytest suite."
+    },
+    {
+      "id": "MC-12",
+      "title": "Build portable .mcpack design archive and physical measurement feedback ingestor",
+      "quarter": "Q4",
+      "milestone": "M6",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "depends_on": [
+        "MC-09"
+      ],
+      "objective": "Implement the self-contained `.mcpack` open design archive exporter/importer (requirements, lineage, editable CAD/KiCad sources, BOM, tool-version lockfile, license manifest), an ingestor that compares first-article CMM/bench physical measurements against model tolerances, and an independent reproduction conformance check exercising a second industrial device fixture through the core adapters without core changes.",
+      "acceptance_criteria": [
+        "Exported `.mcpack` archive reopens cleanly in a clean directory without private files and fails clearly if required tool versions or licenses are missing/incompatible.",
+        "Physical measurement ingestor records built revision and test equipment, computes measured-vs-nominal deviations, and flags out-of-tolerance features while tagging measured records separately from analytical estimates.",
+        "Independent reproduction test validates a second industrial device fixture (e.g., DIN-rail I/O node) through the existing CAD/KiCad/fit adapters without core adapter changes."
+      ],
+      "scope_paths": [
+        "specs/din-rail-io-v1/**",
+        "src/matter_commons/pack.py",
+        "src/matter_commons/cli.py",
+        "tests/test_mcpack_and_measurements.py"
+      ],
+      "test_command": "pytest tests/test_mcpack_and_measurements.py",
+      "expected_deliverable": "Portable `.mcpack` archive & measurement feedback module, CLI command (`matter-commons pack`), and passing pytest suite."
     }
   ]
 }

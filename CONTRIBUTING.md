@@ -4,10 +4,10 @@ Welcome! Matter Commons is built by senior mechanical engineers, electronics eng
 
 ## Quick start
 
-1. Pick an open task from [tanduna/quests.json](tanduna/quests.json) (`MC-01`..`MC-10`) or the GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Starter tasks with no prerequisites are tagged `good first issue`.
+1. Pick an open task from [tanduna/quests.json](tanduna/quests.json) (`MC-01`..`MC-12`) or the GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Starter tasks with no prerequisites are tagged `good first issue`.
 2. Comment on the issue (or claim the quest on Tanduna) so contributors do not duplicate work.
 3. Read [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md) to align with the project's engineering invariants.
-4. For new `MC-*` quests, fork or branch from `main`, implement test-first (failing test before fix/feature), and run the quest's `test_command`. (If you are completing a legacy saved `W*-T*` Tanduna task revision, follow its pinned base commit and contract in [TASKS.md](TASKS.md) until those revisions are synced to `MC-01`..`MC-10`.)
+4. For new `MC-*` quests, fork or branch from `main`, implement test-first (failing test before fix/feature), and run the quest's `test_command`. (If you are completing a legacy saved `W*-T*` Tanduna task revision, follow its pinned base commit and contract in [TASKS.md](TASKS.md) until those revisions are synced to `MC-01`..`MC-12`.)
 5. Open a focused Pull Request against `main`.
 
 ## Pull Request checklist

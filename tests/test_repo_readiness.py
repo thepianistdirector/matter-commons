@@ -51,9 +51,16 @@ def test_roadmap_reflects_recorded_direction_and_milestones() -> None:
     quests_data = json.loads((REPO_ROOT / "tanduna/quests.json").read_text(encoding="utf-8"))
     defined_milestones = set(re.findall(r"^##\s+(M\d+)\b", roadmap, flags=re.MULTILINE))
     assert len(defined_milestones) >= 4, "ROADMAP.md must define milestones M1..Mn"
+    defined_quarters = set(re.findall(r"^###?\s+(Q[1-4])\b", roadmap, flags=re.MULTILINE))
+    assert defined_quarters == {"Q1", "Q2", "Q3", "Q4"}, (
+        f"ROADMAP.md must define all four quarters Q1..Q4, found {sorted(defined_quarters)}"
+    )
     for q in quests_data["quests"]:
         assert q["milestone"] in defined_milestones, (
             f"Quest {q['id']} references unknown milestone {q['milestone']}"
+        )
+        assert q.get("quarter") in defined_quarters, (
+            f"Quest {q['id']} must map to a valid quarter Q1..Q4"
         )
 
 
@@ -75,6 +82,7 @@ def test_tanduna_quests_manifest_valid_and_pickable() -> None:
     required_fields = (
         "id",
         "title",
+        "quarter",
         "milestone",
         "difficulty",
         "objective",
