@@ -1,7 +1,7 @@
 {
   "quarter": "Q1 · Dec 2026–Feb 2027",
   "publicationProposal": "prp_572e81193aa6a24b0632bdd29c90ce83",
-  "note": "Wave grouping for the Q1 quarter plan. The 53 new quests are submitted on Tanduna as one plan; MC-02, MC-07 and MC-08 are already published in the wave-1 plan and belong to Wave 1 here. When Tanduna's re-plan feature ships, this file is applied in one step.",
+  "note": "Wave grouping for the Q1 quarter plan. The 53 new quests are submitted on Tanduna as one plan; MC-02, MC-07 and MC-08 are already published in the wave-1 plan and belong to Wave 1 here. When Tanduna's re-plan feature ships, this file is applied in one step. Quests MC-03..MC-06, MC-09, MC-11 and MC-12 here are the first Q1 slices of the roadmap epics with the same ID (see sliceOf); the epics stay open. Wave 6 ends on Mar 1, one day into Q2.",
   "waves": [
     {
       "wave": 1,
@@ -154,7 +154,9 @@
           "dependsOn": [
             "MC-25",
             "MC-46"
-          ]
+          ],
+          "sliceOf": "MC-11 (#14) electrical gate (Q2)",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         },
         {
           "id": "MC-29",
@@ -355,7 +357,9 @@
           "dependsOn": [
             "MC-23",
             "MC-24"
-          ]
+          ],
+          "sliceOf": "MC-03 (#5) enclosure CAD adapter",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         },
         {
           "id": "MC-04",
@@ -365,7 +369,9 @@
           "dependsOn": [
             "MC-30",
             "MC-08"
-          ]
+          ],
+          "sliceOf": "MC-04 (#6) KiCad and BOM adapter",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         },
         {
           "id": "MC-05",
@@ -376,7 +382,9 @@
             "MC-22",
             "MC-28",
             "MC-35"
-          ]
+          ],
+          "sliceOf": "MC-05 (#7) fit verification",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         }
       ]
     },
@@ -434,7 +442,9 @@
           "size": "S",
           "dependsOn": [
             "MC-39"
-          ]
+          ],
+          "sliceOf": "MC-06 (#8) change proposals",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         },
         {
           "id": "MC-54",
@@ -486,7 +496,9 @@
           "dependsOn": [
             "MC-15",
             "MC-19"
-          ]
+          ],
+          "sliceOf": "MC-09 (#11) one-click copilot pipeline (Q2)",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         }
       ]
     },
@@ -539,7 +551,9 @@
           "dependsOn": [
             "MC-42",
             "MC-43"
-          ]
+          ],
+          "sliceOf": "MC-12 (#15) .mcpack and measurement feedback (Q4)",
+          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
         },
         {
           "id": "MC-57",

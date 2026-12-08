@@ -16,6 +16,11 @@ def _load(path: pathlib.Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _check_text(value, limit: int, where: str) -> None:
+    assert isinstance(value, str), f"{where}: must be a string"
+    assert 0 < len(value.strip()) and len(value) <= limit, f"{where}: 1-{limit} chars"
+
+
 def _check_goals(goals: list[str], where: str) -> None:
     assert isinstance(goals, list) and 1 <= len(goals) <= 8, f"{where}: 1-8 goals"
     for goal in goals:
@@ -26,13 +31,13 @@ def _check_goals(goals: list[str], where: str) -> None:
 def test_roadmap_json_has_exact_shape_and_limits() -> None:
     roadmap = _load(ROADMAP)
     assert set(roadmap) == {"vision", "horizons", "quarters"}
-    assert 0 < len(roadmap["vision"]) <= 1200
+    _check_text(roadmap["vision"], 1200, "vision")
 
     horizons = roadmap["horizons"]
     assert [h["label"] for h in horizons] == ["5 years", "3 years", "12 months"]
     for horizon in horizons:
         assert set(horizon) == {"label", "summary", "goals"}
-        assert 0 < len(horizon["summary"]) <= 800
+        _check_text(horizon["summary"], 800, horizon["label"])
         _check_goals(horizon["goals"], horizon["label"])
 
     quarters = roadmap["quarters"]
@@ -44,8 +49,8 @@ def test_roadmap_json_has_exact_shape_and_limits() -> None:
     ]
     for quarter in quarters:
         assert set(quarter) == {"label", "status", "theme", "summary", "goals"}
-        assert 0 < len(quarter["theme"]) <= 120
-        assert 0 < len(quarter["summary"]) <= 800
+        _check_text(quarter["theme"], 120, quarter["label"])
+        _check_text(quarter["summary"], 800, quarter["label"])
         _check_goals(quarter["goals"], quarter["label"])
 
 

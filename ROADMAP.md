@@ -52,9 +52,9 @@ The machine-readable version of this roadmap lives in [`tanduna/roadmap.json`](t
 - a design review pack;
 - a portable `.mcpack` file per design.
 
-**What a senior engineer can do:** Open the reference sensor, change any enclosure or board dimension, rebuild native FreeCAD/OpenSCAD and KiCad files with one command, and see at once whether the board still fits under worst-case tolerances, whether every part survives −20 to +70 °C, and what the change touches before accepting it.
+**What a senior engineer can do:** Open the reference sensor, change any enclosure or board dimension, rebuild native FreeCAD/OpenSCAD and KiCad files with one command, and see at once whether the board still fits under worst-case tolerances, whether every part's and seal's documented temperature rating covers −20 to +70 °C (a check of ratings, not of physical survival, which needs measured evidence), and what the change touches before accepting it.
 
-**Q1 in six two-week waves** (56 quests: MC-02, MC-07 and MC-08 are already published, and 53 new quests are in one Tanduna plan; the grouping is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)):
+**Q1 in six two-week waves** (56 quests: MC-02, MC-07 and MC-08 are already published, and 53 new quests are in one Tanduna plan; the grouping is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)). The Q1 quests numbered MC-03..MC-06, MC-09, MC-11 and MC-12 are first slices of the milestone epics below with the same ID; those epics stay open until their full scope ships. Wave 6 ends on Mar 1, one day into Q2:
 
 1. **Dec 8–21 — Foundations anyone can start on today.** Units and lineage engine, component and DFM catalogs, a published JSON Schema for specs, the board's electronics record, a KiCad file reader, evidence labels on every number, lint in CI, a contributor quickstart and a plain-language guide to the sensor.
 2. **Dec 22–Jan 4 — Every dimension traces back to a requirement.** Lineage and coverage commands, absolute versus relative temperatures, a written assumptions register, a lineage graph, a materials catalog, the 24 V power budget, the parts-list export, the KiCad outline and holes, and the change-proposal format.
