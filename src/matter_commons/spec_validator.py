@@ -255,9 +255,17 @@ def validate_spec_data(data: Any) -> ValidationResult:
                         )
                     )
             verifies = test.get("verifies", [])
-            if isinstance(verifies, list):
+            if not isinstance(verifies, list):
+                errors.append(
+                    ValidationIssue(
+                        "INVALID_VERIFIES",
+                        f"{prefix}.verifies",
+                        "Physical test 'verifies' must be a list of requirement ids.",
+                    )
+                )
+            else:
                 for req_ref in verifies:
-                    if req_ref not in seen_ids:
+                    if not isinstance(req_ref, str) or req_ref not in seen_ids:
                         errors.append(
                             ValidationIssue(
                                 "UNKNOWN_VERIFIED_REQ",

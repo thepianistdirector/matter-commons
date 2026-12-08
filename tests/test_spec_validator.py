@@ -146,3 +146,19 @@ def test_cli_validate_spec_exit_codes_and_json_output(tmp_path: pathlib.Path) ->
     bad_payload = json.loads(bad_proc.stdout)
     assert bad_payload["ok"] is False
     assert any(err["code"] == "REGULATED_USE_FORBIDDEN" for err in bad_payload["errors"])
+
+
+def test_rejects_malformed_physical_test_verifies() -> None:
+    from matter_commons.spec_validator import validate_spec_data
+
+    spec_obj = _load_ref_spec()
+    spec_obj["physical_tests_required"][0]["verifies"] = [{"id": "REQ-ENV-001"}]
+    res1 = validate_spec_data(spec_obj)
+    assert not res1.ok
+    assert "UNKNOWN_VERIFIED_REQ" in {e.code for e in res1.errors}
+
+    spec_str = _load_ref_spec()
+    spec_str["physical_tests_required"][0]["verifies"] = "REQ-ENV-001"
+    res2 = validate_spec_data(spec_str)
+    assert not res2.ok
+    assert "INVALID_VERIFIES" in {e.code for e in res2.errors}
