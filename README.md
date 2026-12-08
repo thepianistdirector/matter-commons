@@ -9,7 +9,7 @@ Matter Commons is building an open-source (AGPL-3.0) **AI hardware copilot** for
 
 ## Why this matters
 
-By our project estimate, industrial hardware teams typically spend an estimated 6–14 weeks per revision on fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Our 12-month target is to compress that estimated 8-week engineering cycle into 10 minutes: Matter Commons is designed to replace that loop with one unified, traceable constraint graph that will compile directly into native FreeCAD/OpenSCAD and KiCad files and verify fit, tolerances, DFM, and sourcing before a single chip is cut.
+By our project estimate, industrial hardware teams typically spend 6–14 weeks per revision on fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Our 12-month target is to compress that estimated 8-week engineering cycle into 10 minutes: Matter Commons is designed to replace that loop with one unified, traceable constraint graph that will compile directly into native FreeCAD/OpenSCAD and KiCad files and verify fit, tolerances, DFM, and sourcing before a single chip is cut.
 
 - **12-Month Vision & Q1–Q4 Roadmap:** [ROADMAP.md](ROADMAP.md)
 - **Live progress:** [PROGRESS.md](PROGRESS.md)

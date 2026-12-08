@@ -211,7 +211,7 @@
       "objective": "Implement automated electrical and thermal sanity verification checking steady-state power budgets, ambient-to-junction temperature derating across -20 C..+70 C industrial envelopes, and IPC-2221 copper creepage/clearance margins for 24-48 VDC rails using declared electrical/net-spacing fixture inputs.",
       "acceptance_criteria": [
         "Validator calculates total BOM power dissipation and rejects designs exceeding the spec power ceiling or component temperature ratings.",
-        "Creepage/clearance checker evaluates declared 24-48 VDC net-spacing fixture inputs against configured IPC-2221 thresholds and discloses assumptions explicitly.",
+        "Creepage/clearance checker flags declared 24-48 VDC net-spacing fixture inputs below configured IPC-2221 thresholds as failures and discloses assumptions explicitly.",
         "Reports separate analytical estimates from measured lab thermal data."
       ],
       "scope_paths": [
