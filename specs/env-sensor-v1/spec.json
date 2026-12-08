@@ -215,7 +215,7 @@
         "REQ-ENV-013"
       ],
       "status": "not_run",
-      "procedure": "Measure machined 6061-T6 enclosure cavity, boss pitch, wall thickness, and M12 cutout on first-article unit; verify 4x M3 fastener assembly without PCB bow."
+      "procedure": "On the first-article unit, measure external enclosure length, width and height (REQ-ENV-001, REQ-ENV-011, REQ-ENV-012) against their +/-0.15 mm tolerances; measure wall thickness, cavity, X and Y boss pitch, and M12 cutout; verify 4x M3 fastener assembly without PCB bow."
     },
     {
       "id": "PT-02",
