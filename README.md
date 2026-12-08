@@ -3,7 +3,7 @@
 **Turn 8 weeks of industrial mechanical + PCB engineering into 10 minutes.**
 Matter Commons is building an open-source (AGPL-3.0) **AI hardware copilot** for **senior mechanical and electronics engineers in heavy and regulated industries** whose 12-month goal is generating **manufacturing-ready, editable enclosures and PCBs in one click**—complete with worst-case tolerance stackup checks, DFM/DFA and electrical/thermal gates, native FreeCAD/OpenSCAD and KiCad sources, and human-gated direct purchasing and fabrication handoff.
 
-> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-05`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end (with `MC-06` and `MC-07` following in Q1).
+> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-05`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end (with `MC-06` and `MC-07` following in Q1). `MC-01` (reference spec + `matter-commons validate-spec`) is delivered; `MC-02`..`MC-05` are open quests.
 
 ![Matter Commons: aspirational vision reference, not a product screenshot](assets/vision-concept.png)
 
@@ -29,6 +29,7 @@ Requires Python 3.11+:
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest
+.venv/bin/matter-commons validate-spec specs/env-sensor-v1/spec.json
 ```
 
 All PRs run automated checks on GitHub Actions (`.github/workflows/ci.yml`, `ubuntu-latest`).

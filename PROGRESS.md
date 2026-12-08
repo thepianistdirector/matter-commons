@@ -16,9 +16,11 @@ Current status of **Matter Commons** (`main`).
   - Legacy planning docs (`TASKS.md`, `project-plan.json`, `task-contracts.json`) marked as superseded by `tanduna/quests.json`.
   - Python 3.11+ `pyproject.toml`, readiness test suite (`tests/test_repo_readiness.py`), `.github/review-models.json`, and GitHub Actions CI (`.github/workflows/ci.yml` on `ubuntu-latest`, per `2026-12-08-global-oss-public-repos-github-free-r-d5c787`) active and green.
 
-## Next up
+- **MC-01 delivered (PR #17, closes #3):** `specs/env-sensor-v1/spec.json` + `SPEC.md` (14 requirements: 13 measurable, 1 explicitly unresolved; 4 physical tests `not_run`), `matter-commons validate-spec` with structured diagnostics for missing checks, missing rationale, regulated-certification claims, unbacked physical-test results and malformed input.
 
-- Build **T2 (`MC-01`, #3)**: Reference industrial environmental sensor spec & `matter-commons validate-spec` CLI.
-- Build **T3 (`MC-02`)**: Units, tolerances, coordinate frames & cross-artifact design lineage engine.
-- Build **T4 (`MC-03`)** & **T5 (`MC-04`)**: Parametric enclosure CAD adapter and KiCad board & BOM adapter.
-- Build **T6 (`MC-05`)**: Automated board-to-case fit & clearance verifier.
+## Next up (open quests for contributors)
+
+- **`MC-02`** (#4): Units, tolerances, coordinate frames & cross-artifact design lineage engine (builds on `MC-01`).
+- **`MC-03`** (#5) & **`MC-04`** (#6): Parametric enclosure CAD adapter and KiCad board & BOM adapter.
+- **`MC-05`** (#7): Automated board-to-case fit & clearance verifier.
+- Starter quests with no prerequisites: **`MC-07`** (#9) provenance catalog, **`MC-08`** (#10) DFM/DFA rule catalog.

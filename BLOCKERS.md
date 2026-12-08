@@ -2,8 +2,8 @@
 
 Items that require Lucas (owner) or external access before they can be closed. Newest first.
 
-## 2026-12-08 — Publish Matter Commons project and quests to tanduna.com via MCP (and re-sync legacy W*-T* revisions)
+## 2026-12-08 — Create the Matter Commons project on tanduna.com, then publish roadmap and quests
 Task/PR: Tracking issue #1   Branch: main
-Blocked on: Tanduna MCP server (`tanduna.*` tools) is not yet available in this environment; waiting for Lucas's root thread to notify when MCP access to `tanduna.com` is ready. Once available, the saved legacy `W*-T*` Tanduna task revisions must also be re-synced/superseded by `MC-01`..`MC-12` in `tanduna/quests.json`.
-Options: Wait for root thread MCP notification (cost: $0, reversible) / Manually import `tanduna/quests.json` in the Tanduna web UI (cost: owner time)   Recommendation: Wait for MCP notification while continuing repo-side builds; `tanduna/quests.json` and matching GitHub `quest` issues (#3–#12, #14–#15) are ready to sync immediately once MCP tools appear.
-Evidence: Tool catalog inspected at session start; no `tanduna.*` MCP tools declared yet.
+Blocked on: The Tanduna root thread or Lucas must confirm or create the public `matter-commons` project on tanduna.com. The `tanduna.*` MCP tools are available, but `tanduna.projects.search("matter-commons")` returns no project, and creating a public project is a public action this project's agents do not take on their own. Once it exists, the saved legacy `W*-T*` Tanduna task revisions must also be superseded by `MC-01`..`MC-12` from `tanduna/quests.json`.
+Options: Tanduna root/Lucas creates the project, then this project's agent syncs ROADMAP.md and `tanduna/quests.json` through MCP (cost: $0, reversible) / Lucas imports `tanduna/quests.json` in the Tanduna web UI (cost: owner time)   Recommendation: the first option. `tanduna/quests.json` and the matching GitHub `quest` issues (#3–#12, #14–#15) are ready to load; contributors can already pick quests from GitHub.
+Evidence: 2026-12-08 ~14:50Z, `tanduna.projects.search("matter-commons")` -> `{"projects":[]}`. The README link `tanduna.com/projects/matter-commons` resolves only once the project exists.

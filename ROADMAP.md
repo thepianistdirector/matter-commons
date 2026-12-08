@@ -59,7 +59,7 @@ An ambitious vision is worthless without naming the hard engineering problems it
 
 **Observable outcome:** Versioned `MC-ENV-01` reference spec + typed units/tolerances/coordinate-frame/lineage engine + industrial component provenance schema catching unit mismatches, orphan dimensions, clearance conflicts, and unbacked physical claims in automated tests.
 
-- **MC-01** *(Q1)*: Specify the industrial environmental sensor reference (`specs/env-sensor-v1/`) and build `matter-commons validate-spec`.
+- **MC-01** *(Q1, delivered in PR #17)*: Specify the industrial environmental sensor reference (`specs/env-sensor-v1/`) and build `matter-commons validate-spec`.
 - **MC-02** *(Q1)*: Build typed units, bilateral/unilateral tolerances, coordinate frames, and cross-artifact design lineage engine.
 - **MC-07** *(Q1)*: Create industrial component provenance schema and datasheet-vs-measured validator.
 
