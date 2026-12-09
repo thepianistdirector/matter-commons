@@ -14,7 +14,7 @@ Blocked on: Tanduna `add_image` accepting an image URL from the connected repo (
 Options: upload by URL once supported (cost: $0)   Recommendation: that.
 Evidence: `tanduna.projects.get(matter-commons)` -> no images yet.
 
-## 2026-12-08 — Orphaned quest copies and open polls on Tanduna
+## 2026-12-08 — Orphaned quest copies and open polls on Tanduna (resolved 2026-12-09: the five stuck submissions are withdrawn with `task_publications.withdraw`, which cancels their quests; the unlinked polls `prp_14a264…` and `prp_796d…` are declined and CANCELLED)
 Task/PR: proposals `prp_14a264…`, `prp_0857…`; publication `tpub_a00219…`   Branch: n/a
 Blocked on: Lucas or Tanduna cleanup. An earlier submission of this quarter (`tpub_a00219…`, review CHANGES_REQUESTED) locked 53 earlier quest versions that can no longer be edited or reused, and two older polls are still open. They are not published, so contributors do not see them.
 Options: Tanduna archives them when re-plan ships / Lucas closes the polls in the web UI   Recommendation: archive with re-plan.

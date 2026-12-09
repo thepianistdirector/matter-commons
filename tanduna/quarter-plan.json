@@ -651,17 +651,25 @@
     ],
     "history": [
       {
-        "idPrefix": "tpub_a00219ea",
-        "status": "SUBMITTED",
+        "id": "tpub_a00219ea68c4fb083427fb265614336a",
+        "proposal": "prp_0857cfb27825a2ff64277cbd4f0d6801",
+        "status": "WITHDRAWN",
         "review": "CHANGES_REQUESTED",
-        "note": "first submission; frozen, left as is"
+        "note": "first submission; frozen, withdrawn 2026-12-09"
       },
       {
         "id": "tpub_bb8b8f4209321506e47295fff26a76fb",
         "proposal": "prp_572e81193aa6a24b0632bdd29c90ce83",
-        "status": "SUBMITTED",
+        "status": "WITHDRAWN",
         "review": "CHANGES_REQUESTED",
-        "note": "one blocking finding (MC-24); frozen, superseded by the correction"
+        "note": "one blocking finding (MC-24); withdrawn 2026-12-09, superseded by the correction"
+      },
+      {
+        "id": "tpub_07b71eba74729a5792c74f4671422bd6",
+        "proposal": "prp_327ce4f2c7ba43fab8c2dd7a75ab1b48",
+        "status": "WITHDRAWN",
+        "review": "CHANGES_REQUESTED",
+        "note": "rev 3 self-review (MC-53, MC-40); withdrawn 2026-12-09, superseded by the correction"
       }
     ]
   }
