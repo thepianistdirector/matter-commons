@@ -1,654 +1,12 @@
 {
   "quarter": "Q1 · Dec 2026–Feb 2027",
-  "publicationProposal": "prp_ddda24ed43c9934066cbb38f0845e7d9",
-  "note": "Wave grouping for the Q1 quarter plan. The 53 new quests are published on Tanduna as one plan, created with task_publications.create_correction from the earlier frozen submission and fixed before review. MC-02, MC-07 and MC-08 are published in the wave-1 plan and belong to Wave 1 here. Quests MC-03..MC-06, MC-09, MC-11 and MC-12 here are the first Q1 slices of the roadmap epics with the same ID (see sliceOf); the epics stay open. Wave 6 ends on Mar 1, one day into Q2.",
-  "waves": [
-    {
-      "wave": 1,
-      "name": "Wave 1 · Dec 8–21: Foundations anyone can start on today",
-      "start": "2026-12-08",
-      "end": "2026-12-21",
-      "outcome": "New contributors can pick up independent work while the units engine, parts catalog and manufacturing rules land: a spec schema, evidence labels, a KiCad file core, the electronics record and plain-language docs.",
-      "quests": [
-        {
-          "id": "MC-02",
-          "taskId": "tsk_0d3bce953fa755c13bc5a30a71495f2e",
-          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)"
-        },
-        {
-          "id": "MC-07",
-          "taskId": "tsk_96fc04d7092a1e154e8fcbfcab5e20bd",
-          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)"
-        },
-        {
-          "id": "MC-08",
-          "taskId": "tsk_0ec595a7ae55e4237efef6c91c39acc7",
-          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)"
-        },
-        {
-          "id": "MC-17",
-          "taskId": "tsk_2019d400562cb1f82f6f4f9f90579fe5",
-          "title": "Published JSON Schema for specifications",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-25",
-          "taskId": "tsk_d80bac6faa51686679fef502e0f1db4d",
-          "title": "Electronics record for the sensor",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-26",
-          "taskId": "tsk_f909e72e661bef5155cc49ca102a4cdd",
-          "title": "KiCad file reader and writer core",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-46",
-          "taskId": "tsk_ee3069ad551a439584e6ac888cd6b1b2",
-          "title": "Evidence labels on every engineering number",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-47",
-          "taskId": "tsk_668b017c2e2a089ad8be41e564c1f4b8",
-          "title": "Lint check in CI",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-48",
-          "taskId": "tsk_9ee9dbf3a138ac14719c943a04b47a94",
-          "title": "List the decisions the specification still needs",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-49",
-          "taskId": "tsk_e444bce94ac0a726503bb44bde83d705",
-          "title": "Contributor quickstart that works on the first try",
-          "size": "S",
-          "dependsOn": []
-        },
-        {
-          "id": "MC-51",
-          "taskId": "tsk_71e65e69430ae4e88b7fae99e2552c72",
-          "title": "Plain-language guide to the reference sensor",
-          "size": "S",
-          "dependsOn": []
-        }
-      ]
-    },
-    {
-      "wave": 2,
-      "name": "Wave 2 · Dec 22–Jan 4: Every dimension traces back to a requirement",
-      "start": "2026-12-22",
-      "end": "2027-01-04",
-      "outcome": "Running one command on the reference sensor shows which requirement or written assumption justifies each dimension, and which requirements nothing checks yet.",
-      "quests": [
-        {
-          "id": "MC-13",
-          "taskId": "tsk_50b5cd9a172fab6988e51019da5a3d65",
-          "title": "Lineage check command",
-          "size": "S",
-          "dependsOn": [
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-14",
-          "taskId": "tsk_b904478760f2b1d1fa015aa333a4e6ba",
-          "title": "Absolute and relative temperatures",
-          "size": "S",
-          "dependsOn": [
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-15",
-          "taskId": "tsk_ec5318630a9326e35337fd9c5b4c1396",
-          "title": "Requirement coverage report",
-          "size": "S",
-          "dependsOn": [
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-16",
-          "taskId": "tsk_114118d8364059fd6305a163616b5156",
-          "title": "Written assumptions register",
-          "size": "S",
-          "dependsOn": [
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-52",
-          "taskId": "tsk_c51c0c7cc1e04d4a5efc25ab6c61f96f",
-          "title": "See why a dimension has its value",
-          "size": "S",
-          "dependsOn": [
-            "MC-13",
-            "MC-16",
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-50",
-          "taskId": "tsk_61f4290f2d97b5f8f44f233c8c6fddea",
-          "title": "Materials and seals catalog",
-          "size": "S",
-          "dependsOn": [
-            "MC-46",
-            "MC-07"
-          ]
-        },
-        {
-          "id": "MC-11",
-          "taskId": "tsk_88ca0cdf52b3aa5112ec14d5616bc5f4",
-          "title": "Power budget for the 24 V sensor",
-          "size": "S",
-          "dependsOn": [
-            "MC-25",
-            "MC-46"
-          ],
-          "sliceOf": "MC-11 (#14) electrical gate (Q2)",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        },
-        {
-          "id": "MC-29",
-          "taskId": "tsk_8e7876db67b8d0e58033a740f500c1ef",
-          "title": "Bill of materials export",
-          "size": "S",
-          "dependsOn": [
-            "MC-25",
-            "MC-26"
-          ]
-        },
-        {
-          "id": "MC-27",
-          "taskId": "tsk_691df157b6e35028b3f4585155d092fd",
-          "title": "Board outline and mounting holes in KiCad",
-          "size": "M",
-          "dependsOn": [
-            "MC-25",
-            "MC-26",
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-37",
-          "taskId": "tsk_e2c876289d6a9d7f63a7bf0decc1126d",
-          "title": "Change proposal format",
-          "size": "S",
-          "dependsOn": [
-            "MC-02"
-          ]
-        }
-      ]
-    },
-    {
-      "wave": 3,
-      "name": "Wave 3 · Jan 5–18: Enclosure and board exist as editable files",
-      "start": "2027-01-05",
-      "end": "2027-01-18",
-      "outcome": "The sensor's aluminium enclosure is generated as OpenSCAD and FreeCAD files, and its circuit board as a KiCad file with a parts list, all editable by an engineer.",
-      "quests": [
-        {
-          "id": "MC-19",
-          "taskId": "tsk_26169fd87bf201a3e6e74d8636f82688",
-          "title": "Enclosure parameter model",
-          "size": "S",
-          "dependsOn": [
-            "MC-16",
-            "MC-02"
-          ]
-        },
-        {
-          "id": "MC-20",
-          "taskId": "tsk_159df8bd951a28272c2052ebb3323f18",
-          "title": "OpenSCAD enclosure generator",
-          "size": "M",
-          "dependsOn": [
-            "MC-19"
-          ]
-        },
-        {
-          "id": "MC-21",
-          "taskId": "tsk_3e5b40a2648a58c1c8d4fd82e53ac85c",
-          "title": "FreeCAD enclosure generator",
-          "size": "M",
-          "dependsOn": [
-            "MC-19",
-            "MC-20"
-          ]
-        },
-        {
-          "id": "MC-22",
-          "taskId": "tsk_0e29a95a67c8591fe937b1f10978ff34",
-          "title": "Enclosure geometry manifest",
-          "size": "S",
-          "dependsOn": [
-            "MC-19"
-          ]
-        },
-        {
-          "id": "MC-23",
-          "taskId": "tsk_3201a5da7f9fdd42d38521e541549fcf",
-          "title": "Export-CAD command",
-          "size": "S",
-          "dependsOn": [
-            "MC-20",
-            "MC-21",
-            "MC-22"
-          ]
-        },
-        {
-          "id": "MC-24",
-          "taskId": "tsk_f46320b34fcd8fa75827a55224a0171c",
-          "title": "Lid gasket groove",
-          "size": "S",
-          "dependsOn": [
-            "MC-16",
-            "MC-20",
-            "MC-21"
-          ]
-        },
-        {
-          "id": "MC-28",
-          "taskId": "tsk_0ca7c813883ef978c14245cac44b14db",
-          "title": "Component placement in KiCad",
-          "size": "M",
-          "dependsOn": [
-            "MC-27"
-          ]
-        },
-        {
-          "id": "MC-30",
-          "taskId": "tsk_2b5cf76522ba06229f6fa03227167464",
-          "title": "Export-KiCad command",
-          "size": "S",
-          "dependsOn": [
-            "MC-27",
-            "MC-28",
-            "MC-29"
-          ]
-        }
-      ]
-    },
-    {
-      "wave": 4,
-      "name": "Wave 4 · Jan 19–Feb 1: The computer proves the board fits the box",
-      "start": "2027-01-19",
-      "end": "2027-02-01",
-      "outcome": "One command proves, under worst-case tolerances, that the board fits the box, the screws line up and the connector meets its cutout, and says what it did not check.",
-      "quests": [
-        {
-          "id": "MC-31",
-          "taskId": "tsk_f6d2e480c8bac0b91b5e9d637f97e934",
-          "title": "Wall clearance check",
-          "size": "S",
-          "dependsOn": [
-            "MC-22",
-            "MC-27"
-          ]
-        },
-        {
-          "id": "MC-32",
-          "taskId": "tsk_cef5c232680aa7eced397a539e0c608b",
-          "title": "Height clearance check",
-          "size": "S",
-          "dependsOn": [
-            "MC-22",
-            "MC-28",
-            "MC-31"
-          ]
-        },
-        {
-          "id": "MC-33",
-          "taskId": "tsk_11479b2c8967c710f82bd656c6b600dc",
-          "title": "Mounting hole alignment under tolerances",
-          "size": "M",
-          "dependsOn": [
-            "MC-22",
-            "MC-27",
-            "MC-31"
-          ]
-        },
-        {
-          "id": "MC-34",
-          "taskId": "tsk_f58607d8f4a1b927d8abb99cd9a91bb8",
-          "title": "Connector to cutout alignment",
-          "size": "S",
-          "dependsOn": [
-            "MC-22",
-            "MC-28",
-            "MC-31"
-          ]
-        },
-        {
-          "id": "MC-35",
-          "taskId": "tsk_a9263d5c1896c7ba8432c189089916dd",
-          "title": "Fit report and verify-fit command",
-          "size": "M",
-          "dependsOn": [
-            "MC-31",
-            "MC-32",
-            "MC-33",
-            "MC-34"
-          ]
-        },
-        {
-          "id": "MC-36",
-          "taskId": "tsk_45692b8ad9f729269477b7da48eb3f53",
-          "title": "Broken designs the fit check must catch",
-          "size": "S",
-          "dependsOn": [
-            "MC-35"
-          ]
-        },
-        {
-          "id": "MC-03",
-          "taskId": "tsk_6d78bef24a7f0fc9c9406331e04162d5",
-          "title": "Wall-mount flanges and cable gland boss",
-          "size": "M",
-          "dependsOn": [
-            "MC-23",
-            "MC-24"
-          ],
-          "sliceOf": "MC-03 (#5) enclosure CAD adapter",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        },
-        {
-          "id": "MC-04",
-          "taskId": "tsk_8551ae839abbbc25c1a38411e72da9c6",
-          "title": "KiCad design rules for copper clearance",
-          "size": "S",
-          "dependsOn": [
-            "MC-30",
-            "MC-08"
-          ],
-          "sliceOf": "MC-04 (#6) KiCad and BOM adapter",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        },
-        {
-          "id": "MC-05",
-          "taskId": "tsk_b236c24a48dbbb379da0bf356cb115bc",
-          "title": "Cross-section drawing of the board in the box",
-          "size": "S",
-          "dependsOn": [
-            "MC-22",
-            "MC-28",
-            "MC-35"
-          ],
-          "sliceOf": "MC-05 (#7) fit verification",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        }
-      ]
-    },
-    {
-      "wave": 5,
-      "name": "Wave 5 · Feb 2–15: Design changes are reviewed before they land",
-      "start": "2027-02-02",
-      "end": "2027-02-15",
-      "outcome": "A design change is a reviewable record: its impact is computed, unsafe changes are rejected, and parts and manufacturing rules are re-checked.",
-      "quests": [
-        {
-          "id": "MC-38",
-          "taskId": "tsk_50ff62975436e88a3e3f2d9c1bf77a73",
-          "title": "Change impact analysis",
-          "size": "M",
-          "dependsOn": [
-            "MC-37",
-            "MC-35",
-            "MC-29",
-            "MC-23",
-            "MC-30"
-          ]
-        },
-        {
-          "id": "MC-39",
-          "taskId": "tsk_adcb6f70df6a2b4c986c8b4f1642aba1",
-          "title": "Apply or reject a change safely",
-          "size": "M",
-          "dependsOn": [
-            "MC-38"
-          ]
-        },
-        {
-          "id": "MC-40",
-          "taskId": "tsk_e05dcf38530b807fc17ba932f6757ffc",
-          "title": "Manufacturing rules on the sensor design",
-          "size": "S",
-          "dependsOn": [
-            "MC-35",
-            "MC-08"
-          ]
-        },
-        {
-          "id": "MC-41",
-          "taskId": "tsk_319342b6939b148ca55311317e9b0344",
-          "title": "Parts list checked against the parts catalog",
-          "size": "S",
-          "dependsOn": [
-            "MC-29",
-            "MC-07"
-          ]
-        },
-        {
-          "id": "MC-06",
-          "taskId": "tsk_e11595c7a63e4f7ad89993fbbf1c17e2",
-          "title": "Change history for every dimension",
-          "size": "S",
-          "dependsOn": [
-            "MC-39"
-          ],
-          "sliceOf": "MC-06 (#8) change proposals",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        },
-        {
-          "id": "MC-54",
-          "taskId": "tsk_21e291b3ff4674d307426cc4ad2ea6ca",
-          "title": "Change impact as a pull-request comment",
-          "size": "S",
-          "dependsOn": [
-            "MC-38",
-            "MC-39"
-          ]
-        },
-        {
-          "id": "MC-55",
-          "taskId": "tsk_30c8ca135af4c8efb140bfadb7eaa432",
-          "title": "Which tolerance threatens the fit most",
-          "size": "S",
-          "dependsOn": [
-            "MC-33",
-            "MC-35",
-            "MC-40"
-          ]
-        },
-        {
-          "id": "MC-56",
-          "taskId": "tsk_2ee3919da3660c9e5a6eee51ec57be9b",
-          "title": "Catch parts whose datasheet record changed",
-          "size": "S",
-          "dependsOn": [
-            "MC-41",
-            "MC-07"
-          ]
-        },
-        {
-          "id": "MC-53",
-          "taskId": "tsk_7a1e3024eb3e12acfd8fea31034a4079",
-          "title": "Every part and seal survives -20 to +70 °C",
-          "size": "S",
-          "dependsOn": [
-            "MC-14",
-            "MC-41",
-            "MC-50",
-            "MC-25"
-          ]
-        },
-        {
-          "id": "MC-09",
-          "taskId": "tsk_45e8b62b612fbaf70cc58f6cae4e6874",
-          "title": "Design brief: from requirements to parameter ranges",
-          "size": "M",
-          "dependsOn": [
-            "MC-15",
-            "MC-19"
-          ],
-          "sliceOf": "MC-09 (#11) one-click copilot pipeline (Q2)",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        }
-      ]
-    },
-    {
-      "wave": 6,
-      "name": "Wave 6 · Feb 16–Mar 1: v0.1: the reference sensor end to end",
-      "start": "2027-02-16",
-      "end": "2027-03-01",
-      "outcome": "One command turns the specification into a reproducible folder of manufacturing-ready files, with a tutorial and a release candidate.",
-      "quests": [
-        {
-          "id": "MC-42",
-          "taskId": "tsk_e39d282337e00579ca60eea2f3b02c72",
-          "title": "One build command for the whole design",
-          "size": "M",
-          "dependsOn": [
-            "MC-23",
-            "MC-30",
-            "MC-35",
-            "MC-40",
-            "MC-03",
-            "MC-04",
-            "MC-13"
-          ]
-        },
-        {
-          "id": "MC-43",
-          "taskId": "tsk_6892de3da1567f36b6d8d277f911e2c1",
-          "title": "Reproducible build golden test",
-          "size": "S",
-          "dependsOn": [
-            "MC-42"
-          ]
-        },
-        {
-          "id": "MC-44",
-          "taskId": "tsk_d90b6d36188f88ffe680f4e2fdf615e1",
-          "title": "First-design tutorial",
-          "size": "S",
-          "dependsOn": [
-            "MC-42",
-            "MC-39"
-          ]
-        },
-        {
-          "id": "MC-12",
-          "taskId": "tsk_1c38b7f64d16d549996fd27b39c37ec3",
-          "title": "One portable file for the whole design",
-          "size": "M",
-          "dependsOn": [
-            "MC-42",
-            "MC-43"
-          ],
-          "sliceOf": "MC-12 (#15) .mcpack and measurement feedback (Q4)",
-          "note": "Quarter slice only: finishing this quest does not close the epic of the same ID."
-        },
-        {
-          "id": "MC-57",
-          "taskId": "tsk_3ff8d244e2a74da6bb7abd2972334aab",
-          "title": "A second sensor variant through the same build",
-          "size": "S",
-          "dependsOn": [
-            "MC-42",
-            "MC-43"
-          ]
-        },
-        {
-          "id": "MC-58",
-          "taskId": "tsk_b2370ac7b929c9e30519c9f13acc2918",
-          "title": "Design review pack for engineers",
-          "size": "S",
-          "dependsOn": [
-            "MC-42",
-            "MC-43",
-            "MC-15",
-            "MC-11"
-          ]
-        },
-        {
-          "id": "MC-18",
-          "taskId": "tsk_ee4477f3a8024b5ada512a4dafa0008c",
-          "title": "Diagnostics reference page",
-          "size": "S",
-          "dependsOn": [
-            "MC-13",
-            "MC-14",
-            "MC-15",
-            "MC-16",
-            "MC-24",
-            "MC-36",
-            "MC-39",
-            "MC-41",
-            "MC-42",
-            "MC-06",
-            "MC-09",
-            "MC-11",
-            "MC-46",
-            "MC-48",
-            "MC-50",
-            "MC-52",
-            "MC-53",
-            "MC-54",
-            "MC-55",
-            "MC-56",
-            "MC-03",
-            "MC-04",
-            "MC-05",
-            "MC-12",
-            "MC-57",
-            "MC-58",
-            "MC-49"
-          ]
-        },
-        {
-          "id": "MC-45",
-          "taskId": "tsk_c9f1678895c86fc09f28499bb02edfbb",
-          "title": "v0.1 release candidate",
-          "size": "S",
-          "dependsOn": [
-            "MC-43",
-            "MC-44",
-            "MC-18",
-            "MC-12"
-          ]
-        }
-      ]
-    }
-  ],
+  "note": "Wave grouping for the Q1 quarter plan after the 2026-12-09 quality review. 28 quests (MC-60..MC-87) are published on Tanduna as one plan; 27 merge 53 smaller quests and MC-75 is new. The replaced quests are CANCELLED on Tanduna and shown as moved to this plan; each quest's `replaces` lists them. MC-08 (plan tpub_abdc78…), MC-25 and MC-51 (plan tpub_d73298…) stay published in their earlier plans and belong to Wave 1 here. Sizes are targets: a PR over its size class carries a 'Size justification' section. Wave 6 ends on Mar 1, one day into Q2.",
   "publication": {
-    "id": "tpub_d73298f7206a1c3ef3a4ff6a0b193494",
+    "id": "tpub_2ef17c9339bbb19f82b305c2d580630b",
     "status": "PUBLISHED",
     "review": "PASSED",
     "reviewedBy": "claude-opus-5-5",
-    "correctionOf": "tpub_bb8b8f4209321506e47295fff26a76fb",
-    "fixesApplied": [
-      "MC-24: specs/env-sensor-v1/lineage.json in allowedPaths; groove width, depth and inset are lineage entries citing the cord-size assumption.",
-      "MC-57: allows specs/env-sensor-v1/** and depends on MC-43.",
-      "MC-18: depends on MC-49.",
-      "MC-52: depends on MC-16.",
-      "MC-19/MC-22: lid underside height defined as outer height minus lid wall.",
-      "MC-43: golden update procedure documented in tests/golden/README.md.",
-      "MC-38: depends on MC-23 and MC-30.",
-      "MC-42: expected output files listed.",
-      "Waves 2-6: ruff check . in the acceptance workflow."
-    ],
+    "baseSha": "17e082ee08cb775f48caa3ec55d3c92c1d13790f",
     "history": [
       {
         "id": "tpub_a00219ea68c4fb083427fb265614336a",
@@ -670,7 +28,491 @@
         "status": "WITHDRAWN",
         "review": "CHANGES_REQUESTED",
         "note": "rev 3 self-review (MC-53, MC-40); withdrawn 2026-12-09, superseded by the correction"
+      },
+      {
+        "id": "tpub_d73298f7206a1c3ef3a4ff6a0b193494",
+        "proposal": "prp_ddda24ed43c9934066cbb38f0845e7d9",
+        "status": "PUBLISHED",
+        "review": "PASSED",
+        "note": "53 of its quests (plus MC-02 and MC-07 from tpub_abdc78…) superseded 2026-12-09 and shown as moved to tpub_2ef17c…; MC-25 and MC-51 stay published in it"
       }
     ]
-  }
+  },
+  "publicationProposal": "prp_fc4bff93ca2e2f3135a4ccadb7af4825",
+  "waves": [
+    {
+      "wave": 1,
+      "name": "Wave 1 · Dec 8–21: Foundations anyone can start on today",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "outcome": "Contributors can start on the core today: typed units and design lineage, a sourced parts and materials catalog with evidence labels, the specification schema, a quickstart with lint in CI, the electronics record and a plain-language guide.",
+      "quests": [
+        {
+          "id": "MC-08",
+          "taskId": "tsk_0ec595a7ae55e4237efef6c91c39acc7",
+          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)"
+        },
+        {
+          "id": "MC-25",
+          "taskId": "tsk_d80bac6faa51686679fef502e0f1db4d",
+          "title": "Electronics record for the sensor",
+          "size": "S",
+          "dependsOn": [],
+          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494); text rewritten 2026-12-09"
+        },
+        {
+          "id": "MC-51",
+          "taskId": "tsk_71e65e69430ae4e88b7fae99e2552c72",
+          "title": "Plain-language guide to the reference sensor",
+          "size": "S",
+          "dependsOn": [],
+          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494)"
+        },
+        {
+          "id": "MC-60",
+          "taskId": "tsk_e07aa972de491dd3e05a85dadda3a08c",
+          "title": "Units, tolerances, coordinate frames and design lineage",
+          "size": "L",
+          "dependsOn": [],
+          "replaces": [
+            "MC-02",
+            "MC-14"
+          ]
+        },
+        {
+          "id": "MC-61",
+          "taskId": "tsk_f6101c9e9ac50b5c911de6dfacc06f25",
+          "title": "Sourced parts and materials catalog with evidence labels",
+          "size": "L",
+          "dependsOn": [],
+          "replaces": [
+            "MC-07",
+            "MC-46",
+            "MC-50"
+          ]
+        },
+        {
+          "id": "MC-62",
+          "taskId": "tsk_f98ee84a4e97d36b0515936e0df7d1dc",
+          "title": "Specification schema for editors and the list of open engineering decisions",
+          "size": "M",
+          "dependsOn": [],
+          "replaces": [
+            "MC-17",
+            "MC-48"
+          ]
+        },
+        {
+          "id": "MC-63",
+          "taskId": "tsk_58eddea6f12de8d8bcc957a581c255a3",
+          "title": "Contributor quickstart that works on the first try, with lint in CI",
+          "size": "M",
+          "dependsOn": [],
+          "replaces": [
+            "MC-49",
+            "MC-47"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "Wave 2 · Dec 22–Jan 4: Every dimension traces back to a requirement",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "outcome": "Running one command on the reference sensor shows which requirement or written assumption justifies each dimension, and which requirements nothing checks yet.",
+      "quests": [
+        {
+          "id": "MC-64",
+          "taskId": "tsk_aa20cf6a7c93f2242c2a75a1fa7d46dc",
+          "title": "Sensor board as a KiCad file: outline and mounting holes, read back exactly",
+          "size": "L",
+          "dependsOn": [
+            "MC-60"
+          ],
+          "replaces": [
+            "MC-26",
+            "MC-27"
+          ]
+        },
+        {
+          "id": "MC-65",
+          "taskId": "tsk_1bbde948c6d14979f28dbad43b4110d9",
+          "title": "`lineage check`: orphan dimensions, uncovered requirements and written assumptions",
+          "size": "L",
+          "dependsOn": [
+            "MC-60"
+          ],
+          "replaces": [
+            "MC-13",
+            "MC-15",
+            "MC-16"
+          ]
+        },
+        {
+          "id": "MC-66",
+          "taskId": "tsk_4522c1fbb575645dc5a39a3ef95ae43c",
+          "title": "See why a dimension has its value",
+          "size": "M",
+          "dependsOn": [
+            "MC-65",
+            "MC-60"
+          ],
+          "replaces": [
+            "MC-52"
+          ]
+        },
+        {
+          "id": "MC-67",
+          "taskId": "tsk_8aa1062b79591f8b07ca33a15e804e49",
+          "title": "Power budget for the 24 V sensor",
+          "size": "M",
+          "dependsOn": [
+            "MC-61"
+          ],
+          "replaces": [
+            "MC-11"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "Wave 3 · Jan 5–18: Enclosure and board exist as editable files",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "outcome": "The sensor's aluminium enclosure is generated as OpenSCAD and FreeCAD files, and its circuit board as a KiCad file with a parts list, all editable by an engineer.",
+      "quests": [
+        {
+          "id": "MC-68",
+          "taskId": "tsk_bb024411d5681c28c98dd2ec8041b5fd",
+          "title": "Enclosure as an editable OpenSCAD file from one checked parameter model",
+          "size": "L",
+          "dependsOn": [
+            "MC-65",
+            "MC-60"
+          ],
+          "replaces": [
+            "MC-19",
+            "MC-20",
+            "MC-22"
+          ]
+        },
+        {
+          "id": "MC-69",
+          "taskId": "tsk_932af734acafdef95edeba0fd4bbcd15",
+          "title": "FreeCAD and STEP enclosure files and the `export-cad` command",
+          "size": "L",
+          "dependsOn": [
+            "MC-68"
+          ],
+          "replaces": [
+            "MC-21",
+            "MC-23"
+          ]
+        },
+        {
+          "id": "MC-70",
+          "taskId": "tsk_de5a54679e01d2cb1c5f55d9daa418c0",
+          "title": "`export-kicad`: placed components, copper clearance rules and a matching parts list",
+          "size": "L",
+          "dependsOn": [
+            "MC-64"
+          ],
+          "replaces": [
+            "MC-28",
+            "MC-29",
+            "MC-30",
+            "MC-04"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "Wave 4 · Jan 19–Feb 1: The computer proves the board fits the box",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "outcome": "One command proves, under worst-case tolerances, that the board fits the box, the screws line up and the connector meets its cutout, and says what it did not check.",
+      "quests": [
+        {
+          "id": "MC-71",
+          "taskId": "tsk_ada4298671b498c562c26a8db3bb3894",
+          "title": "Installable, sealed enclosure: gasket groove, wall flanges and gland boss",
+          "size": "L",
+          "dependsOn": [
+            "MC-65",
+            "MC-68",
+            "MC-69"
+          ],
+          "replaces": [
+            "MC-24",
+            "MC-03"
+          ]
+        },
+        {
+          "id": "MC-72",
+          "taskId": "tsk_ce645350383e8c9452317fae5a3bda25",
+          "title": "Board clears the walls and the lid under the tolerance stack",
+          "size": "M",
+          "dependsOn": [
+            "MC-68",
+            "MC-64",
+            "MC-70"
+          ],
+          "replaces": [
+            "MC-31",
+            "MC-32"
+          ]
+        },
+        {
+          "id": "MC-73",
+          "taskId": "tsk_0d020aae4caa78cd7e8a7243dd7f9388",
+          "title": "Screws and connector line up under the tolerance stack",
+          "size": "L",
+          "dependsOn": [
+            "MC-68",
+            "MC-64",
+            "MC-72",
+            "MC-70"
+          ],
+          "replaces": [
+            "MC-33",
+            "MC-34"
+          ]
+        },
+        {
+          "id": "MC-74",
+          "taskId": "tsk_73c838efd5db7f8c6116b7a4fbde7cac",
+          "title": "`verify-fit` report, proven against a corpus of broken designs",
+          "size": "L",
+          "dependsOn": [
+            "MC-72",
+            "MC-73"
+          ],
+          "replaces": [
+            "MC-35",
+            "MC-36"
+          ]
+        },
+        {
+          "id": "MC-75",
+          "taskId": "tsk_1dae952dd4ba8c97f585217afbff03df",
+          "title": "Generated files pass KiCad, OpenSCAD and FreeCAD themselves in CI",
+          "size": "M",
+          "dependsOn": [
+            "MC-70",
+            "MC-69"
+          ],
+          "replaces": []
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "name": "Wave 5 · Feb 2–15: Design changes are reviewed before they land",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "outcome": "A design change is a reviewable record: its impact is computed, unsafe changes are rejected, and parts and manufacturing rules are re-checked.",
+      "quests": [
+        {
+          "id": "MC-76",
+          "taskId": "tsk_98aa69975c676a799cc548a23ba2d33a",
+          "title": "Manufacturing rules run on the sensor design",
+          "size": "M",
+          "dependsOn": [
+            "MC-74"
+          ],
+          "replaces": [
+            "MC-40"
+          ]
+        },
+        {
+          "id": "MC-77",
+          "taskId": "tsk_d0d1c6f40e052cffacb37c6ee2c040b8",
+          "title": "Change proposals with their full impact",
+          "size": "L",
+          "dependsOn": [
+            "MC-60",
+            "MC-74",
+            "MC-70",
+            "MC-69"
+          ],
+          "replaces": [
+            "MC-37",
+            "MC-38"
+          ]
+        },
+        {
+          "id": "MC-78",
+          "taskId": "tsk_feb6194a9b3fbfeef0753bad22c352c6",
+          "title": "`propose-change`: Markdown summary for reviewers, safe apply or reject, and change history",
+          "size": "L",
+          "dependsOn": [
+            "MC-77"
+          ],
+          "replaces": [
+            "MC-39",
+            "MC-54",
+            "MC-06"
+          ]
+        },
+        {
+          "id": "MC-79",
+          "taskId": "tsk_b111e4a98973634c3dc874f89398a09d",
+          "title": "Parts gate: every part sourced, rated for -20 to +70 °C, and datasheet changes flagged",
+          "size": "L",
+          "dependsOn": [
+            "MC-70",
+            "MC-61",
+            "MC-60"
+          ],
+          "replaces": [
+            "MC-41",
+            "MC-56",
+            "MC-53"
+          ]
+        },
+        {
+          "id": "MC-80",
+          "taskId": "tsk_c1fc89788ef9a0b7f0a251e9400ac449",
+          "title": "Explain a tight fit: cross-section drawing and the tolerance to tighten first",
+          "size": "L",
+          "dependsOn": [
+            "MC-68",
+            "MC-70",
+            "MC-74",
+            "MC-73",
+            "MC-76"
+          ],
+          "replaces": [
+            "MC-05",
+            "MC-55"
+          ]
+        },
+        {
+          "id": "MC-81",
+          "taskId": "tsk_30868cc896167bfa99966352ae48dbd5",
+          "title": "Design brief: from requirements to parameter ranges",
+          "size": "M",
+          "dependsOn": [
+            "MC-65",
+            "MC-68"
+          ],
+          "replaces": [
+            "MC-09"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "name": "Wave 6 · Feb 16–Mar 1: v0.1: the reference sensor end to end",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "outcome": "One command turns the specification into a reproducible folder of manufacturing-ready files, with a tutorial and a release candidate.",
+      "quests": [
+        {
+          "id": "MC-82",
+          "taskId": "tsk_6e13fc753446a5afcd1ebcfb8be79d45",
+          "title": "`build`: one command from specification to manufacturing files, identical on every run",
+          "size": "L",
+          "dependsOn": [
+            "MC-69",
+            "MC-70",
+            "MC-74",
+            "MC-76",
+            "MC-71",
+            "MC-65"
+          ],
+          "replaces": [
+            "MC-42",
+            "MC-43"
+          ]
+        },
+        {
+          "id": "MC-83",
+          "taskId": "tsk_d63644035890a679c2f8d11390e94959",
+          "title": "One portable file for the whole design",
+          "size": "M",
+          "dependsOn": [
+            "MC-82"
+          ],
+          "replaces": [
+            "MC-12"
+          ]
+        },
+        {
+          "id": "MC-84",
+          "taskId": "tsk_5ff54469ec900c738e4b3cd4d2086119",
+          "title": "A second sensor variant through the same build",
+          "size": "M",
+          "dependsOn": [
+            "MC-82"
+          ],
+          "replaces": [
+            "MC-57"
+          ]
+        },
+        {
+          "id": "MC-85",
+          "taskId": "tsk_430e0e1127d280e17ff148955f6c0fc4",
+          "title": "Design review pack for engineers",
+          "size": "M",
+          "dependsOn": [
+            "MC-82",
+            "MC-65",
+            "MC-67"
+          ],
+          "replaces": [
+            "MC-58"
+          ]
+        },
+        {
+          "id": "MC-86",
+          "taskId": "tsk_733789e4bd9e32f801a3bb28b3aedee9",
+          "title": "First-design tutorial and diagnostics reference",
+          "size": "M",
+          "dependsOn": [
+            "MC-82",
+            "MC-78",
+            "MC-65",
+            "MC-60",
+            "MC-71",
+            "MC-74",
+            "MC-79",
+            "MC-81",
+            "MC-67",
+            "MC-61",
+            "MC-62",
+            "MC-66",
+            "MC-80",
+            "MC-70",
+            "MC-83",
+            "MC-84",
+            "MC-85",
+            "MC-63"
+          ],
+          "replaces": [
+            "MC-44",
+            "MC-18"
+          ]
+        },
+        {
+          "id": "MC-87",
+          "taskId": "tsk_10c456b8bb8aeaa420c8eeb46b35a35d",
+          "title": "v0.1 release candidate",
+          "size": "M",
+          "dependsOn": [
+            "MC-82",
+            "MC-86",
+            "MC-83"
+          ],
+          "replaces": [
+            "MC-45"
+          ]
+        }
+      ]
+    }
+  ]
 }

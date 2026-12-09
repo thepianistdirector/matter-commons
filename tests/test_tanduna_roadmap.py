@@ -60,14 +60,18 @@ def test_quarter_plan_has_six_waves_with_unique_quests() -> None:
     assert [w["wave"] for w in waves] == [1, 2, 3, 4, 5, 6]
     for wave in waves:
         assert wave["name"].startswith(f"Wave {wave['wave']} · ")
-        assert 8 <= len(wave["quests"]) <= 12, f"wave {wave['wave']} has {len(wave['quests'])}"
+        assert 3 <= len(wave["quests"]) <= 12, f"wave {wave['wave']} has {len(wave['quests'])}"
 
     quests = [q for w in waves for q in w["quests"]]
-    assert 50 <= len(quests) <= 70
+    # Fewer, substantial quests after the 2026-12-09 quality review; never padding.
+    assert 25 <= len(quests) <= 70
     ids = [q["id"] for q in quests]
     task_ids = [q["taskId"] for q in quests]
     assert len(ids) == len(set(ids)), "a quest appears in two waves"
     assert len(task_ids) == len(set(task_ids)), "a Tanduna task appears twice"
+    replaced = [old for q in quests for old in q.get("replaces", [])]
+    assert len(replaced) == len(set(replaced)), "an old quest is replaced twice"
+    assert not set(replaced) & set(ids), "a replaced quest is still listed"
 
     wave_of = {q["id"]: w["wave"] for w in waves for q in w["quests"]}
     for wave in waves:
