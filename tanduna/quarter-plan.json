@@ -1,7 +1,7 @@
 {
   "quarter": "Q1 · Dec 2026–Feb 2027",
-  "publicationProposal": "prp_572e81193aa6a24b0632bdd29c90ce83",
-  "note": "Wave grouping for the Q1 quarter plan. The 53 new quests are submitted on Tanduna as one plan; MC-02, MC-07 and MC-08 are already published in the wave-1 plan and belong to Wave 1 here. When Tanduna's re-plan feature ships, this file is applied in one step. Quests MC-03..MC-06, MC-09, MC-11 and MC-12 here are the first Q1 slices of the roadmap epics with the same ID (see sliceOf); the epics stay open. Wave 6 ends on Mar 1, one day into Q2.",
+  "publicationProposal": "prp_ddda24ed43c9934066cbb38f0845e7d9",
+  "note": "Wave grouping for the Q1 quarter plan. The 53 new quests are published on Tanduna as one plan, created with task_publications.create_correction from the earlier frozen submission and fixed before review. MC-02, MC-07 and MC-08 are published in the wave-1 plan and belong to Wave 1 here. Quests MC-03..MC-06, MC-09, MC-11 and MC-12 here are the first Q1 slices of the roadmap epics with the same ID (see sliceOf); the epics stay open. Wave 6 ends on Mar 1, one day into Q2.",
   "waves": [
     {
       "wave": 1,
@@ -27,56 +27,56 @@
         },
         {
           "id": "MC-17",
-          "taskId": "tsk_5c1c0675eb2229f98a4261367603462b",
+          "taskId": "tsk_2019d400562cb1f82f6f4f9f90579fe5",
           "title": "Published JSON Schema for specifications",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-25",
-          "taskId": "tsk_f684d1c7fadb71b22753cd7f5eaa2040",
+          "taskId": "tsk_d80bac6faa51686679fef502e0f1db4d",
           "title": "Electronics record for the sensor",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-26",
-          "taskId": "tsk_883882706018885ec8b7a82f1bfff4c4",
+          "taskId": "tsk_f909e72e661bef5155cc49ca102a4cdd",
           "title": "KiCad file reader and writer core",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-46",
-          "taskId": "tsk_9aa73db73db45da953911f649ec1f595",
+          "taskId": "tsk_ee3069ad551a439584e6ac888cd6b1b2",
           "title": "Evidence labels on every engineering number",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-47",
-          "taskId": "tsk_de39719a5f04c90a328338252a92b058",
+          "taskId": "tsk_668b017c2e2a089ad8be41e564c1f4b8",
           "title": "Lint check in CI",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-48",
-          "taskId": "tsk_76e1919d25f6c7ec2cab82c17b9730bf",
+          "taskId": "tsk_9ee9dbf3a138ac14719c943a04b47a94",
           "title": "List the decisions the specification still needs",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-49",
-          "taskId": "tsk_4e974998bece42fbd705eaaab1c50f48",
+          "taskId": "tsk_e444bce94ac0a726503bb44bde83d705",
           "title": "Contributor quickstart that works on the first try",
           "size": "S",
           "dependsOn": []
         },
         {
           "id": "MC-51",
-          "taskId": "tsk_dccb4aff74fe82a7e1e1d4a4177c359f",
+          "taskId": "tsk_71e65e69430ae4e88b7fae99e2552c72",
           "title": "Plain-language guide to the reference sensor",
           "size": "S",
           "dependsOn": []
@@ -92,7 +92,7 @@
       "quests": [
         {
           "id": "MC-13",
-          "taskId": "tsk_804f67f5a45de08bca8f94000473e968",
+          "taskId": "tsk_50b5cd9a172fab6988e51019da5a3d65",
           "title": "Lineage check command",
           "size": "S",
           "dependsOn": [
@@ -101,7 +101,7 @@
         },
         {
           "id": "MC-14",
-          "taskId": "tsk_c5113a9d1475c5bc769c2350779ebf9a",
+          "taskId": "tsk_b904478760f2b1d1fa015aa333a4e6ba",
           "title": "Absolute and relative temperatures",
           "size": "S",
           "dependsOn": [
@@ -110,7 +110,7 @@
         },
         {
           "id": "MC-15",
-          "taskId": "tsk_b41a1f21dc4abd7ead372cf39b4d959b",
+          "taskId": "tsk_ec5318630a9326e35337fd9c5b4c1396",
           "title": "Requirement coverage report",
           "size": "S",
           "dependsOn": [
@@ -119,7 +119,7 @@
         },
         {
           "id": "MC-16",
-          "taskId": "tsk_cdc3c2a778c20f882f6d83bf8da9d1b0",
+          "taskId": "tsk_114118d8364059fd6305a163616b5156",
           "title": "Written assumptions register",
           "size": "S",
           "dependsOn": [
@@ -128,17 +128,18 @@
         },
         {
           "id": "MC-52",
-          "taskId": "tsk_e6943111e71168d1bea4b5db52a050ba",
+          "taskId": "tsk_c51c0c7cc1e04d4a5efc25ab6c61f96f",
           "title": "See why a dimension has its value",
           "size": "S",
           "dependsOn": [
             "MC-13",
+            "MC-16",
             "MC-02"
           ]
         },
         {
           "id": "MC-50",
-          "taskId": "tsk_cfbc9cefc55a83a824b43c4033d292f5",
+          "taskId": "tsk_61f4290f2d97b5f8f44f233c8c6fddea",
           "title": "Materials and seals catalog",
           "size": "S",
           "dependsOn": [
@@ -148,7 +149,7 @@
         },
         {
           "id": "MC-11",
-          "taskId": "tsk_1f88a0e438b88889368c1c4234478e14",
+          "taskId": "tsk_88ca0cdf52b3aa5112ec14d5616bc5f4",
           "title": "Power budget for the 24 V sensor",
           "size": "S",
           "dependsOn": [
@@ -160,16 +161,17 @@
         },
         {
           "id": "MC-29",
-          "taskId": "tsk_0643031406a0f95450f3b875c574c51a",
+          "taskId": "tsk_8e7876db67b8d0e58033a740f500c1ef",
           "title": "Bill of materials export",
           "size": "S",
           "dependsOn": [
-            "MC-25"
+            "MC-25",
+            "MC-26"
           ]
         },
         {
           "id": "MC-27",
-          "taskId": "tsk_09c8a36a92613cb965a2d938f9230b3f",
+          "taskId": "tsk_691df157b6e35028b3f4585155d092fd",
           "title": "Board outline and mounting holes in KiCad",
           "size": "M",
           "dependsOn": [
@@ -180,7 +182,7 @@
         },
         {
           "id": "MC-37",
-          "taskId": "tsk_3237255e011b078f47345047b91fd851",
+          "taskId": "tsk_e2c876289d6a9d7f63a7bf0decc1126d",
           "title": "Change proposal format",
           "size": "S",
           "dependsOn": [
@@ -198,7 +200,7 @@
       "quests": [
         {
           "id": "MC-19",
-          "taskId": "tsk_47ffdd98cda9041d5aedb27067f34f18",
+          "taskId": "tsk_26169fd87bf201a3e6e74d8636f82688",
           "title": "Enclosure parameter model",
           "size": "S",
           "dependsOn": [
@@ -208,7 +210,7 @@
         },
         {
           "id": "MC-20",
-          "taskId": "tsk_3c2a5da9d93fb33a1d03382bd387f0b9",
+          "taskId": "tsk_159df8bd951a28272c2052ebb3323f18",
           "title": "OpenSCAD enclosure generator",
           "size": "M",
           "dependsOn": [
@@ -217,7 +219,7 @@
         },
         {
           "id": "MC-21",
-          "taskId": "tsk_59a3d4ea14c527acd24c8b9590c12cc1",
+          "taskId": "tsk_3e5b40a2648a58c1c8d4fd82e53ac85c",
           "title": "FreeCAD enclosure generator",
           "size": "M",
           "dependsOn": [
@@ -227,7 +229,7 @@
         },
         {
           "id": "MC-22",
-          "taskId": "tsk_ff5dd41836b9a2b1cffaf6fe6d922ce5",
+          "taskId": "tsk_0e29a95a67c8591fe937b1f10978ff34",
           "title": "Enclosure geometry manifest",
           "size": "S",
           "dependsOn": [
@@ -236,7 +238,7 @@
         },
         {
           "id": "MC-23",
-          "taskId": "tsk_0992ffdff89a85c6c431548177289c46",
+          "taskId": "tsk_3201a5da7f9fdd42d38521e541549fcf",
           "title": "Export-CAD command",
           "size": "S",
           "dependsOn": [
@@ -247,7 +249,7 @@
         },
         {
           "id": "MC-24",
-          "taskId": "tsk_ddcb6f946db13e3272d3447ae4029bbd",
+          "taskId": "tsk_f46320b34fcd8fa75827a55224a0171c",
           "title": "Lid gasket groove",
           "size": "S",
           "dependsOn": [
@@ -258,7 +260,7 @@
         },
         {
           "id": "MC-28",
-          "taskId": "tsk_f0a7e5539f785a96c55e2ef851819e75",
+          "taskId": "tsk_0ca7c813883ef978c14245cac44b14db",
           "title": "Component placement in KiCad",
           "size": "M",
           "dependsOn": [
@@ -267,7 +269,7 @@
         },
         {
           "id": "MC-30",
-          "taskId": "tsk_7f5cfa283b128dff5b61a061c8bcf8d7",
+          "taskId": "tsk_2b5cf76522ba06229f6fa03227167464",
           "title": "Export-KiCad command",
           "size": "S",
           "dependsOn": [
@@ -287,7 +289,7 @@
       "quests": [
         {
           "id": "MC-31",
-          "taskId": "tsk_4ed6d4c6bd0b61f2f3586ed799599b0f",
+          "taskId": "tsk_f6d2e480c8bac0b91b5e9d637f97e934",
           "title": "Wall clearance check",
           "size": "S",
           "dependsOn": [
@@ -297,7 +299,7 @@
         },
         {
           "id": "MC-32",
-          "taskId": "tsk_023079964cb79793acfb1e0544b16619",
+          "taskId": "tsk_cef5c232680aa7eced397a539e0c608b",
           "title": "Height clearance check",
           "size": "S",
           "dependsOn": [
@@ -308,7 +310,7 @@
         },
         {
           "id": "MC-33",
-          "taskId": "tsk_d81965e20fa838b9ddc6bb63f5040302",
+          "taskId": "tsk_11479b2c8967c710f82bd656c6b600dc",
           "title": "Mounting hole alignment under tolerances",
           "size": "M",
           "dependsOn": [
@@ -319,7 +321,7 @@
         },
         {
           "id": "MC-34",
-          "taskId": "tsk_17e20b18f606af3580c85b7ee71835f2",
+          "taskId": "tsk_f58607d8f4a1b927d8abb99cd9a91bb8",
           "title": "Connector to cutout alignment",
           "size": "S",
           "dependsOn": [
@@ -330,7 +332,7 @@
         },
         {
           "id": "MC-35",
-          "taskId": "tsk_139364e674e778ead1ac2cdcd6321981",
+          "taskId": "tsk_a9263d5c1896c7ba8432c189089916dd",
           "title": "Fit report and verify-fit command",
           "size": "M",
           "dependsOn": [
@@ -342,7 +344,7 @@
         },
         {
           "id": "MC-36",
-          "taskId": "tsk_36020a56d4cb5b01b50c8e5c88800b43",
+          "taskId": "tsk_45692b8ad9f729269477b7da48eb3f53",
           "title": "Broken designs the fit check must catch",
           "size": "S",
           "dependsOn": [
@@ -351,7 +353,7 @@
         },
         {
           "id": "MC-03",
-          "taskId": "tsk_f52b0f28aada4ec7040f8c9d93387a5b",
+          "taskId": "tsk_6d78bef24a7f0fc9c9406331e04162d5",
           "title": "Wall-mount flanges and cable gland boss",
           "size": "M",
           "dependsOn": [
@@ -363,7 +365,7 @@
         },
         {
           "id": "MC-04",
-          "taskId": "tsk_b578d420519ba87743beda06f1b6dc4b",
+          "taskId": "tsk_8551ae839abbbc25c1a38411e72da9c6",
           "title": "KiCad design rules for copper clearance",
           "size": "S",
           "dependsOn": [
@@ -375,7 +377,7 @@
         },
         {
           "id": "MC-05",
-          "taskId": "tsk_e5de427193aa8bcfa701b0fb7cd52794",
+          "taskId": "tsk_b236c24a48dbbb379da0bf356cb115bc",
           "title": "Cross-section drawing of the board in the box",
           "size": "S",
           "dependsOn": [
@@ -397,18 +399,20 @@
       "quests": [
         {
           "id": "MC-38",
-          "taskId": "tsk_f0701b189735cb577ddf315bf39f5b70",
+          "taskId": "tsk_50ff62975436e88a3e3f2d9c1bf77a73",
           "title": "Change impact analysis",
           "size": "M",
           "dependsOn": [
             "MC-37",
             "MC-35",
-            "MC-29"
+            "MC-29",
+            "MC-23",
+            "MC-30"
           ]
         },
         {
           "id": "MC-39",
-          "taskId": "tsk_efd36c44ccaa828d90074afc664f2f68",
+          "taskId": "tsk_adcb6f70df6a2b4c986c8b4f1642aba1",
           "title": "Apply or reject a change safely",
           "size": "M",
           "dependsOn": [
@@ -417,7 +421,7 @@
         },
         {
           "id": "MC-40",
-          "taskId": "tsk_9bf9822c81bb18f4944aa0e04a3ae7d8",
+          "taskId": "tsk_e05dcf38530b807fc17ba932f6757ffc",
           "title": "Manufacturing rules on the sensor design",
           "size": "S",
           "dependsOn": [
@@ -427,7 +431,7 @@
         },
         {
           "id": "MC-41",
-          "taskId": "tsk_226d77b8926c1f9173678483e93764ff",
+          "taskId": "tsk_319342b6939b148ca55311317e9b0344",
           "title": "Parts list checked against the parts catalog",
           "size": "S",
           "dependsOn": [
@@ -437,7 +441,7 @@
         },
         {
           "id": "MC-06",
-          "taskId": "tsk_f40fe94808cee14e9c36fbbbcf5b5ca6",
+          "taskId": "tsk_e11595c7a63e4f7ad89993fbbf1c17e2",
           "title": "Change history for every dimension",
           "size": "S",
           "dependsOn": [
@@ -448,7 +452,7 @@
         },
         {
           "id": "MC-54",
-          "taskId": "tsk_56ab2817bea3fc1dd4cced771624d00e",
+          "taskId": "tsk_21e291b3ff4674d307426cc4ad2ea6ca",
           "title": "Change impact as a pull-request comment",
           "size": "S",
           "dependsOn": [
@@ -458,7 +462,7 @@
         },
         {
           "id": "MC-55",
-          "taskId": "tsk_0e45c0973edceec37aef7eb8e5fc392f",
+          "taskId": "tsk_30c8ca135af4c8efb140bfadb7eaa432",
           "title": "Which tolerance threatens the fit most",
           "size": "S",
           "dependsOn": [
@@ -469,7 +473,7 @@
         },
         {
           "id": "MC-56",
-          "taskId": "tsk_130c8805055d510665d9e325007a0e38",
+          "taskId": "tsk_2ee3919da3660c9e5a6eee51ec57be9b",
           "title": "Catch parts whose datasheet record changed",
           "size": "S",
           "dependsOn": [
@@ -479,18 +483,19 @@
         },
         {
           "id": "MC-53",
-          "taskId": "tsk_2855d01793a927faab91f87ad3e96e4a",
+          "taskId": "tsk_7a1e3024eb3e12acfd8fea31034a4079",
           "title": "Every part and seal survives -20 to +70 °C",
           "size": "S",
           "dependsOn": [
             "MC-14",
             "MC-41",
-            "MC-50"
+            "MC-50",
+            "MC-25"
           ]
         },
         {
           "id": "MC-09",
-          "taskId": "tsk_cdd97bf26f7e51c262965a28f61ec785",
+          "taskId": "tsk_45e8b62b612fbaf70cc58f6cae4e6874",
           "title": "Design brief: from requirements to parameter ranges",
           "size": "M",
           "dependsOn": [
@@ -511,7 +516,7 @@
       "quests": [
         {
           "id": "MC-42",
-          "taskId": "tsk_dfe963a2097856a4c1738f01928baf04",
+          "taskId": "tsk_e39d282337e00579ca60eea2f3b02c72",
           "title": "One build command for the whole design",
           "size": "M",
           "dependsOn": [
@@ -526,7 +531,7 @@
         },
         {
           "id": "MC-43",
-          "taskId": "tsk_c9c77ef3da694336ada3d243c23e286c",
+          "taskId": "tsk_6892de3da1567f36b6d8d277f911e2c1",
           "title": "Reproducible build golden test",
           "size": "S",
           "dependsOn": [
@@ -535,7 +540,7 @@
         },
         {
           "id": "MC-44",
-          "taskId": "tsk_7be050bcfad2ddbc1fef9b0df32ec9ba",
+          "taskId": "tsk_d90b6d36188f88ffe680f4e2fdf615e1",
           "title": "First-design tutorial",
           "size": "S",
           "dependsOn": [
@@ -545,7 +550,7 @@
         },
         {
           "id": "MC-12",
-          "taskId": "tsk_5e9463e3626a94560efc3231ae7e32d7",
+          "taskId": "tsk_1c38b7f64d16d549996fd27b39c37ec3",
           "title": "One portable file for the whole design",
           "size": "M",
           "dependsOn": [
@@ -557,16 +562,17 @@
         },
         {
           "id": "MC-57",
-          "taskId": "tsk_1c305e24c33ea1401d7dc63ca2a8286c",
+          "taskId": "tsk_3ff8d244e2a74da6bb7abd2972334aab",
           "title": "A second sensor variant through the same build",
           "size": "S",
           "dependsOn": [
-            "MC-42"
+            "MC-42",
+            "MC-43"
           ]
         },
         {
           "id": "MC-58",
-          "taskId": "tsk_20e1ab9bc3fa2decf011d0169df61aab",
+          "taskId": "tsk_b2370ac7b929c9e30519c9f13acc2918",
           "title": "Design review pack for engineers",
           "size": "S",
           "dependsOn": [
@@ -578,7 +584,7 @@
         },
         {
           "id": "MC-18",
-          "taskId": "tsk_6cfbf93605b2988880fbb128b23394ef",
+          "taskId": "tsk_ee4477f3a8024b5ada512a4dafa0008c",
           "title": "Diagnostics reference page",
           "size": "S",
           "dependsOn": [
@@ -607,12 +613,13 @@
             "MC-05",
             "MC-12",
             "MC-57",
-            "MC-58"
+            "MC-58",
+            "MC-49"
           ]
         },
         {
           "id": "MC-45",
-          "taskId": "tsk_68d2e3e5517e3b2830b9b5c8ce0629d5",
+          "taskId": "tsk_c9f1678895c86fc09f28499bb02edfbb",
           "title": "v0.1 release candidate",
           "size": "S",
           "dependsOn": [
@@ -626,20 +633,36 @@
     }
   ],
   "publication": {
-    "id": "tpub_bb8b8f4209321506e47295fff26a76fb",
-    "status": "SUBMITTED",
-    "review": "CHANGES_REQUESTED",
-    "blocking": "MC-24 needs specs/env-sensor-v1/lineage.json in its allowed paths so the groove dimensions are lineage entries citing the gasket cord-size assumption.",
-    "fixWhenEditingShips": [
-      "MC-24: add specs/env-sensor-v1/lineage.json to allowedPaths; groove width, depth and inset become lineage entries citing the cord-size assumption.",
-      "MC-57: allow specs/env-sensor-v1/** and depend on MC-43.",
-      "MC-18: depend on MC-49.",
-      "MC-52: depend on MC-16.",
-      "MC-19/MC-22: define lid underside height as outer height minus lid wall.",
-      "MC-43: document the golden update procedure in tests/golden/README.md.",
-      "MC-38: depend on MC-23 and MC-30.",
-      "MC-42: list the expected output files.",
-      "All quests after MC-47: add ruff check . to the acceptance workflow."
+    "id": "tpub_d73298f7206a1c3ef3a4ff6a0b193494",
+    "status": "PUBLISHED",
+    "review": "PASSED",
+    "reviewedBy": "claude-opus-5-5",
+    "correctionOf": "tpub_bb8b8f4209321506e47295fff26a76fb",
+    "fixesApplied": [
+      "MC-24: specs/env-sensor-v1/lineage.json in allowedPaths; groove width, depth and inset are lineage entries citing the cord-size assumption.",
+      "MC-57: allows specs/env-sensor-v1/** and depends on MC-43.",
+      "MC-18: depends on MC-49.",
+      "MC-52: depends on MC-16.",
+      "MC-19/MC-22: lid underside height defined as outer height minus lid wall.",
+      "MC-43: golden update procedure documented in tests/golden/README.md.",
+      "MC-38: depends on MC-23 and MC-30.",
+      "MC-42: expected output files listed.",
+      "Waves 2-6: ruff check . in the acceptance workflow."
+    ],
+    "history": [
+      {
+        "idPrefix": "tpub_a00219ea",
+        "status": "SUBMITTED",
+        "review": "CHANGES_REQUESTED",
+        "note": "first submission; frozen, left as is"
+      },
+      {
+        "id": "tpub_bb8b8f4209321506e47295fff26a76fb",
+        "proposal": "prp_572e81193aa6a24b0632bdd29c90ce83",
+        "status": "SUBMITTED",
+        "review": "CHANGES_REQUESTED",
+        "note": "one blocking finding (MC-24); frozen, superseded by the correction"
+      }
     ]
   }
 }
