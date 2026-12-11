@@ -96,3 +96,38 @@ def test_images_manifest_lists_committed_images_with_one_cover_first() -> None:
         total += size
         assert len(img["altText"].strip()) >= 20, f"{img['file']} needs real alt text"
     assert total <= 8 * 1024 * 1024
+
+
+def test_delivery_graph_and_review_cards():
+    from graphlib import TopologicalSorter
+
+    waves = _load(QUARTER_PLAN)["waves"]
+    cards = (REPO_ROOT / "docs/quests.md").read_text()
+    graph = {}
+    retired = set()
+    for wave in waves:
+        assert wave["demo"] in cards
+        for quest in wave["quests"]:
+            key = quest["id"]
+            assert cards.count(f"/quests/{quest['taskId']})") == 1
+            assert f"### {key} " in cards
+            assert quest["revision"] >= 1
+            retired.update(quest.get("replaces", []))
+            deps = quest["dependsOn"] + quest.get("briefPrerequisites", [])
+            assert len(set(deps)) == len(deps)
+            assert all(dep in graph for dep in deps), f"Check order for {key}"
+            graph[key] = deps
+    assert len(graph) == 31 and len(retired) == 53
+    assert set(TopologicalSorter(graph).static_order()) == graph.keys()
+    for key in ("MC-64", "MC-67", "MC-70", "MC-79"):
+        assert "MC-25" in graph[key]
+    for key in ("MC-70", "MC-76"):
+        assert "MC-08" in graph[key]
+
+
+def test_public_targets_match_the_roadmap():
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    for quarter in _load(ROADMAP)["quarters"]:
+        assert quarter["theme"] in roadmap
+        for goal in quarter["goals"]:
+            assert goal in roadmap

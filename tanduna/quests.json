@@ -4,7 +4,8 @@
     "name": "Matter Commons",
     "repo": "https://github.com/thepianistdirector/matter-commons",
     "license": "AGPL-3.0",
-    "north_star": "Compress 8 weeks of industrial hardware engineering into 10 minutes: an open-source AI copilot generating tolerance-verified, DFM-clean, editable FreeCAD/OpenSCAD enclosures, KiCad PCBs, and human-gated manufacturing & purchasing packages in one click for senior engineers in heavy and regulated industries.",
+    "north_star": "Trace a design edit to its sources and reproduce the result in editable files.",
+    "status": "Historical milestone map. See quarter-plan.json and docs/quests.md for current work.",
     "v0_1_proof": "Q1 reference industrial environmental sensor (MC-ENV-01) end-to-end: formal specification, typed units/tolerances/lineage engine, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit verification."
   },
   "quests": [

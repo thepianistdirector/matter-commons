@@ -1,6 +1,6 @@
 {
   "quarter": "Q1 · Dec 2026–Feb 2027",
-  "note": "Wave grouping for the Q1 quarter plan after the 2026-12-09 quality review. 28 quests (MC-60..MC-87) are published on Tanduna as one plan; 27 merge 53 smaller quests and MC-75 is new. The replaced quests are CANCELLED on Tanduna and shown as moved to this plan; each quest's `replaces` lists them. MC-08 (plan tpub_abdc78…), MC-25 and MC-51 (plan tpub_d73298…) stay published in their earlier plans and belong to Wave 1 here. Sizes are targets: a PR over its size class carries a 'Size justification' section. Wave 6 ends on Mar 1, one day into Q2.",
+  "note": "Public snapshot on 2026-12-11. Three publications have eight nonempty wave records grouped into six delivery windows. MC-08, MC-25 and MC-51 keep earlier publications. dependsOn mirrors published edges. Also require briefPrerequisites from the work instructions. Demo names and outcomes are proposals. Sizes are targets. Explain any overage under Size justification. Wave 6 ends on March 1.",
   "publication": {
     "id": "tpub_2ef17c9339bbb19f82b305c2d580630b",
     "status": "PUBLISHED",
@@ -34,7 +34,7 @@
         "proposal": "prp_ddda24ed43c9934066cbb38f0845e7d9",
         "status": "PUBLISHED",
         "review": "PASSED",
-        "note": "53 of its quests (plus MC-02 and MC-07 from tpub_abdc78…) superseded 2026-12-09 and shown as moved to tpub_2ef17c…; MC-25 and MC-51 stay published in it"
+        "note": "51 of its 53 quests plus MC-02 and MC-07 from the first plan were superseded on 2026-12-09. MC-25 and MC-51 remain."
       }
     ]
   },
@@ -45,12 +45,15 @@
       "name": "Wave 1 · Dec 8–21: Foundations anyone can start on today",
       "start": "2026-12-08",
       "end": "2026-12-21",
-      "outcome": "Contributors can start on the core today: typed units and design lineage, a sourced parts and materials catalog with evidence labels, the specification schema, a quickstart with lint in CI, the electronics record and a plain-language guide.",
+      "outcome": "Compare a tray and insert. Find the input, unit, tolerance, frame and source behind the gap. Read the remaining open decision in the reference file.",
       "quests": [
         {
           "id": "MC-08",
           "taskId": "tsk_0ec595a7ae55e4237efef6c91c39acc7",
-          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)"
+          "status": "published (plan tpub_abdc78aed4fb786239ddfc0412035219)",
+          "revision": 2,
+          "title": "Author machine-checkable DFM/DFA rule catalog for industrial enclosures and PCBs (good first issue)",
+          "dependsOn": []
         },
         {
           "id": "MC-25",
@@ -58,7 +61,8 @@
           "title": "Electronics record for the sensor",
           "size": "S",
           "dependsOn": [],
-          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494); text rewritten 2026-12-09"
+          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494); text rewritten 2026-12-09",
+          "revision": 2
         },
         {
           "id": "MC-51",
@@ -66,7 +70,8 @@
           "title": "Plain-language guide to the reference sensor",
           "size": "S",
           "dependsOn": [],
-          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494)"
+          "status": "published (plan tpub_d73298f7206a1c3ef3a4ff6a0b193494)",
+          "revision": 1
         },
         {
           "id": "MC-60",
@@ -77,7 +82,8 @@
           "replaces": [
             "MC-02",
             "MC-14"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-61",
@@ -89,7 +95,8 @@
             "MC-07",
             "MC-46",
             "MC-50"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-62",
@@ -100,7 +107,8 @@
           "replaces": [
             "MC-17",
             "MC-48"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-63",
@@ -111,16 +119,18 @@
           "replaces": [
             "MC-49",
             "MC-47"
-          ]
+          ],
+          "revision": 4
         }
-      ]
+      ],
+      "demo": "Trace a number"
     },
     {
       "wave": 2,
       "name": "Wave 2 · Dec 22–Jan 4: Every dimension traces back to a requirement",
       "start": "2026-12-22",
       "end": "2027-01-04",
-      "outcome": "Running one command on the reference sensor shows which requirement or written assumption justifies each dimension, and which requirements nothing checks yet.",
+      "outcome": "Trace a value to its source, expose an orphan and recover the same outline from an editable file.",
       "quests": [
         {
           "id": "MC-64",
@@ -133,6 +143,10 @@
           "replaces": [
             "MC-26",
             "MC-27"
+          ],
+          "revision": 4,
+          "briefPrerequisites": [
+            "MC-25"
           ]
         },
         {
@@ -147,7 +161,8 @@
             "MC-13",
             "MC-15",
             "MC-16"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-66",
@@ -160,7 +175,8 @@
           ],
           "replaces": [
             "MC-52"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-67",
@@ -172,16 +188,21 @@
           ],
           "replaces": [
             "MC-11"
+          ],
+          "revision": 4,
+          "briefPrerequisites": [
+            "MC-25"
           ]
         }
-      ]
+      ],
+      "demo": "Follow an edit"
     },
     {
       "wave": 3,
       "name": "Wave 3 · Jan 5–18: Enclosure and board exist as editable files",
       "start": "2027-01-05",
       "end": "2027-01-18",
-      "outcome": "The sensor's aluminium enclosure is generated as OpenSCAD and FreeCAD files, and its circuit board as a KiCad file with a parts list, all editable by an engineer.",
+      "outcome": "Change a named dimension and compare two editable model exports with a matching board and parts list.",
       "quests": [
         {
           "id": "MC-68",
@@ -196,7 +217,8 @@
             "MC-19",
             "MC-20",
             "MC-22"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-69",
@@ -209,7 +231,8 @@
           "replaces": [
             "MC-21",
             "MC-23"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-70",
@@ -224,16 +247,22 @@
             "MC-29",
             "MC-30",
             "MC-04"
+          ],
+          "revision": 4,
+          "briefPrerequisites": [
+            "MC-25",
+            "MC-08"
           ]
         }
-      ]
+      ],
+      "demo": "Open the files"
     },
     {
       "wave": 4,
       "name": "Wave 4 · Jan 19–Feb 1: The computer proves the board fits the box",
       "start": "2027-01-19",
       "end": "2027-02-01",
-      "outcome": "One command proves, under worst-case tolerances, that the board fits the box, the screws line up and the connector meets its cutout, and says what it did not check.",
+      "outcome": "Break one fit check at a time. Locate each fault by ID and distinguish native tool results from parser tests.",
       "quests": [
         {
           "id": "MC-71",
@@ -248,7 +277,8 @@
           "replaces": [
             "MC-24",
             "MC-03"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-72",
@@ -263,7 +293,8 @@
           "replaces": [
             "MC-31",
             "MC-32"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-73",
@@ -279,7 +310,8 @@
           "replaces": [
             "MC-33",
             "MC-34"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-74",
@@ -293,7 +325,8 @@
           "replaces": [
             "MC-35",
             "MC-36"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-75",
@@ -304,16 +337,18 @@
             "MC-70",
             "MC-69"
           ],
-          "replaces": []
+          "replaces": [],
+          "revision": 4
         }
-      ]
+      ],
+      "demo": "Find the conflict"
     },
     {
       "wave": 5,
       "name": "Wave 5 · Feb 2–15: Design changes are reviewed before they land",
       "start": "2027-02-02",
       "end": "2027-02-15",
-      "outcome": "A design change is a reviewable record: its impact is computed, unsafe changes are rejected, and parts and manufacturing rules are re-checked.",
+      "outcome": "Inspect a proposed edit, see the tightest section and reject a conflict without changing the original files.",
       "quests": [
         {
           "id": "MC-76",
@@ -325,6 +360,10 @@
           ],
           "replaces": [
             "MC-40"
+          ],
+          "revision": 4,
+          "briefPrerequisites": [
+            "MC-08"
           ]
         },
         {
@@ -341,7 +380,8 @@
           "replaces": [
             "MC-37",
             "MC-38"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-78",
@@ -355,7 +395,8 @@
             "MC-39",
             "MC-54",
             "MC-06"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-79",
@@ -371,6 +412,10 @@
             "MC-41",
             "MC-56",
             "MC-53"
+          ],
+          "revision": 4,
+          "briefPrerequisites": [
+            "MC-25"
           ]
         },
         {
@@ -388,7 +433,8 @@
           "replaces": [
             "MC-05",
             "MC-55"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-81",
@@ -401,16 +447,18 @@
           ],
           "replaces": [
             "MC-09"
-          ]
+          ],
+          "revision": 4
         }
-      ]
+      ],
+      "demo": "Review the correction"
     },
     {
       "wave": 6,
       "name": "Wave 6 · Feb 16–Mar 1: v0.1: the reference sensor end to end",
       "start": "2027-02-16",
       "end": "2027-03-01",
-      "outcome": "One command turns the specification into a reproducible folder of manufacturing-ready files, with a tutorial and a release candidate.",
+      "outcome": "Pack a reviewed design, reproduce it in a clean folder and reject a changed file. Repeat with a smaller variant.",
       "quests": [
         {
           "id": "MC-82",
@@ -428,7 +476,8 @@
           "replaces": [
             "MC-42",
             "MC-43"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-83",
@@ -440,7 +489,8 @@
           ],
           "replaces": [
             "MC-12"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-84",
@@ -452,7 +502,8 @@
           ],
           "replaces": [
             "MC-57"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-85",
@@ -466,7 +517,8 @@
           ],
           "replaces": [
             "MC-58"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-86",
@@ -496,7 +548,8 @@
           "replaces": [
             "MC-44",
             "MC-18"
-          ]
+          ],
+          "revision": 4
         },
         {
           "id": "MC-87",
@@ -510,9 +563,11 @@
           ],
           "replaces": [
             "MC-45"
-          ]
+          ],
+          "revision": 4
         }
-      ]
+      ],
+      "demo": "Rebuild elsewhere"
     }
   ]
 }
