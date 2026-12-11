@@ -1,0 +1,146 @@
+{
+  "frames": {
+    "enclosure": "Common outer frame for aligned spans. X is length, Y width, Z height.",
+    "board": "Board-local outline centre with axes parallel to the enclosure."
+  },
+  "assumptions": {
+    "ASM-ENV-001": "For this analytical example only, assume ±0.1 mm on board length and width. No physical observations."
+  },
+  "parameters": {
+    "outer_length": {
+      "artifact": "enclosure",
+      "value": 96.0,
+      "minus": 0.15,
+      "plus": 0.15,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-001"
+    },
+    "outer_width": {
+      "artifact": "enclosure",
+      "value": 64.0,
+      "minus": 0.15,
+      "plus": 0.15,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-011"
+    },
+    "outer_height": {
+      "artifact": "enclosure",
+      "value": 34.0,
+      "minus": 0.15,
+      "plus": 0.15,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-012"
+    },
+    "wall": {
+      "artifact": "enclosure",
+      "value": 3.0,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-002"
+    },
+    "board_length": {
+      "artifact": "board",
+      "value": 84.0,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-003",
+      "toleranceSource": "ASM-ENV-001"
+    },
+    "board_width": {
+      "artifact": "board",
+      "value": 52.0,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-003",
+      "toleranceSource": "ASM-ENV-001"
+    },
+    "minimum_gap": {
+      "artifact": "board",
+      "value": 2.0,
+      "minus": 0.0,
+      "plus": 0.0,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-003"
+    },
+    "pitch_x": {
+      "artifact": "board",
+      "value": 74.0,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "board",
+      "source": "REQ-ENV-004"
+    },
+    "pitch_y": {
+      "artifact": "board",
+      "value": 44.0,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "board",
+      "source": "REQ-ENV-013"
+    },
+    "cutout": {
+      "artifact": "enclosure",
+      "value": 16.2,
+      "minus": 0.1,
+      "plus": 0.1,
+      "unit": "mm",
+      "frame": "enclosure",
+      "source": "REQ-ENV-005"
+    },
+    "edge_gap": {
+      "artifact": "board",
+      "value": 0.5,
+      "minus": 0.0,
+      "plus": 0.0,
+      "unit": "mm",
+      "frame": "board",
+      "source": "REQ-ENV-009"
+    },
+    "min_rating": {
+      "artifact": "bom",
+      "value": -20.0,
+      "minus": 0.0,
+      "plus": 0.0,
+      "unit": "C",
+      "frame": "enclosure",
+      "source": "REQ-ENV-007"
+    },
+    "max_rating": {
+      "artifact": "bom",
+      "value": 70.0,
+      "minus": 0.0,
+      "plus": 0.0,
+      "unit": "C",
+      "frame": "enclosure",
+      "source": "REQ-ENV-014"
+    }
+  },
+  "clearances": {
+    "length": {
+      "opening": "outer_length",
+      "insert": "board_length",
+      "wall": "wall",
+      "minimum": "minimum_gap",
+      "source": "REQ-ENV-003"
+    },
+    "width": {
+      "opening": "outer_width",
+      "insert": "board_width",
+      "wall": "wall",
+      "minimum": "minimum_gap",
+      "source": "REQ-ENV-003"
+    }
+  }
+}
