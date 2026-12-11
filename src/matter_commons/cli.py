@@ -10,6 +10,14 @@ from matter_commons.spec_validator import validate_spec_file
 
 def _cmd_validate_spec(args: argparse.Namespace) -> int:
     result = validate_spec_file(args.spec_path)
+    if args.unresolved and result.ok:
+        if args.json:
+            print(json.dumps(result.unresolved, indent=2))
+        else:
+            for row in result.unresolved:
+                print(" · ".join(" ".join(value.splitlines()) for value in row.values()))
+        return 0
+
     if args.json:
         print(json.dumps(result.to_dict(), indent=2))
     else:
@@ -39,6 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_spec = sub.add_parser("validate-spec", help="Validate an engineering reference specification JSON file.")
     p_spec.add_argument("spec_path", help="Path to spec.json")
     p_spec.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_spec.add_argument("--unresolved", action="store_true", help="List open decisions after validation.")
     p_spec.set_defaults(func=_cmd_validate_spec)
 
     return parser

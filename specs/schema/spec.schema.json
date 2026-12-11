@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matter Commons specification",
+  "description": "Editor checks for the file structure. Run validate-spec for ID references, duplicate IDs, claim wording and ordered bounds.",
+  "type": "object",
+  "required": ["metadata", "operating_envelope", "requirements", "physical_tests_required"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["id", "name", "revision", "regulated_certification_excluded"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "name": {"$ref": "#/$defs/text"},
+        "revision": {"$ref": "#/$defs/text"},
+        "regulated_certification_excluded": {"const": true}
+      }
+    },
+    "operating_envelope": {"type": "object", "minProperties": 1},
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/requirement"}
+    },
+    "physical_tests_required": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/physicalTest"}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "requirement": {
+      "type": "object",
+      "required": ["id", "statement", "category", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "statement": {"$ref": "#/$defs/text"},
+        "category": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["verified_check", "unresolved"]},
+        "check": {"$ref": "#/$defs/check"},
+        "unresolved_rationale": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"status": {"const": "verified_check"}}},
+      "then": {"required": ["check"]},
+      "else": {"required": ["unresolved_rationale"]}
+    },
+    "check": {
+      "type": "object",
+      "required": ["metric", "unit", "verification_method"],
+      "properties": {
+        "metric": {"$ref": "#/$defs/text"},
+        "unit": {"$ref": "#/$defs/text"},
+        "verification_method": {
+          "enum": ["automated_fit_check", "automated_dfm_check", "automated_electrical_check", "physical_test"]
+        },
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "nominal": {"type": "number"},
+        "tolerance": {"type": "number", "minimum": 0}
+      },
+      "anyOf": [{"required": ["nominal"]}, {"required": ["min"]}, {"required": ["max"]}]
+    },
+    "physicalTest": {
+      "type": "object",
+      "required": ["id", "name", "procedure", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "name": {"$ref": "#/$defs/text"},
+        "procedure": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["not_run", "in_progress", "passed", "failed"]},
+        "verifies": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      },
+      "if": {"properties": {"status": {"enum": ["passed", "failed"]}}},
+      "then": {
+        "required": ["built_revision", "test_equipment"],
+        "properties": {
+          "built_revision": {"$ref": "#/$defs/text"},
+          "test_equipment": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  }
+}

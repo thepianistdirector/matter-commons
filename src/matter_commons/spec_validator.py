@@ -43,6 +43,7 @@ class ValidationResult:
     errors: list[ValidationIssue] = field(default_factory=list)
     summary: dict[str, int] = field(default_factory=dict)
 
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "ok": self.ok,
@@ -281,14 +282,20 @@ def validate_spec_data(data: Any) -> ValidationResult:
         "unresolved_requirements": unresolved_count,
         "physical_tests_required": physical_count,
     }
-    return ValidationResult(ok=not errors, errors=errors, summary=summary)
+    decisions = []
+    if not errors:
+        decisions = [
+            {key: req[key] for key in ("id", "category", "statement")}
+            for req in requirements if req["status"] == "unresolved"
+        ]
+    return ValidationResult(ok=not errors, errors=errors, summary=summary, unresolved=decisions)
 
 
 def validate_spec_file(path: str | pathlib.Path) -> ValidationResult:
     file_path = pathlib.Path(path)
     try:
         raw = json.loads(file_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return ValidationResult(
             ok=False,
             errors=[ValidationIssue("SPEC_READ_ERROR", str(file_path), str(exc))],

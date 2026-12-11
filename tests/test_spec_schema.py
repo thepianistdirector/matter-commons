@@ -1,0 +1,45 @@
+import json
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from matter_commons.spec_validator import validate_spec_data
+
+ROOT = Path(__file__).resolve().parents[1] / "specs"
+
+
+@pytest.fixture
+def schema():
+    data = json.loads((ROOT / "schema/spec.schema.json").read_text())
+    Draft202012Validator.check_schema(data)
+    return Draft202012Validator(data)
+
+
+@pytest.fixture
+def spec():
+    return json.loads((ROOT / "env-sensor-v1/spec.json").read_text())
+
+
+def test_reference(schema, spec):
+    schema.validate(spec)
+    assert validate_spec_data(spec).ok
+
+
+@pytest.mark.parametrize("fault", ["check", "evidence", "rationale", "unit", "bound", "scope"])
+def test_rejections(schema, spec, fault):
+    req = spec["requirements"][0]
+    if fault == "check":
+        del req["check"]
+    elif fault == "evidence":
+        spec["physical_tests_required"][0]["status"] = "passed"
+    elif fault == "rationale":
+        next(r for r in spec["requirements"] if r["status"] == "unresolved")["unresolved_rationale"] = " "
+    elif fault == "unit":
+        req["check"]["unit"] = ""
+    elif fault == "bound":
+        req["check"]["nominal"] = True
+    else:
+        spec["metadata"]["regulated_certification_excluded"] = False
+    assert not schema.is_valid(spec)
+    assert not validate_spec_data(spec).ok
