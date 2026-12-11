@@ -5,7 +5,7 @@ import json
 import sys
 from typing import Sequence
 
-from matter_commons import organizer
+from matter_commons import explorer, organizer
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -48,6 +48,10 @@ def build_parser() -> argparse.ArgumentParser:
     fit.add_argument("--out", help="Create a new folder with the drawing, design and report.")
     fit.add_argument("--json", action="store_true", help="Print the review as JSON.")
     fit.set_defaults(func=organizer.run)
+
+    explore = sub.add_parser("explore", help="Write the offline desk organizer explorer.")
+    explore.add_argument("path", help="New HTML file to create.")
+    explore.set_defaults(func=explorer.run)
 
     return parser
 
