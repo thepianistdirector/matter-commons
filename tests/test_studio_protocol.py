@@ -1,0 +1,42 @@
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+from matter_commons.api import request
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples/studio"
+SAMPLES = {"fit.check": "accepted", "design.compare": "compare", "fit.reconcile": "feedback",
+           "quote.draft": "offers", "agent.brief": "prompt", "agent.preview": "preview"}
+
+
+def test_read_only_api_rejects_unknown_protocol_and_writes():
+    for method in ["accept-design", "packet.export", "prototype.export", "verify-packet", "quote.send"]:
+        assert "error" in request({"version": 1, "operation": method, "inputs": {}})
+    assert "error" in request({"version": 2, "operation": "fit.check", "inputs": {}})
+    assert "error" in request({"version": 1, "operation": "fit.check", "inputs": {"path": "x"}})
+
+
+async def round_trip():
+    server = StdioServerParameters(command=sys.executable, args=["-m", "matter_commons.mcp_server"])
+    async with stdio_client(server) as (reader, writer), ClientSession(reader, writer) as session:
+        await session.initialize()
+        listing = await session.list_tools()
+        assert {t.name for t in listing.tools} == set(SAMPLES)
+        assert all(t.annotations.readOnlyHint for t in listing.tools)
+        for name, filename in SAMPLES.items():
+            inputs = json.loads((EXAMPLES / (filename + ".json")).read_bytes())
+            expected = request({"version": 1, "operation": name, "inputs": inputs})
+            assert "result" in expected
+            result = await session.call_tool(name, arguments={"inputs": inputs})
+            assert not result.isError
+            assert result.structuredContent == expected
+        invalid = await session.call_tool("fit.check", arguments={"inputs": {"path": "input.json"}})
+        assert "error" in invalid.structuredContent
+
+
+def test_mcp_round_trip():
+    asyncio.run(asyncio.wait_for(round_trip(), 30))
