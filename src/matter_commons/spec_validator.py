@@ -155,13 +155,17 @@ def validate_spec_data(data: Any) -> ValidationResult:
                 )
             elif status == "verified_check":
                 verified_count += 1
+            elif status == "unresolved":
+                unresolved_count += 1
+
+            if status == "verified_check" or "check" in req:
                 check = req.get("check")
                 if not isinstance(check, dict):
                     errors.append(
                         ValidationIssue(
                             "REQ_MISSING_CHECK",
                             f"{prefix}.check",
-                            f"Requirement '{req_id}' has status 'verified_check' but no measurable check object.",
+                            f"Requirement '{req_id}' needs a valid measurable check object.",
                         )
                     )
                 else:
@@ -203,15 +207,14 @@ def validate_spec_data(data: Any) -> ValidationResult:
                                 f"Requirement '{req_id}' tolerance must be a non-negative number.",
                             )
                         )
-            elif status == "unresolved":
-                unresolved_count += 1
+            if status == "unresolved" or "unresolved_rationale" in req:
                 rationale = req.get("unresolved_rationale")
                 if not isinstance(rationale, str) or not rationale.strip():
                     errors.append(
                         ValidationIssue(
                             "UNRESOLVED_MISSING_RATIONALE",
                             f"{prefix}.unresolved_rationale",
-                            f"Unresolved requirement '{req_id}' must explain why it is unresolved.",
+                            f"Requirement '{req_id}' needs a non-empty unresolved rationale.",
                         )
                     )
 

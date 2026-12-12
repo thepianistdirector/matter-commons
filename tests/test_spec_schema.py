@@ -52,3 +52,29 @@ def test_non_numeric_bound_is_invalid_even_with_a_valid_bound(schema, spec, key,
     check[key] = bad
     assert not schema.is_valid(spec)
     assert not validate_spec_data(spec).ok
+
+
+@pytest.mark.parametrize("status,field,value", [
+    ("unresolved", "check", None),
+    ("unresolved", "check", {}),
+    ("unresolved", "check", {"nominal": 1, "unit": "mm"}),
+    ("verified_check", "unresolved_rationale", ""),
+    ("verified_check", "unresolved_rationale", None),
+])
+def test_optional_fields_are_checked_when_present(schema, spec, status, field, value):
+    req = next(r for r in spec["requirements"] if r["status"] == status)
+    req[field] = value
+    assert not schema.is_valid(spec)
+    assert not validate_spec_data(spec).ok
+
+
+def test_valid_optional_fields_do_not_change_status_counts(schema, spec):
+    before = validate_spec_data(spec)
+    open_req = next(r for r in spec["requirements"] if r["status"] == "unresolved")
+    checked = next(r for r in spec["requirements"] if r["status"] == "verified_check")
+    open_req["check"] = checked["check"]
+    checked["unresolved_rationale"] = "Previous decision"
+    schema.validate(spec)
+    after = validate_spec_data(spec)
+    assert after.ok and after.summary == before.summary
+    assert after.unresolved == before.unresolved
