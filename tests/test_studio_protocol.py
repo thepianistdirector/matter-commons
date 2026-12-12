@@ -40,3 +40,14 @@ async def round_trip():
 
 def test_mcp_round_trip():
     asyncio.run(asyncio.wait_for(round_trip(), 30))
+
+
+def test_api_preserves_a_one_micron_conflict_under_low_precision():
+    from decimal import localcontext
+
+    inputs = json.loads((EXAMPLES / "accepted.json").read_bytes())
+    inputs["design"]["insert"]["width"] = "79.601"
+    with localcontext() as ctx:
+        ctx.prec = 4
+        result = request({"version": 1, "operation": "fit.check", "inputs": inputs})["result"]
+    assert not result["ok"] and result["gap_mm"] == "-0.001"

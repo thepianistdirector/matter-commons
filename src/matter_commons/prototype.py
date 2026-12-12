@@ -31,11 +31,15 @@ class Channel:
         return [(x, y, z) for y in [0, self.length] for x, z in profile]
 
 
+def has_interior(width):
+    return width > 2 * WALL
+
+
 def parts(design):
     if not review(design)["ok"]:
         raise ValueError("FIT-01: resolve the width conflict before export")
     width = float(design["insert"]["width"])
-    if width <= 2 * WALL:
+    if not has_interior(width):
         raise ValueError("ASM-SECTION: insert has no interior")
     return (Channel("tray", float(design["tray"]["width"]) + 2 * WALL, 160, 18),
             Channel("insert", width, 150, 12))
