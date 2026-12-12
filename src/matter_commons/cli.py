@@ -5,6 +5,7 @@ import json
 import sys
 from typing import Sequence
 
+from matter_commons import organizer
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -40,6 +41,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_spec.add_argument("spec_path", help="Path to spec.json")
     p_spec.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_spec.set_defaults(func=_cmd_validate_spec)
+
+    fit = sub.add_parser("organizer", help="Review a desk organizer and export a passing design.")
+    fit.add_argument("--design", help="Read a portable design.json instead of the example.")
+    fit.add_argument("--insert", help="Set the insert width in mm.")
+    fit.add_argument("--out", help="Create a new folder with the drawing, design and report.")
+    fit.add_argument("--json", action="store_true", help="Print the review as JSON.")
+    fit.set_defaults(func=organizer.run)
 
     return parser
 
