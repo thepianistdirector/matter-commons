@@ -37,6 +37,12 @@ class Fixture:
             26: [("262e572fef103ca166392930d903b4b3ca6a7513", self.base),
                  ("25f8ef78992af8a693a2cb485b83a8f935a2a82b", self.base)],
         }.get(number, [])
+        # Synthetic originals stand in for privately verified historical pins.
+        if self.prior:
+            pin["body_sha256_by_head"] = {
+                head: hashlib.sha256(f"original {head}".encode()).hexdigest()
+                for head, _ in self.prior + [(pin["reviewed"], self.base)]
+            }
         self.pr = dict(number=number, state="open", merged=False, locked=False, user=OWNER.copy(),
                        head=dict(sha=self.head, repo=PROJECT), body=BODY,
                        base=dict(sha=self.base, ref="target", repo=PROJECT))
@@ -61,6 +67,9 @@ class Fixture:
             return dict(status="ahead", merge_base_commit=dict(sha=ancestor))
         if path.startswith("actions/workflows/ci.yml/runs?"):
             return {"workflow_runs": [self.run]}
+        if path.startswith(f"commits/{self.head}/statuses?per_page=100"):
+            page = int(path.split("&page=")[1]) if "&page=" in path else 1
+            return self.statuses[(page - 1)*100:page*100]
         if path.startswith("issues/"):
             return self.comments
         if path.startswith("pulls?"):
@@ -70,8 +79,7 @@ class Fixture:
         return {"": PROJECT, "user": OWNER, "git/ref/heads/main": {"object": {"sha": SHA}},
                 "git/ref/heads/target": {"object": {"sha": self.base}},
                 "actions/workflows/review-bound.yml": dict(state="active", id=32, path=".github/workflows/review-bound.yml"),
-                "actions/runs/91": self.run, "commits/" + self.head: self.commit,
-                "commits/" + self.head + "/statuses?per_page=100": self.statuses}[path]
+                "actions/runs/91": self.run, "commits/" + self.head: self.commit}[path]
 
     def record(self, **extra):
         common = dict(head_sha=self.head, base_sha=self.base, round=3, author_model=ASTRA,
@@ -93,6 +101,8 @@ class Fixture:
                 findings.extend(ids)
                 ref = self.record(round=i, head_sha=head, base_sha=base, reviewer_model=model, effort="high", verdict=verdict,
                                   review_id=source[tag], findings=ids, evidence_sha256=self.pin["digest"])
+                if fixed:
+                    self.rows[-1]["pr_body_sha256"] = self.pin["body_sha256_by_head"][head]
                 step[role] = ref
             steps.append(step)
         final = dict(repo=REPO, pull_number=self.pr["number"], target_sha=self.base,
@@ -348,6 +358,11 @@ def test_prior_plan_receipts_cannot_publish_a_vote(gate, monkeypatch):
 def test_comment_entrypoint_writes_one_status_only(gate, monkeypatch, tmp_path, number):
     f = Fixture(number).pair()
     f.render()
+    # Exercise the live reader with the same synthetic archive as the votes.
+    import review_comments
+    fixture_archive = tmp_path / "archive.json"
+    fixture_archive.write_text(json.dumps(f.archive))
+    monkeypatch.setattr(review_comments, "ARCHIVE", fixture_archive)
     event = tmp_path / "event.json"
     event.write_text(json.dumps(f.event))
     for k, v in dict(EVENT_NAME="issue_comment", REPOSITORY=REPO, EVENT_PATH=str(event),
@@ -385,3 +400,87 @@ def test_unproven_regressions_cannot_clear_a_finding(gate, before, after):
     f = Fixture(26).pair()
     f.rows[-1]["fixes"][0].update(before=before, after=after)
     assert f.decide(gate) == "failure"
+
+
+@pytest.mark.parametrize("action", ["deleted", "edited"])
+@pytest.mark.parametrize("historical", [False, True])
+def test_durable_withdrawal(gate, action, historical):
+    f = Fixture().pair() if historical else ordinary()
+    f.rows.append({**f.rows[0], "verdict": "CHANGES", "findings": ["withdrawn"]})
+    assert f.decide(gate) == "failure"
+    comment = f.comments[-1]
+    f.event.update(action=action, comment=comment)
+    if action == "deleted":
+        f.comments.pop()
+    else:
+        f.event["changes"] = {"body": {"from": comment["body"]}}
+        comment.update(body="removed", updated_at="later")
+    assert f.decide(gate, False) == "failure"
+    # Only persisted statuses survive a new workflow process. Bury the
+    # withdrawal behind an unrelated page and a newer ordinary failure.
+    f.statuses = ([dict(context="other")] * 100
+                  + [dict(context="review-bound", state="failure", description="CI pending"),
+                     dict(f.writes[0], creator=dict(login="github-actions[bot]"))])
+    f.event = dict(repository=PROJECT, workflow_run=dict(event="pull_request", head_sha=f.head))
+    assert f.decide(gate, False) == "failure"
+    if not historical:
+        later = ordinary()
+        later.render()
+        for i, item in enumerate(later.comments, 4):
+            f.comments.append({**item, "id": i})
+            assert f.decide(gate, False) == ("failure" if i == 4 else "success")
+
+
+@pytest.mark.parametrize("number", [24, 26])
+@pytest.mark.parametrize("index", [0, 2, 4])
+def test_bound_historical_body(gate, number, index):
+    f = Fixture(number).pair()
+    assert f.decide(gate) == "success"
+    for vote in f.rows[index:index + 2]:
+        vote["pr_body_sha256"] = "e"*64
+    assert f.decide(gate) == "failure"
+
+
+@pytest.mark.parametrize("number", [24, 26])
+def test_missing_historical_pin(gate, number):
+    f = Fixture(number).pair()
+    del f.pin["body_sha256_by_head"]
+    assert f.decide(gate) == "failure"
+
+
+@pytest.mark.parametrize("index", [4, 5])
+def test_missing_third_round_digest(gate, index):
+    f = Fixture(26).pair()
+    del f.rows[index]["evidence_sha256"]
+    assert f.decide(gate) == "failure"
+
+
+@pytest.mark.parametrize("fault", ["target", "body", "comments", "ci", "unreadable", "unconfirmed"])
+def test_reconcile_live_status_after_publication(gate, fault):
+    f = ordinary()
+    f.render()
+
+    def post(head, data):
+        assert head == f.head and data["context"] == "review-bound"
+        f.writes.append(data.copy())
+        if data["state"] == "success":
+            if fault == "target":
+                f.base = SHA
+            if fault == "body":
+                f.pr["body"] += "!"
+            if fault == "comments":
+                f.comments.pop()
+            if fault == "ci":
+                f.run.update(conclusion="failure")
+            if fault == "unconfirmed":
+                return {}
+        return data
+
+    def read(path):
+        if f.writes and fault == "unreadable":
+            raise RuntimeError("read failed")
+        return f.api(path)
+
+    result = gate["verify"](f.event, SHA, read, post, "81", f.archive)
+    assert [row["state"] for row in f.writes] == ["success", "failure"]
+    assert result == "failure"
