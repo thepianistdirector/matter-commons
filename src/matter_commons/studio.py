@@ -7,6 +7,7 @@ from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
+from .units import exact_dimensions
 from .organizer import _fmt, _mm, _unique, _validate, review
 
 
@@ -43,6 +44,12 @@ def label(text, field):
         raise ValueError(f"Expected 1–120 printable characters for {field}")
 
 
+def has_interior(width):
+    """The organizer insert has two illustrative 2 mm walls."""
+    return width > 4
+
+
+@exact_dimensions
 def reconcile(design, observation):
     prediction = check(design)
     required = {"revision", "kind", "unit", "opening", "insert", "uncertainty", "source", "instrument"}
@@ -61,15 +68,19 @@ def reconcile(design, observation):
     low, high = gap - 2 * u, gap + 2 * u
     verdict = "clear" if low >= 0 else "conflict" if high < 0 else "inconclusive"
     proposal = None
+    blocked = None
     if verdict == "conflict" and prediction["ok"]:
         # Restore the original calculated margin under a constant-error hypothesis.
         width = Decimal(design["insert"]["width"]) + low - Decimal(prediction["gap_mm"])
-        if width > Decimal(design["insert"]["tolerance"]):
+        if not has_interior(width):
+            blocked = "ASM-SECTION"
+        elif width > Decimal(design["insert"]["tolerance"]):
             proposal = resize(design, _fmt(width), "Offset estimate from " + observation["kind"])
     return {
         "ok": prediction["ok"] and verdict == "clear",
         "prediction": prediction, "observation": observation, "observed_gap_mm": _fmt(gap),
         "interval_mm": [_fmt(low), _fmt(high)], "verdict": verdict, "proposal": proposal,
+        "proposal_blocked": blocked,
         "hypothesis": "Constant total width error on the next revision" if proposal else None,
         "requires_new_observation": verdict != "clear" or observation["kind"] == "synthetic",
     }
