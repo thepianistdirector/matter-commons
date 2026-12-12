@@ -66,3 +66,26 @@ def test_manifest_revision_must_match_design(tmp_path):
     manifest["revision"] = "a" * 64
     path.write_text(json.dumps(manifest))
     assert not verify(target)["ok"]
+
+
+@pytest.mark.parametrize("digest", [None, False, 0, "0" * 63, "x" * 64])
+def test_missing_request_and_invalid_hash_are_drift(tmp_path, digest):
+    target = tmp_path / "missing"
+    files = calculate("packet.export", **options("workshop"))
+    manifest = json.loads(files["manifest.json"])
+    del files["request.md"]
+    manifest["sha256"]["request.md"] = digest
+    files["manifest.json"] = json.dumps(manifest).encode()
+    write_new(files, target)
+    assert verify(target) == {"ok": False, "changed": ["request.md"]}
+    assert main(["verify-packet", str(target)]) == 1
+
+
+@pytest.mark.parametrize("version", [True, 1.0])
+def test_manifest_requires_integer_version(tmp_path, version):
+    files = calculate("packet.export", **options("run"))
+    manifest = json.loads(files["manifest.json"])
+    files["manifest.json"] = json.dumps({**manifest, "version": version}).encode()
+    write_new(files, tmp_path / "bad")
+    with pytest.raises(ValueError):
+        verify(tmp_path / "bad")

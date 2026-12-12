@@ -87,3 +87,28 @@ def test_conflict_cannot_be_accepted_even_with_digest(tmp_path):
     assert main(["accept-design", str(source), str(patch), "--out", str(dest),
                  "--digest", preview(design, bad)["digest"]]) == 2
     assert not dest.exists()
+
+
+def test_reused_callback_dict_preserves_the_first_decision():
+    design = example()
+    shared = proposal(design, "79.8")
+
+    def model(context):
+        if "failed" in context:
+            shared["insert_width_mm"] = "79.4"
+        return shared
+
+    first, second = assist(design, "Try a wider insert", model)["attempts"]
+    shared["reason"] = "Changed later"
+    assert first == preview(design, proposal(design, "79.8"))
+    assert second == preview(design, proposal(design, "79.4"))
+
+
+def test_documented_digest_matches_the_example():
+    import re
+
+    root = Path(__file__).resolve().parents[1]
+    request = json.loads((root / "examples/studio/preview.json").read_bytes())
+    digest = preview(**request)["digest"]
+    instructions = (root / "docs/agent.md").read_text()
+    assert re.findall(r"--digest ([0-9a-f]{64})", instructions) == [digest]

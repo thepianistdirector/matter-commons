@@ -38,3 +38,11 @@ def test_no_implicit_coercion(other):
     assert Quantity(1, "in").to("mm").to("um") == Quantity(25400, "um")
     with pytest.raises(UnitError):
         a.to("V")
+
+
+@pytest.mark.parametrize("value,unit", [(-1, "K"), (-300, "C")])
+def test_absolute_zero_limit(value, unit):
+    with pytest.raises(UnitError):
+        Quantity(value, unit)
+    assert Quantity(-1, "delta_K").value == -1
+    assert Quantity(Decimal("-273.15"), "C").to("K").value == 0

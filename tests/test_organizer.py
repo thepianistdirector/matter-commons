@@ -81,3 +81,44 @@ def test_no_silent_default_or_impossible_recommendation(tmp_path):
     data["tray"]["width"] = "0.3"
     design.write_text(json.dumps(data))
     assert run("--design", design, expected=1)["max_insert_mm"] is None
+
+
+def test_python_export_requires_an_unchanged_passing_result(tmp_path):
+    from matter_commons.organizer import example, export, review
+
+    design = example()
+    report = review(design)
+    design["insert"]["width"] = "79.8"
+    assert report["design"]["insert"]["width"] == "79"
+    report["design"]["insert"]["width"] = "79.4"
+    for invalid in (report, review(design)):
+        with pytest.raises(ValueError):
+            export(invalid, tmp_path / "blocked")
+        assert not (tmp_path / "blocked").exists()
+
+
+def test_gap_and_maximum_are_independent_of_decimal_context():
+    from decimal import localcontext
+    from matter_commons.organizer import example, review
+
+    design = example()
+    design["insert"]["width"] = "79.601"
+    for precision in (2, 4, 28, 60):
+        with localcontext() as ctx:
+            ctx.prec = precision
+            report = review(design)
+            assert not report["ok"]
+            assert (report["gap_mm"], report["max_insert_mm"]) == ("-0.001", "79.6")
+
+
+def test_failed_publication_removes_only_owned_empty_directory(tmp_path, monkeypatch):
+    from pathlib import Path
+    from matter_commons.organizer import example, export, review
+
+    def fail(*args):
+        raise OSError("rename failed")
+
+    monkeypatch.setattr(Path, "rename", fail)
+    with pytest.raises(OSError):
+        export(review(example()), tmp_path / "export")
+    assert not list(tmp_path.iterdir())

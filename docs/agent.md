@@ -11,7 +11,7 @@ matter-commons studio agent.brief examples/studio/prompt.json
 matter-commons studio agent.preview examples/studio/preview.json
 ```
 
-The first operation prepares a versioned brief. Inspect its request before disclosing it. It omits source notes, other files and quotes. Paste only the permitted brief into an approved client. Ask for exactly one JSON reply shaped like `examples/studio/proposal.json`. Keep provider sign-in in that client. No model subscription, keys or network access are required to run the examples.
+The first operation prepares a versioned brief. Inspect its request before disclosing it. It omits the text of source notes, other files and quotes. The base digest covers the entire design, including notes. A recipient could test guesses about private labels against this unsalted hash. Keep the brief local if that would disclose sensitive information. Paste only the permitted brief into an approved client. Ask for exactly one JSON reply shaped like `examples/studio/proposal.json`. Keep provider sign-in in that client. No model subscription, keys or network access are required to run the examples.
 
 The second command checks an example response. Replace the proposal in a copy with the client's reply and the design with your latest input. Try 79.8 mm to see the failed check. Reject it by keeping your file. The example 79.4 mm passes with 0.2 mm remaining. The checker enforces FIT-01. Read any extra constraints in the human request yourself.
 

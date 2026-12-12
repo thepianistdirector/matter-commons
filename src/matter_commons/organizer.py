@@ -2,13 +2,15 @@
 
 import json
 import re
+from copy import deepcopy
 from dataclasses import asdict
-from decimal import Decimal
+from decimal import Context, Decimal, localcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
 
 from .lineage import evaluate
+from .units import exact_dimensions
 
 
 def example():
@@ -60,7 +62,9 @@ def _validate(design):
             raise ValueError(f"{key}.width must exceed its tolerance")
 
 
+@exact_dimensions
 def review(design):
+    design = deepcopy(design)
     _validate(design)
     graph = {
         "frames": {"tray-x": "Across the opening, left to right"},
@@ -98,6 +102,13 @@ def review(design):
 
 
 def drawing(result):
+    if not result["ok"]:
+        raise ValueError("A failed design has no fit drawing")
+    with localcontext(Context(prec=50)):
+        return _drawing(result)
+
+
+def _drawing(result):
     design = result["design"]
     tray, insert = design["tray"], design["insert"]
     span = Decimal(tray["width"]) - Decimal(tray["tolerance"])
@@ -125,8 +136,22 @@ def drawing(result):
 """
 
 
+def publish_directory(stage, target):
+    """Reserve a fresh destination. Keep the private staging permissions."""
+    target.mkdir()
+    try:
+        stage.rename(target)
+    except OSError:
+        target.rmdir()
+        raise
+
+
 def export(result, destination):
     """Stage a complete set before publishing it to a new, empty directory."""
+    checked = review(result["design"])
+    if not checked["ok"] or checked != result:
+        raise ValueError("Export requires a current, passing review")
+    result = checked
     target = Path(destination)
     with TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp)
@@ -134,9 +159,7 @@ def export(result, destination):
             text = json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False)
             (stage / f"{name}.json").write_bytes((text + "\n").encode())
         (stage / "fit.svg").write_bytes(drawing(result).encode())
-        target.mkdir()
-        # The destination is ours. Renaming over an empty directory works on POSIX.
-        stage.rename(target)
+        publish_directory(stage, target)
 
 
 def run(args):
