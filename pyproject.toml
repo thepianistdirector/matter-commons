@@ -12,12 +12,15 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+mcp = ["mcp>=1.30,<2"]
 dev = [
+  "mcp>=1.30,<2",
   "pytest>=8.0",
 ]
 
 [project.scripts]
 matter-commons = "matter_commons.cli:main"
+matter-commons-mcp = "matter_commons.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

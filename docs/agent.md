@@ -30,3 +30,20 @@ A changed base, a different suggestion or an existing destination stops the writ
 `matter_commons.assistant.assist(design, request, propose)` calls the inference function supplied by the host. It submits a minimized brief, checks the structured reply locally and permits one correction after a fit conflict. The callback returns a dictionary. Neither attempt can apply changes. No inference provider ships with this package. Use trusted code for the callback. Never forward consumer sign-in tokens. A remote provider requires separate permission, terms and cost review before connecting it. A provider error propagates without fallback.
 
 [Check example feedback and prepare a private workshop packet](feedback.md).
+
+## Local API and MCP
+
+Use `from matter_commons.api import request` in a trusted application. Pass a JSON-compatible dictionary with `version` 1, `operation` and `inputs`. A response carries version 1 and either a result or an input error. A valid result may describe a failed check. Always inspect the verdict. No web listener is required.
+
+For a compatible local client, install this branch with `python -m pip install -e '.[mcp]'`. Use the installed `matter-commons-mcp` command as a stdio server. The client owns its sign-in. It sends each tool the same input dictionary inside `inputs`. No tool reads a path, writes an export, accepts changes or transmits a quote. Approval of text sent to an external model is separate from local tool access.
+
+| Operation | Input example under examples/studio | Outcome |
+| --- | --- | --- |
+| design.compare | compare.json | One conflicting and one passing width |
+| fit.check | accepted.json | Computed width margin |
+| fit.reconcile | feedback.json | Conflicting synthetic observation |
+| quote.draft | offers.json | Two feasible options and no selection |
+| agent.brief | prompt.json | Revision and minimized constraints |
+| agent.preview | preview.json | Diff and proposal digest |
+
+Try comparing these options, then ask the client for a revised width and preview the result. Keep control of file creation in the CLI. The SDK integration test exercises all six tools through a local process. Client-specific UI support for Codex, Claude Code, Antigravity or T3 Code is unverified. The examples work without a client or provider.
