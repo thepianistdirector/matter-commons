@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import json
+import math
 import pathlib
 import re
 from typing import Any
@@ -42,6 +43,7 @@ class ValidationResult:
     ok: bool
     errors: list[ValidationIssue] = field(default_factory=list)
     summary: dict[str, int] = field(default_factory=dict)
+    unresolved: list[dict[str, str]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -52,7 +54,11 @@ class ValidationResult:
 
 
 def _is_number(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool)
+    return type(val) is int or (isinstance(val, float) and math.isfinite(val))
+
+
+def _reject_constant(token: str) -> None:
+    raise ValueError(f"Invalid JSON numeric constant: {token}")
 
 
 def validate_spec_data(data: Any) -> ValidationResult:
@@ -154,20 +160,24 @@ def validate_spec_data(data: Any) -> ValidationResult:
                 )
             elif status == "verified_check":
                 verified_count += 1
+            elif status == "unresolved":
+                unresolved_count += 1
+
+            if status == "verified_check" or "check" in req:
                 check = req.get("check")
                 if not isinstance(check, dict):
                     errors.append(
                         ValidationIssue(
                             "REQ_MISSING_CHECK",
                             f"{prefix}.check",
-                            f"Requirement '{req_id}' has status 'verified_check' but no measurable check object.",
+                            f"Requirement '{req_id}' needs a valid measurable check object.",
                         )
                     )
                 else:
                     metric = check.get("metric")
                     unit = check.get("unit")
                     method = check.get("verification_method")
-                    has_bound = any(_is_number(check.get(k)) for k in ("nominal", "min", "max"))
+                    bounds = [check[k] for k in ("nominal", "min", "max") if k in check]
                     if (
                         not isinstance(metric, str)
                         or not metric.strip()
@@ -175,13 +185,14 @@ def validate_spec_data(data: Any) -> ValidationResult:
                         or not unit.strip()
                         or not isinstance(method, str)
                         or method not in VALID_VERIFICATION_METHODS
-                        or not has_bound
+                        or not bounds
+                        or not all(_is_number(value) for value in bounds)
                     ):
                         errors.append(
                             ValidationIssue(
                                 "REQ_MISSING_CHECK",
                                 f"{prefix}.check",
-                                f"Requirement '{req_id}' check must include metric, unit, valid verification_method, and numeric nominal/min/max.",
+                                f"Requirement '{req_id}' check must include metric, unit, valid verification_method, and finite numeric nominal/min/max.",
                             )
                         )
                     if _is_number(check.get("min")) and _is_number(check.get("max")):
@@ -198,18 +209,17 @@ def validate_spec_data(data: Any) -> ValidationResult:
                             ValidationIssue(
                                 "INVALID_TOLERANCE",
                                 f"{prefix}.check.tolerance",
-                                f"Requirement '{req_id}' tolerance must be a non-negative number.",
+                                f"Requirement '{req_id}' tolerance must be a finite non-negative number.",
                             )
                         )
-            elif status == "unresolved":
-                unresolved_count += 1
+            if status == "unresolved" or "unresolved_rationale" in req:
                 rationale = req.get("unresolved_rationale")
                 if not isinstance(rationale, str) or not rationale.strip():
                     errors.append(
                         ValidationIssue(
                             "UNRESOLVED_MISSING_RATIONALE",
                             f"{prefix}.unresolved_rationale",
-                            f"Unresolved requirement '{req_id}' must explain why it is unresolved.",
+                            f"Requirement '{req_id}' needs a non-empty unresolved rationale.",
                         )
                     )
 
@@ -281,14 +291,20 @@ def validate_spec_data(data: Any) -> ValidationResult:
         "unresolved_requirements": unresolved_count,
         "physical_tests_required": physical_count,
     }
-    return ValidationResult(ok=not errors, errors=errors, summary=summary)
+    decisions = []
+    if not errors:
+        decisions = [
+            {key: req[key] for key in ("id", "category", "statement")}
+            for req in requirements if req["status"] == "unresolved"
+        ]
+    return ValidationResult(ok=not errors, errors=errors, summary=summary, unresolved=decisions)
 
 
 def validate_spec_file(path: str | pathlib.Path) -> ValidationResult:
     file_path = pathlib.Path(path)
     try:
-        raw = json.loads(file_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        raw = json.loads(file_path.read_text(encoding="utf-8"), parse_constant=_reject_constant)
+    except (OSError, ValueError) as exc:
         return ValidationResult(
             ok=False,
             errors=[ValidationIssue("SPEC_READ_ERROR", str(file_path), str(exc))],
