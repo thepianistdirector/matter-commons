@@ -180,3 +180,16 @@ def test_review_guides_preserve_author_relative_independence():
         assert "For OpenAI-authored work" in guide
         assert "Opus 5.5" in guide and "Gemini 4 Neon" in guide
         assert "author’s own family" in guide
+
+
+def test_studio_installs_dev_dependencies_before_first_test():
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    install = "python -m pip install -e '.[dev]'"
+    assert install in guide and guide.index(install) < guide.index("pytest")
+
+
+def test_unknown_authorship_cannot_bypass_independent_review():
+    for name in ("CONTRIBUTING.md", "BLOCKERS.md"):
+        guide = (REPO_ROOT / name).read_text()
+        assert "If authorship is unknown or unverified" in guide
+        assert "require both approvals and block integration" in guide

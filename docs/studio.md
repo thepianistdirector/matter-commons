@@ -2,7 +2,13 @@
 
 A musician wants a tray for pencils and a removable insert for small accessories. An insert that looks narrow enough can still jam. Can someone at a different workshop see why, change one piece and rebuild it years later?
 
-These are proposed demonstration steps across the [six published windows](quests.md). The existing 31 contracts, task IDs, prerequisites and path limits remain authoritative. The organizer steps are separate maintainer work. They grant no claim, release or completion. Use the test commands on the branch implementing each step, then run `pytest`.
+These are proposed demonstration steps across the [six published windows](quests.md). The existing 31 contracts, task IDs, prerequisites and path limits remain authoritative. The organizer steps are separate maintainer work. They grant no claim, release or completion. For the test commands below, use the [demo checkout](../README.md) from #35. With its virtual environment active, install the development dependencies from the repository root.
+
+```sh
+python -m pip install -e '.[dev]'
+```
+
+Run the focused tests below, then run `pytest`.
 
 ## Wave 1 · Write down what must fit
 
@@ -30,7 +36,7 @@ Record the revision, both observed widths, instrument, source and uncertainty. F
 
 ## Review the organizer drafts
 
-Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/173c9e25090aba872bb38164cf5c2dc87c7ccdbb/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/173c9e25090aba872bb38164cf5c2dc87c7ccdbb/docs/feedback.md) uses hypothetical data.
+For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/813701af2dfd950352f33bbecd9debf72a2cde3e/docs/agent.md) with `pytest tests/test_studio_protocol.py`. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/813701af2dfd950352f33bbecd9debf72a2cde3e/docs/feedback.md) uses hypothetical data.
 
 ## One operation, several clients
 
