@@ -26,9 +26,11 @@ def demo():
             "base": revision(first), "insert_width_mm": width, "reason": "More pencil space",
         }) for width in ("79.8", "79.4")
     ]
-    design = resize(first, "79.4", "Illustrative correction")
+    correction = proposals[1]
+    design = resize(first, correction["diff"]["insert.width"][1],
+                    correction["diff"]["insert.source"][1])
     observed = calculate("fit.reconcile", design=design, observation={
-        "revision": revision(design), "kind": "synthetic", "unit": "mm",
+        "revision": correction["revision"], "kind": "synthetic", "unit": "mm",
         "opening": "79.5", "insert": "79.7", "uncertainty": "0.05",
         "source": "Synthetic failed fit", "instrument": "Simulated gauge",
     })

@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from .organizer import _unique, review
+from .prototype import has_interior
 from .records import encoded, label, resize, revision
 
 
@@ -30,13 +31,14 @@ def brief(design, request):
 def preview(design, proposal):
     if not isinstance(proposal, dict) or set(proposal) != {"base", "insert_width_mm", "reason"}:
         raise ValueError("Expected a single insert width, base and reason")
+    proposal = dict(proposal)  # All three validated fields are strings.
     if proposal["base"] != revision(design):
         raise ValueError("STALE_PROPOSAL: regenerate against the current design")
     label(proposal["reason"], "reason")
     updated = resize(design, proposal["insert_width_mm"], "Reviewed width proposal")
     fit = review(updated)
 
-    if Decimal(updated["insert"]["width"]) <= 4:
+    if not has_interior(Decimal(updated["insert"]["width"])):
         raise ValueError("ASM-SECTION: no insert interior")
     return {
         "ok": fit["ok"], "gap_mm": fit["gap_mm"], "errors": fit["errors"],

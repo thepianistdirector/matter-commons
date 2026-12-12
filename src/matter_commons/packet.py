@@ -1,6 +1,7 @@
 """Explicit export views. Verification reads bytes, never model code."""
 
 import json
+import re
 from hashlib import sha256
 from pathlib import Path
 
@@ -8,6 +9,9 @@ from .organizer import _unique
 from .prototype import prototype
 from .quotes import documents, draft
 from .records import encoded
+
+GENERATOR = "organizer-workshop/1"
+SUPPORT = {"request.md", "materials.csv", "fit.json", "README.md"}
 
 VIEWS = {
     "workshop": {"organizer.scad", "organizer.3mf", "tray.step", "insert.step", "design.json",
@@ -30,6 +34,11 @@ def packet(view, design, material, quantities, offers, choose=None):
         raise ValueError("Select a passing offer first")
     common = {"version": 1, "revision": quote["revision"], "status": "draft", "view": view}
     if view == "workshop":
+        common["generator"] = GENERATOR
+        common["replay"] = {
+            "material": selected["material"], "quantities": quantities,
+            "width_tolerance_mm": selected["width_tolerance_mm"],
+        }
         files = prototype(design) | documents(quote)
         files["fit.json"] = encoded(selected["fit"])
         purpose = "Review nominal geometry and the analytical width check. Read request.md for open terms."
@@ -56,6 +65,13 @@ def packet(view, design, material, quantities, offers, choose=None):
 
 
 def verify(path):
+    result, _, _ = _snapshot(path)
+    return result
+
+
+def _snapshot(path):
+    """Return only the bytes used for the inventory and revision checks."""
+
     root = Path(path)
     if not root.is_dir() or root.is_symlink():
         raise ValueError("Expected a packet directory")
@@ -63,24 +79,31 @@ def verify(path):
     if any(p.is_symlink() or not p.is_file() for p in items):
         raise ValueError("Only regular files are allowed")
     manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=_unique)
-    if not isinstance(manifest, dict) or manifest.get("version") != 1 or manifest.get("status") != "draft":
+    if (not isinstance(manifest, dict) or type(manifest.get("version")) is not int
+            or manifest["version"] != 1 or manifest.get("status") != "draft"):
         raise ValueError("Unsupported manifest")
     expected = manifest["sha256"]
     names = VIEWS[manifest["view"]] | {"README.md"}
     if not isinstance(expected, dict) or set(expected) != names:
         raise ValueError("Unexpected inventory")
-    actual = {p.name: sha256(p.read_bytes()).hexdigest() for p in items if p.name != "manifest.json"}
-    changed = sorted(name for name in names | actual.keys() if expected.get(name) != actual.get(name))
+    present = {p.name for p in items} - {"manifest.json"}
+    contents = {name: (root / name).read_bytes() for name in names & present}
+    actual = hashes(contents)
+    changed = sorted((names ^ present) | {
+        name for name in names
+        if not isinstance(expected[name], str) or not re.fullmatch("[a-f0-9]{64}", expected[name])
+        or actual.get(name) != expected[name]
+    })
     if not changed:
         view = manifest["view"]
         if view == "workshop":
             actual_revision = actual["design.json"]
         else:
-            payload = json.loads((root / f"{view}.json").read_bytes(), object_pairs_hook=_unique)
+            payload = json.loads(contents[f"{view}.json"], object_pairs_hook=_unique)
             actual_revision = payload["revision"]
         if actual_revision != manifest["revision"]:
             changed.append("manifest.json")
-    return {"ok": not changed, "changed": changed}
+    return {"ok": not changed, "changed": changed}, manifest, contents
 
 
 def run(args):
@@ -101,23 +124,35 @@ def rebuild(source, destination):
     target = Path(destination)
     if target.resolve().is_relative_to(root.resolve()):
         raise ValueError("Choose an independent output directory")
-    integrity = verify(root)
+    integrity, manifest, contents = _snapshot(root)
     if not integrity["ok"]:
         return {**integrity, "stage": "inventory"}
-    manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=_unique)
     if manifest["view"] != "workshop":
         raise ValueError("Only workshop packets contain design inputs")
-    data = json.loads((root / "design.json").read_bytes(), object_pairs_hook=_unique)
-    generated = prototype(data)
-    changed = sorted(name for name, digest in hashes(generated).items()
-                     if manifest["sha256"].get(name) != digest)
+    if manifest.get("generator") != GENERATOR:
+        return {"ok": False, "stage": "generator", "expected": GENERATOR}
+    try:
+        design = json.loads(contents["design.json"], object_pairs_hook=_unique)
+        basis = manifest["replay"]
+        if not isinstance(basis, dict) or set(basis) != {"material", "quantities", "width_tolerance_mm"}:
+            raise ValueError("Missing workshop inputs")
+        # Reuse the same selection and fit checks. Pricing is private, unused
+        # by the workshop view and never reconstructed from the received files.
+        option = {
+            "shop": "Replay", "material": basis["material"], "available": True,
+            "width_tolerance_mm": basis["width_tolerance_mm"], "setup_cents": 0, "set_cents": 0,
+        }
+        replay = packet("workshop", design, basis["material"], basis["quantities"], [option], "Replay")
+    except (ValueError, KeyError, TypeError, RecursionError) as exc:
+        return {"ok": False, "stage": "inputs", "error": str(exc)}
+    changed = sorted(name for name, data in contents.items() if replay.get(name) != data)
     if changed:
         return {"ok": False, "stage": "regeneration", "changed": changed}
+    generated = {name: replay[name] for name in contents.keys() - SUPPORT}
     write_new(generated, target)
     return {
         "ok": True, "revision": manifest["revision"], "matches": sorted(generated),
-        "evidence": "Digital geometry replay only",
-        "not_rebuilt": sorted(set(manifest["sha256"]) - set(generated)),
+        "evidence": "Digital replay only", "checked": sorted(contents), "generator": GENERATOR,
     }
 
 

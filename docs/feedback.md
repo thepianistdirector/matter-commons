@@ -57,6 +57,6 @@ matter-commons verify-packet received
 matter-commons rebuild-packet received --out rebuilt
 ```
 
-The first command checks inventory and hashes. The second regenerates six files from design.json using the locally installed implementation. It compares all six against the verified inventory before writing a separate folder. The received OpenSCAD file is treated as data. If a changed STEP has a matching updated manifest, simple verification may pass while regeneration reports drift and exits 1. A bad invocation exits 2.
+The first command checks inventory and hashes. The second uses a single verified snapshot. It regenerates all ten workshop files from design.json and the selected material, quantities and shop tolerance in the manifest. It checks every byte, including the quote request, fit report, materials list and guide. Only the six design artifacts are written to a separate folder. An unknown or missing generator version stops replay. Older packets need a fresh export. The received OpenSCAD file is treated as data. If a changed STEP has a matching updated manifest, simple verification may pass while regeneration reports drift and exits 1. A bad invocation exits 2.
 
-The cost and run views exclude the design. The receiver cannot reproduce private pricing or supplier assumptions. This replay checks digital artifacts only, cannot authenticate the original design, and does not count as an independent physical build.
+The cost and run views exclude the design. The receiver cannot reproduce private pricing or validate a supplier’s capabilities. This replay checks digital artifacts only, cannot authenticate the original design, and does not count as an independent physical build.
