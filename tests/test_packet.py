@@ -89,3 +89,22 @@ def test_manifest_requires_integer_version(tmp_path, version):
     write_new(files, tmp_path / "bad")
     with pytest.raises(ValueError):
         verify(tmp_path / "bad")
+
+
+@pytest.mark.parametrize("view", ["cost", "run"])
+@pytest.mark.parametrize("bad", [None, 1, "", "a" * 63, "A" * 64, "x" * 64])
+def test_equal_invalid_revisions_do_not_bind_a_design(tmp_path, view, bad):
+    from hashlib import sha256
+
+    files = calculate("packet.export", **options(view))
+    name = f"{view}.json"
+    data = json.loads(files[name])
+    manifest = json.loads(files["manifest.json"])
+    data["revision"] = manifest["revision"] = bad
+    files[name] = json.dumps(data).encode()
+    manifest["sha256"][name] = sha256(files[name]).hexdigest()
+    files["manifest.json"] = json.dumps(manifest).encode()
+    target = tmp_path / "invalid"
+    write_new(files, target)
+    assert verify(target) == {"ok": False, "changed": ["manifest.json"]}
+    assert main(["verify-packet", str(target)]) == 1

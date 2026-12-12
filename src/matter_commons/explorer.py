@@ -1,7 +1,6 @@
 """Write a self-contained, offline review of the bundled example."""
 
 import json
-from decimal import Decimal
 from pathlib import Path
 
 from .organizer import drawing, example, review
@@ -9,7 +8,8 @@ from .organizer import drawing, example, review
 
 def cases():
     for tick in range(780, 811):
-        width = format((Decimal(tick) / 10).normalize(), "f")
+        whole, tenth = divmod(tick, 10)
+        width = f"{whole}.{tenth}" if tenth else str(whole)
         design = example()
         if width != "79":
             design["insert"].update(width=width, source="Contributor edit")
@@ -84,7 +84,7 @@ footer{font-size:14px;max-width:760px}
 <rect id="piece" y="40" height="72" rx="8" fill="#155f53"/>
 <g text-anchor="middle" font-size="16" font-weight="600">
  <text id="max" x="240" y="82" fill="white"></text>
- <text x="240" y="206" fill="#183934">Tray opening, min 79.8 mm</text>
+ <text id="opening" x="240" y="206" fill="#183934"></text>
 </g>
 <path d="M58 274v12m0 -6H422m0 -6v12" stroke="#295e52" fill="none"/>
 </svg>
@@ -128,7 +128,10 @@ function update() {
   el('max').textContent = 'Insert, max ' + wide + ' mm';
   el('answer').classList.toggle('bad', !current.ok);
   el('status').textContent = (current.ok ? 'Fits' : 'Conflict') + ' · ' + current.gap_mm + ' mm';
-  el('math').textContent = '79.8 mm − ' + wide + ' mm';
+  const tray = current.design.tray;
+  const narrow = (Number(tray.width) - Number(tray.tolerance)).toFixed(1);
+  el('opening').textContent = 'Tray opening, min ' + narrow + ' mm';
+  el('math').textContent = narrow + ' mm − ' + wide + ' mm';
   el('reason').textContent = current.ok ? 'The widest insert stays within the opening.' :
     'The insert can be too wide. Reduce its width to ' + current.max_insert_mm + ' mm or less.';
   for (const button of document.querySelectorAll('[data-tick]')) {
