@@ -78,3 +78,18 @@ def test_valid_optional_fields_do_not_change_status_counts(schema, spec):
     after = validate_spec_data(spec)
     assert after.ok and after.summary == before.summary
     assert after.unresolved == before.unresolved
+
+
+@pytest.mark.parametrize("field", ["nominal", "min", "max", "tolerance"])
+@pytest.mark.parametrize("value", [float("inf"), float("-inf"), float("nan")])
+def test_nonfinite_check_fields_are_rejected_in_memory(spec, field, value):
+    check = spec["requirements"][0]["check"]
+    check.update(nominal=2)
+    check[field] = value
+    expected = "INVALID_TOLERANCE" if field == "tolerance" else "REQ_MISSING_CHECK"
+    assert expected in {error.code for error in validate_spec_data(spec).errors}
+
+
+def test_finite_large_integers_do_not_require_float_conversion(spec):
+    spec["requirements"][0]["check"]["nominal"] = 10 ** 400
+    assert validate_spec_data(spec).ok

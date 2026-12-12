@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import json
+import math
 import pathlib
 import re
 from typing import Any
@@ -53,7 +54,11 @@ class ValidationResult:
 
 
 def _is_number(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool)
+    return type(val) is int or (isinstance(val, float) and math.isfinite(val))
+
+
+def _reject_constant(token: str) -> None:
+    raise ValueError(f"Invalid JSON numeric constant: {token}")
 
 
 def validate_spec_data(data: Any) -> ValidationResult:
@@ -187,7 +192,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                             ValidationIssue(
                                 "REQ_MISSING_CHECK",
                                 f"{prefix}.check",
-                                f"Requirement '{req_id}' check must include metric, unit, valid verification_method, and numeric nominal/min/max.",
+                                f"Requirement '{req_id}' check must include metric, unit, valid verification_method, and finite numeric nominal/min/max.",
                             )
                         )
                     if _is_number(check.get("min")) and _is_number(check.get("max")):
@@ -204,7 +209,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                             ValidationIssue(
                                 "INVALID_TOLERANCE",
                                 f"{prefix}.check.tolerance",
-                                f"Requirement '{req_id}' tolerance must be a non-negative number.",
+                                f"Requirement '{req_id}' tolerance must be a finite non-negative number.",
                             )
                         )
             if status == "unresolved" or "unresolved_rationale" in req:
@@ -298,8 +303,8 @@ def validate_spec_data(data: Any) -> ValidationResult:
 def validate_spec_file(path: str | pathlib.Path) -> ValidationResult:
     file_path = pathlib.Path(path)
     try:
-        raw = json.loads(file_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raw = json.loads(file_path.read_text(encoding="utf-8"), parse_constant=_reject_constant)
+    except (OSError, ValueError) as exc:
         return ValidationResult(
             ok=False,
             errors=[ValidationIssue("SPEC_READ_ERROR", str(file_path), str(exc))],

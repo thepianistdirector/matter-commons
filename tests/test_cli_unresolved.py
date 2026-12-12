@@ -54,3 +54,23 @@ def test_invalid_utf8_is_reported_as_a_read_error(tmp_path, capsys):
     assert "SPEC_READ_ERROR" in capsys.readouterr().out
     assert main(["validate-spec", str(path), "--unresolved", "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["errors"][0]["code"] == "SPEC_READ_ERROR"
+
+
+def test_nonfinite_numbers_cannot_hide_behind_open_questions(tmp_path, capsys):
+    obj = json.loads(SPEC.read_text())
+    path = tmp_path / "copy.json"
+    original = obj["requirements"][0]["check"]
+    for key, token, code in [
+        ("nominal", "1e400", "REQ_MISSING_CHECK"),
+        ("tolerance", "1e400", "INVALID_TOLERANCE"),
+        ("min", "-1e400", "REQ_MISSING_CHECK"),
+        ("max", "1e400", "REQ_MISSING_CHECK"),
+        ("tolerance", "NaN", "SPEC_READ_ERROR"),
+        ("nominal", "Infinity", "SPEC_READ_ERROR"),
+        ("nominal", "-Infinity", "SPEC_READ_ERROR"),
+    ]:
+        obj["requirements"][0]["check"] = {**original, key: "sentinel"}
+        path.write_text(json.dumps(obj).replace('"sentinel"', token))
+        assert main(["validate-spec", str(path), "--unresolved", "--json"]) == 1
+        errors = json.loads(capsys.readouterr().out)["errors"]
+        assert code in {error["code"] for error in errors}
