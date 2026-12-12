@@ -1,0 +1,27 @@
+{
+  "design": {
+    "frame": "tray-x",
+    "insert": {
+      "source": "Illustrative correction",
+      "tolerance": "0.2",
+      "width": "79.4"
+    },
+    "tray": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "80"
+    },
+    "unit": "mm",
+    "version": 1
+  },
+  "observation": {
+    "insert": "79.7",
+    "instrument": "Simulated gauge",
+    "kind": "synthetic",
+    "opening": "79.5",
+    "revision": "3aec15479bfb361d5bd5190c3fbed912dde0f9de8822f3822e57cae93b6d6489",
+    "source": "Synthetic failed fit",
+    "uncertainty": "0.05",
+    "unit": "mm"
+  }
+}

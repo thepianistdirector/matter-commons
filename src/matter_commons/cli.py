@@ -5,7 +5,7 @@ import json
 import sys
 from typing import Sequence
 
-from matter_commons import explorer, organizer
+from matter_commons import explorer, organizer, studio
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -52,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
     explore = sub.add_parser("explore", help="Write the offline desk organizer explorer.")
     explore.add_argument("path", help="New HTML file to create.")
     explore.set_defaults(func=explorer.run)
+
+    operation = sub.add_parser("studio", help="Run an offline design operation.")
+    operation.add_argument("operation", choices=sorted(studio.OPERATIONS))
+    operation.add_argument("path", help="JSON input file or - for stdin")
+    operation.set_defaults(func=studio.run)
 
     return parser
 

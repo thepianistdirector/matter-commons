@@ -1,0 +1,16 @@
+# When a predicted fit fails
+
+The musician wants a removable insert for a pencil tray. Run these from the repository root after installing this branch with `python -m pip install -e .`.
+
+```sh
+matter-commons studio design.compare examples/studio/compare.json
+matter-commons studio fit.reconcile examples/studio/feedback.json
+```
+
+The second command deliberately exits 1. A 79.4 mm insert passes the analytical rule by 0.2 mm. A **synthetic** observation of a 79.5 mm opening and 79.7 mm insert gives −0.2 mm. Allowing ±0.05 mm on each reading leaves a total interval of −0.3 to −0.1 mm. It stays negative. An interval crossing zero is inconclusive.
+
+The proposed 78.9 mm width assumes the same combined error on the next revision. It compensates for the 0.3 mm worst observed deficit and restores the original 0.2 mm margin. Decide whether that assumption is justified. Copy the proposed object into a new design file to review with `matter-commons organizer --design design.json`. Keep the old observation with its original revision. A new part needs a new observation.
+
+For a real record use kind `measured` only with actual readings, instrument, source, uncertainty per reading, unit and the SHA-256 revision returned by `fit.check`. These labels are user declarations. The tool cannot verify the instrument. This check covers width alone.
+
+The Python API is `matter_commons.studio.calculate(operation, **inputs)`. The CLI accepts a JSON object by file or stdin (`-`). Use `{"design": ...}` for fit.check. Exit 0 indicates the requested check passed or a comparison includes a passing candidate, 1 a failed or inconclusive check, 2 invalid input. No design is changed.
