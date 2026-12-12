@@ -29,8 +29,9 @@ def check(design):
 
 def resize(design, width, source):
     _validate(design)
-    candidate = deepcopy(design)
-    candidate["insert"].update(width=width, source=source)
+    # A Python caller can share a piece object. JSON always represents two values.
+    candidate = {**design, "tray": dict(design["tray"]),
+                 "insert": dict(design["insert"], width=width, source=source)}
     _validate(candidate)
     return candidate
 
@@ -72,7 +73,9 @@ def reconcile(design, observation):
         width = Decimal(design["insert"]["width"]) + low - Decimal(prediction["gap_mm"])
         if not has_interior(width):
             blocked = "ASM-SECTION"
-        elif width > Decimal(design["insert"]["tolerance"]):
+        elif width <= Decimal(design["insert"]["tolerance"]):
+            blocked = "TOLERANCE"
+        else:
             proposal = resize(design, _fmt(width), "Offset estimate from " + observation["kind"])
     return {
         "ok": prediction["ok"] and verdict == "clear",
