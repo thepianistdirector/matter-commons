@@ -13,7 +13,7 @@ def reference():
     root = Path(__file__).resolve().parents[1] / "specs/env-sensor-v1"
     graph = json.loads((root / "lineage.json").read_text())
     spec = json.loads((root / "spec.json").read_text())
-    return graph, {r["id"] for r in spec["requirements"]}
+    return graph, {r["id"] for r in spec["requirements"] if r["status"] != "unresolved"}
 
 
 @pytest.mark.parametrize("minus,plus,expected", [
@@ -101,3 +101,45 @@ def test_misspelled_wall_must_not_silently_switch_to_full_gap(reference):
     rule = graph["clearances"]["length"]
     rule["walls"] = rule.pop("wall")
     assert evaluate(graph, requirements).errors[0].code == "INVALID_RULE"
+
+
+@pytest.mark.parametrize("key", ["clearance", None, "unexpected"])
+def test_missing_or_unknown_collection_cannot_skip_fit(reference, key):
+    graph, requirements = reference
+    graph["parameters"]["board_length"]["value"] = 86
+    assert not evaluate(graph, requirements).ok
+    if key != "unexpected":
+        graph.pop("clearances")
+    if key:
+        graph[key] = {}
+    report = evaluate(graph, requirements)
+    assert not report.ok and report.errors[0].code == "INVALID_GRAPH"
+
+
+def test_only_explicit_empty_rules_select_lineage_only(reference):
+    graph, requirements = reference
+    graph["clearances"] = {}
+    result = evaluate(graph, requirements)
+    assert result.ok and not result.checks
+
+
+def test_embedded_decimal_context_cannot_change_margin(reference):
+    from decimal import localcontext
+
+    graph, requirements = reference
+    graph["parameters"]["board_length"]["value"] = Decimal("85.551")
+    expected = evaluate(graph, requirements)
+    assert not expected.ok
+    for precision in (3, 4, 28, 64):
+        with localcontext() as context:
+            context.prec = precision
+            current = evaluate(graph, requirements)
+            assert current == expected
+            assert current.checks[0].margin == Decimal("-0.0005")
+            assert context.prec == precision
+
+
+def test_unresolved_reference_is_not_an_approved_source(reference):
+    graph, requirements = reference
+    graph["parameters"]["board_length"]["source"] = "REQ-ENV-010"
+    assert evaluate(graph, requirements).errors[0].code == "ORPHAN"

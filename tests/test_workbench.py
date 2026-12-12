@@ -28,3 +28,12 @@ def test_standalone_workbench_matches_export(tmp_path):
                     assert "/" not in item
                     (path / item).write_bytes(z.read(item))
             assert verify(path)["ok"]
+
+
+def test_feedback_keeps_the_exact_reviewed_revision():
+    from matter_commons.workbench import demo
+
+    data = demo()
+    reviewed = data["steps"][1]["revision"]
+    assert reviewed == data["feedback"]["prediction"]["revision"]
+    assert reviewed == data["feedback"]["observation"]["revision"]
