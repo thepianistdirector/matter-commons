@@ -112,3 +112,47 @@ def test_native_readers_reject_equal_volume_substitutions(tmp_path):
 }"""))
     hollow = check()
     assert hollow.returncode != 0 and "tray opening" in hollow.stderr
+
+
+@pytest.fixture
+def reader(monkeypatch):
+    """Exercise the reader's guards even on CI hosts without the native tools."""
+    import runpy
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    monkeypatch.setitem(sys.modules, "FreeCAD", SimpleNamespace(Version=lambda: ["test"]))
+    monkeypatch.setitem(sys.modules, "Part", SimpleNamespace(makeLine=lambda *args: None))
+    monkeypatch.setitem(sys.modules, "Mesh", SimpleNamespace())
+    return runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/check_prototype.py"))
+
+
+@pytest.mark.parametrize("name", ["design.json", "dimensions.json"])
+@pytest.mark.parametrize("unit", [None, "in"])
+def test_reader_requires_declared_millimetres(reader, tmp_path, name, unit):
+    files = prototype(example())
+    for key in ("design.json", "dimensions.json"):
+        data = json.loads(files[key])
+        if key == name:
+            del data["unit"]
+            if unit is not None:
+                data["unit"] = unit
+        (tmp_path / key).write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="mm"):
+        reader["check"](tmp_path)
+
+
+def test_section_counts_distinct_crossings_at_shared_edges(reader):
+    from types import SimpleNamespace as Record
+
+    def span(points):
+        bounds = Record(Center=Record(y=80, z=9), XMin=0, XMax=84)
+        vertices = [Record(Point=Record(x=x)) for x in points]
+        shape = Record(BoundBox=bounds, section=lambda probe: Record(Vertexes=vertices))
+        return reader["opening_span"](shape)
+
+    assert span([84, 82, 82, 2, 2.0000001, 0]) == pytest.approx(80)
+    for points in ([0, 2, 2, 84], [0, 2, 10, 82, 84]):
+        with pytest.raises(ValueError, match="two walls"):
+            span(points)
