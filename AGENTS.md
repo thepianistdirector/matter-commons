@@ -4,13 +4,17 @@ Instructions for coding agents and human contributors working in `matter-commons
 
 ## Direction (recorded owner decisions)
 
-The following decisions document the 2026-12-08 direction. For current delivery start with a benign two-piece desk organizer. Preserve the published reference contracts. Treat future capabilities as targets and use the current [review cards](docs/quests.md).
+All strategic decisions below are recorded by Lucas (owner) on 2026-12-08:
 
-- **12-month north star:** Explore shorter design reviews via an open-source AI copilot that generates manufacturing-ready, editable enclosures and PCBs in one click (`owner: 2026-12-08-matter-commons-matter-commons-north-star-347ae2`, `2026-12-08-matter-commons-matter-commons-ambition-direct-e5c671`).
+- **12-month north star:** Compress 8 weeks of cross-discipline industrial hardware engineering into 10 minutes via an open-source AI copilot that generates manufacturing-ready, editable enclosures and PCBs in one click (`owner: 2026-12-08-matter-commons-matter-commons-north-star-347ae2`, `2026-12-08-matter-commons-matter-commons-ambition-direct-e5c671`).
 - **First users and contributors:** Senior mechanical and electronics engineers in heavy or regulated industry (`owner: 2026-12-08-matter-commons-matter-commons-audience-13426e`).
 - **First release (v0.1, Q1) proof:** The reference industrial environmental sensor (`MC-ENV-01`) end-to-end — formal specification, typed units/tolerances/design-lineage engine, parametric CAD and KiCad/BOM adapters, and automated board-to-case fit verification (`owner: 2026-12-08-matter-commons-matter-commons-first-release-584dbd`).
 - **Scope boundary:** Regulated certification (UL, CE, FDA, ATEX, IEC 61508 compliance signoff) is out of scope. Direct purchasing and manufacturing integration (BOM sourcing, multi-fab quote packs, order-package handoff) IS in scope for Year 1 (Q3), always gated by explicit human approval before any spend (`owner: 2026-12-08-matter-commons-matter-commons-out-of-scope-221f99`).
 - **CI runner:** This is a public OSS repository; GitHub Actions runs on GitHub's free hosted `ubuntu-latest` runners (`owner: 2026-12-08-global-oss-public-repos-github-free-r-d5c787`).
+
+## Proposed delivery sequence
+
+The recorded speed objective is an unmeasured target. Start with the two-piece desk organizer and retain the sensor contracts. The proposed Q3 demonstration uses offline drafts only. See the [roadmap](ROADMAP.md) and [review cards](docs/quests.md).
 
 ## Architecture and stack
 

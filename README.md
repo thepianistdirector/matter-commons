@@ -16,11 +16,12 @@ These are illustrative assumptions. The rule allows zero total gap. This checks 
 
 ## Try the organizer in review
 
-From an empty parent directory with Python 3.11+ on Linux or macOS, run
+This exercise uses a pinned draft of PR #35. From an empty parent directory with Python 3.11+ on Linux or macOS, run
 
 ```sh
-git clone --branch studio/rebuild https://github.com/thepianistdirector/matter-commons.git
+git clone --no-checkout https://github.com/thepianistdirector/matter-commons.git
 cd matter-commons
+git checkout --detach f934795f6c389889b36d844982d014fd0dc45fa5
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
@@ -29,7 +30,7 @@ matter-commons workbench review.html
 
 Open `review.html` offline. Follow the correction, then inspect a **synthetic** observation that contradicts the calculation. Review the 78.9 mm redesign, compare two fictional quotes and save a workshop ZIP. No supplier is contacted. No physical result is claimed.
 
-[Rebuild from the ZIP](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/feedback.md) · [Review an agent proposal](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/agent.md) · [Try the width slider](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/organizer.md)
+[Rebuild from the ZIP](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/feedback.md) · [Review an agent proposal](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/agent.md) · [Try the width slider](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/organizer.md)
 
 <details>
 <summary>Preview the conflict in the draft</summary>

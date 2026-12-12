@@ -6,6 +6,10 @@ Start with two pieces on a desk. By 2036, anyone should be able to describe a pr
 
 The first audience is a designer and a reviewer sharing a file. Senior mechanical and electronics engineers can use the existing reference to test whether the same reasoning survives multiple tools. One click is a future interaction goal. Purchasing and manufacturing handoffs require explicit human approval. Regulated certification and safety-critical sign-off are excluded.
 
+## Historical target and proposed delivery
+
+The [December 8 owner decisions](AGENTS.md) set an eight-week to ten-minute design-cycle target and included direct purchasing and manufacturing integration in Q3. No timing benchmark has established that reduction. The revised Q3 proposal is an offline pilot. It prepares drafts and tests approval checks. Live integration remains a longer-term goal subject to explicit human authorization for each submission or expense.
+
 ## Q1 · Dec 2026–Feb 2027 · Explain a fit conflict and export the evidence
 
 A contributor widens the organizer insert and shares a corrected drawing. For MC-ENV-01, trace the enclosure, board and parts list to the same revision.

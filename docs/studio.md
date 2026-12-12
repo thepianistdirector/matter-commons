@@ -30,7 +30,7 @@ Record the revision, both observed widths, instrument, source and uncertainty. F
 
 ## Review the organizer drafts
 
-Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/feedback.md) uses hypothetical data.
+Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/feedback.md) uses hypothetical data.
 
 ## One operation, several clients
 

@@ -149,3 +149,23 @@ def test_review_checkout_points_to_the_complete_example():
     assert "matter-commons workbench review.html" in readme
     assert "synthetic" in readme.lower()
     assert "docs/feedback.md" in readme
+
+
+def test_checkout_and_demo_links_use_the_same_immutable_revision():
+    import re
+
+    readme = (REPO_ROOT / "README.md").read_text()
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    pins = re.findall(r"^git checkout --detach ([a-f0-9]{40})$", readme, re.MULTILINE)
+    assert len(pins) == 1 and "git clone --branch" not in readme
+    for text in (readme, guide):
+        links = re.findall(r"/blob/([^/]+)/docs/(?:agent|feedback|organizer)\.md", text)
+        assert len(links) >= 2 and set(links) == set(pins)
+    assert (REPO_ROOT / "docs/assets/organizer-review.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_historical_target_is_distinct_from_the_offline_pilot():
+    instructions = (REPO_ROOT / "AGENTS.md").read_text()
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    assert "Compress 8 weeks" in instructions and "into 10 minutes" in instructions
+    assert "Historical target" in roadmap and "offline pilot" in roadmap
