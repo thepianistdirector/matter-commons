@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .prototype import has_interior, prototype
+from .quotes import draft
 
 from .units import exact_dimensions
 from .organizer import _fmt, _mm, _unique, _validate, encoded, publish_directory, review, revision
@@ -78,7 +79,7 @@ def reconcile(design, observation):
 
 
 EXPORTS = {"prototype.export": prototype}
-OPERATIONS = {"fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
+OPERATIONS = {"quote.draft": draft, "fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
 
 
 def calculate(operation, **inputs):
