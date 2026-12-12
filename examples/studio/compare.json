@@ -1,0 +1,21 @@
+{
+  "design": {
+    "frame": "tray-x",
+    "insert": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "79"
+    },
+    "tray": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "80"
+    },
+    "unit": "mm",
+    "version": 1
+  },
+  "widths": [
+    "79.8",
+    "79.4"
+  ]
+}
