@@ -1,0 +1,22 @@
+{
+  "design": {
+    "frame": "tray-x",
+    "insert": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "79"
+    },
+    "tray": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "80"
+    },
+    "unit": "mm",
+    "version": 1
+  },
+  "proposal": {
+    "base": "8e4148bace93351666ab63779851b239a6916c07bb23cc23d9dcef81bcf928e6",
+    "insert_width_mm": "79.4",
+    "reason": "Gain 0.4 mm of nominal width and leave 0.2 mm at the limits of both tolerances."
+  }
+}

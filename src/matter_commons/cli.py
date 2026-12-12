@@ -5,7 +5,7 @@ import json
 import sys
 from typing import Sequence
 
-from matter_commons import explorer, organizer, packet, studio
+from matter_commons import assistant, explorer, organizer, packet, studio
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -62,6 +62,13 @@ def build_parser() -> argparse.ArgumentParser:
     verify = sub.add_parser("verify-packet", help="Compare a folder with its local manifest.")
     verify.add_argument("path")
     verify.set_defaults(func=packet.run)
+
+    accept = sub.add_parser("accept-design", help="Save an explicitly reviewed width in a new folder.")
+    accept.add_argument("design")
+    accept.add_argument("proposal")
+    accept.add_argument("--out", required=True)
+    accept.add_argument("--digest", required=True)
+    accept.set_defaults(func=assistant.accept)
 
     return parser
 

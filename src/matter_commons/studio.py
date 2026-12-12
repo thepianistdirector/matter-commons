@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .assistant import brief, preview
 from .prototype import has_interior, prototype
 from .quotes import draft
 
@@ -67,7 +68,10 @@ def reconcile(design, observation):
 
 
 EXPORTS = {"packet.export": packet, "prototype.export": prototype}
-OPERATIONS = {"quote.draft": draft, "fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
+OPERATIONS = {
+    "agent.brief": brief, "agent.preview": preview, "quote.draft": draft,
+    "fit.check": check, "design.compare": compare, "fit.reconcile": reconcile,
+}
 
 
 def calculate(operation, **inputs):
@@ -108,7 +112,7 @@ def run(args):
         elif args.out:
             raise ValueError("Only exports take --out")
         print(encoded(result).decode(), end="")
-        return 0 if result["ok"] else 1
+        return 0 if result.get("ok", True) else 1
     except (ValueError, TypeError, OSError, RecursionError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}))
         return 2
