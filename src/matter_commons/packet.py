@@ -10,6 +10,9 @@ from .prototype import prototype
 from .quotes import documents, draft
 from .records import encoded
 
+GENERATOR = "organizer-workshop/1"
+SUPPORT = {"request.md", "materials.csv", "fit.json", "README.md"}
+
 VIEWS = {
     "workshop": {"organizer.scad", "organizer.3mf", "tray.step", "insert.step", "design.json",
                  "dimensions.json", "request.md", "materials.csv", "fit.json"},
@@ -35,6 +38,11 @@ def packet(view, design, material, quantities, offers, choose=None):
         raise ValueError("Select a passing offer first")
     common = {"version": 1, "revision": quote["revision"], "status": "draft", "view": view}
     if view == "workshop":
+        common["generator"] = GENERATOR
+        common["replay"] = {
+            "material": selected["material"], "quantities": quantities,
+            "width_tolerance_mm": selected["width_tolerance_mm"],
+        }
         files = prototype(design) | documents(quote)
         files["fit.json"] = encoded(selected["fit"])
         purpose = "Review nominal geometry and the analytical width check. Read request.md for open terms."
@@ -105,6 +113,56 @@ def _snapshot(path):
 def run(args):
     try:
         result = verify(args.path)
+        print(json.dumps(result))
+        return 0 if result["ok"] else 1
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 2
+
+
+def rebuild(source, destination):
+    """Regenerate geometry using local code, never evaluating the received scripts."""
+    from .studio import write_new
+
+    root = Path(source)
+    target = Path(destination)
+    if target.resolve().is_relative_to(root.resolve()):
+        raise ValueError("Choose an independent output directory")
+    integrity, manifest, contents = _snapshot(root)
+    if not integrity["ok"]:
+        return {**integrity, "stage": "inventory"}
+    if manifest["view"] != "workshop":
+        raise ValueError("Only workshop packets contain design inputs")
+    if manifest.get("generator") != GENERATOR:
+        return {"ok": False, "stage": "generator", "expected": GENERATOR}
+    try:
+        design = json.loads(contents["design.json"], object_pairs_hook=_unique)
+        basis = manifest["replay"]
+        if not isinstance(basis, dict) or set(basis) != {"material", "quantities", "width_tolerance_mm"}:
+            raise ValueError("Missing workshop inputs")
+        # Reuse the same selection and fit checks. Pricing is private, unused
+        # by the workshop view and never reconstructed from the received files.
+        option = {
+            "shop": "Replay", "material": basis["material"], "available": True,
+            "width_tolerance_mm": basis["width_tolerance_mm"], "setup_cents": 0, "set_cents": 0,
+        }
+        replay = packet("workshop", design, basis["material"], basis["quantities"], [option], "Replay")
+    except (ValueError, KeyError, TypeError, RecursionError) as exc:
+        return {"ok": False, "stage": "inputs", "error": str(exc)}
+    changed = sorted(name for name, data in contents.items() if replay.get(name) != data)
+    if changed:
+        return {"ok": False, "stage": "regeneration", "changed": changed}
+    generated = {name: replay[name] for name in contents.keys() - SUPPORT}
+    write_new(generated, target)
+    return {
+        "ok": True, "revision": manifest["revision"], "matches": sorted(generated),
+        "evidence": "Digital replay only", "checked": sorted(contents), "generator": GENERATOR,
+    }
+
+
+def run_rebuild(args):
+    try:
+        result = rebuild(args.path, args.out)
         print(json.dumps(result))
         return 0 if result["ok"] else 1
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
