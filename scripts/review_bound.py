@@ -1,4 +1,4 @@
-"""Consume a repository owner's dispatch from trusted default-branch code only."""
+"""Check owner review evidence from trusted default-branch code only."""
 
 import hashlib
 import json
@@ -265,7 +265,8 @@ def consume(event, actor, trusted_sha, api, post, run_id="0"):
 
 
 def github(path, payload=None):
-    args = ["gh", "api", f"repos/{REPO}/{path}".rstrip("/")]
+    route = "user" if path == "user" else f"repos/{REPO}/{path}".rstrip("/")
+    args = ["gh", "api", route]
     if payload is not None:
         args.extend(["--method", "POST", "--input", "-"])
     result = subprocess.run(args, input=json.dumps(payload) if payload else None,
@@ -274,20 +275,36 @@ def github(path, payload=None):
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == "--preflight":
-        subject = preflight(decode(Path(sys.argv[2]).read_text(encoding="utf-8")), github)
-        print("Verified review preflight for", subject["head"])
+    # Isolated Python only imports siblings from the trusted checkout.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from review_comments import ARCHIVE, launch, verify
+
+    if sys.argv[1:2] == ["--preflight"]:
+        head = launch(sys.argv[2:], github)
+        print("Verified comment preflight for", head)
         return
     require(len(sys.argv) == 1)
-    require(os.environ["GITHUB_EVENT_NAME"] == "repository_dispatch"
+    event_name = os.environ["GITHUB_EVENT_NAME"]
+    require(event_name in ("repository_dispatch", "issue_comment", "workflow_run")
             and os.environ["GITHUB_REPOSITORY"] == REPO
             and os.environ["GITHUB_RUN_ATTEMPT"] == "1", "Unexpected run")
     event = decode(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     require(os.environ["GITHUB_REF"] == "refs/heads/" + event["repository"]["default_branch"])
-    result = consume(event, os.environ["GITHUB_ACTOR_ID"], os.environ["GITHUB_SHA"],
-                     github, lambda head, data: github("statuses/" + head, data),
-                     run_id=os.environ["GITHUB_RUN_ID"])
-    print("Review receipt:", result)
+    trusted = os.environ["GITHUB_SHA"]
+    if event_name == "repository_dispatch":
+        # The old transport may check a plan, but can never publish a vote.
+        receipt = owner_receipt(event, os.environ["GITHUB_ACTOR_ID"])
+        require(receipt["mode"] == "PREFLIGHT")
+        current(receipt, event["repository"], trusted, github)
+        print("Plan validated. Comment preflight is still required.")
+        return
+    try:
+        archive = decode(ARCHIVE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        archive = {}
+    state = verify(event, trusted, github, lambda head, data: github("statuses/" + head, data),
+                   os.environ["GITHUB_RUN_ID"], archive)
+    require(state != "failure", "Approval pending")
 
 
 if __name__ == "__main__":

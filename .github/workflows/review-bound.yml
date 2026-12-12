@@ -1,6 +1,11 @@
 name: Review bound
 
 on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_run:
+    workflows: [CI, Review metadata]
+    types: [completed]
   repository_dispatch:
     types: [review-bound-v1]
 
@@ -8,15 +13,19 @@ permissions: {}
 
 jobs:
   consume:
-    if: github.event.sender.id == github.event.repository.owner.id && github.run_attempt == 1
+    if: >-
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request != null) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event_name == 'repository_dispatch' && github.event.sender.id == github.event.repository.owner.id)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
-      group: review-bound-${{ github.event.client_payload.receipt.subject.head }}
+      group: review-bound-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
       cancel-in-progress: false
     permissions:
       actions: read
       contents: read
+      issues: read
       pull-requests: read
       statuses: write
     steps:
@@ -28,8 +37,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/review_bound.py
+            /scripts/review_comments.py
             /.github/review-models.json
-      - name: Bind the owner's receipt to the current PR
+            /.github/grouped-reviews.json
+      - name: Check live review evidence
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I scripts/review_bound.py

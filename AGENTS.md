@@ -36,4 +36,4 @@ All strategic decisions below are recorded by Lucas (owner) on 2026-12-08:
 
 ### Review preflight
 
-Before starting an audit, follow [the receipt procedure](docs/review-bound.md) on the trusted default branch. Require a successful owner preflight and run `python3 -I scripts/review_bound.py --preflight plan.json`. Stop if the consumer, exact models, effort, current commit pair or receipt path cannot be verified. A grouped outcome or builder correction cannot replace independent approval.
+Before starting an audit, follow [the receipt procedure](docs/review-bound.md) on the trusted default branch. Run `python3 -I scripts/review_bound.py --preflight PR AUTHOR REVIEWER1 REVIEWER2` with exact identities and effort. Require a verified owner comment path and a current consumer run before spending. Stop if the consumer, exact models, effort, current commit pair or receipt path cannot be verified. A grouped outcome or builder correction cannot replace independent approval.
