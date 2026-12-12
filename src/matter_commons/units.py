@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
-from functools import total_ordering
+from decimal import Context, Decimal, Inexact, localcontext
+from functools import total_ordering, wraps
 
 LENGTH = {"mm": Decimal(1), "um": Decimal("0.001"), "in": Decimal("25.4")}
 ABSOLUTE = {"C": "delta_C", "K": "delta_K"}
@@ -14,6 +14,20 @@ UNITS = set(LENGTH) | set(ABSOLUTE) | DELTAS | {"deg", "V", "kV", "mA", "W"}
 
 class UnitError(ValueError):
     """An unsupported value, conversion or arithmetic operation."""
+
+
+def exact_dimensions(operation):
+    """Use a private context and refuse loss of precision in dimensional checks."""
+    @wraps(operation)
+    def calculate(*args, **kwargs):
+        with localcontext(Context(prec=50)) as context:
+            context.traps[Inexact] = True
+            try:
+                return operation(*args, **kwargs)
+            except Inexact as exc:
+                raise UnitError("Dimension exceeds supported precision") from exc
+
+    return calculate
 
 
 def number(value: object) -> Decimal:
@@ -34,9 +48,17 @@ class Quantity:
     def __post_init__(self):
         if not isinstance(self.unit, str) or self.unit not in UNITS:
             raise UnitError(f"Unknown unit {self.unit!r}")
-        object.__setattr__(self, "value", number(self.value))
+        value = number(self.value)
+        if (self.unit == "K" and value < 0) or (self.unit == "C" and value < Decimal("-273.15")):
+            raise UnitError("Temperature below absolute zero")
+        object.__setattr__(self, "value", value)
 
     def to(self, unit: str) -> Quantity:
+        # Conversions such as millimetres to inches can require rounding.
+        with localcontext(Context(prec=50)):
+            return self._convert(unit)
+
+    def _convert(self, unit: str) -> Quantity:
         if unit == self.unit:
             return self
         if self.unit in LENGTH and unit in LENGTH:
@@ -64,6 +86,7 @@ class Quantity:
         self._same(other)
         return self.value < other.value
 
+    @exact_dimensions
     def __add__(self, other: Quantity) -> Quantity:
         if self.unit in ABSOLUTE:
             if other.unit != ABSOLUTE[self.unit]:
@@ -74,6 +97,7 @@ class Quantity:
             self._same(other)
         return Quantity(self.value + other.value, self.unit)
 
+    @exact_dimensions
     def __sub__(self, other: Quantity) -> Quantity:
         if ABSOLUTE.get(self.unit) == other.unit:
             unit = self.unit
