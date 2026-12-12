@@ -1,32 +1,29 @@
 # Contributing to Matter Commons
 
-Welcome! Matter Commons is built by senior mechanical engineers, electronics engineers, firmware/manufacturing specialists, and AI-assisted developers. You can contribute via **[Tanduna](https://tanduna.com/projects/matter-commons)** or directly through a **GitHub Pull Request**.
+## Getting started
 
-## Quick start
+Use Python 3.11 or newer on Linux or macOS. Start in an empty parent directory.
 
-1. Pick an open task from [tanduna/quests.json](tanduna/quests.json) (`MC-01`..`MC-12`) or the GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). Starter tasks with no prerequisites are tagged `good first issue`.
-2. Comment on the issue (or claim the quest on Tanduna) so contributors do not duplicate work.
-3. Read [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md) to align with the project's engineering invariants.
-4. For new `MC-*` quests, fork or branch from `main`, implement test-first (failing test before fix/feature), and run the quest's `test_command`. (If you are completing a legacy saved `W*-T*` Tanduna task revision, follow its pinned base commit and contract in [TASKS.md](TASKS.md) until those revisions are synced to `MC-01`..`MC-12`.)
-5. Open a focused Pull Request against `main`.
+```sh
+git clone https://github.com/thepianistdirector/matter-commons.git
+cd matter-commons
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+pytest
+matter-commons validate-spec specs/env-sensor-v1/spec.json
+```
 
-## Pull Request checklist
+Expect one unresolved question. Try the [negative example](README.md) before changing the source.
 
-Every PR must include:
+Choose a [review card](docs/quests.md) and check the [live claim](https://tanduna.com/projects/matter-commons/quests). For example, MC-63 starts by checking these commands for drift. Read the full brief including the current revision, allowed paths, base, model instructions, test commands and size budget. Wait for prerequisites. Claim once before submitting as a Tanduna contributor. Check existing PRs first. GitHub issues track earlier milestones and may cover several current tasks.
 
-- **Quest / Issue reference:** e.g., `Refs #3 (MC-01)`.
-- **Scope discipline:** Keep changes within the quest's declared `scope_paths` unless discussed first.
-- **Reproducible verification:** Exact `pytest` (or quest `test_command`) output proving the acceptance criteria pass, including negative test cases where applicable.
-- **Evidence honesty:** Clearly separate analytical/simulated estimates, datasheet claims, and physical prototype measurements. Keep unrun checks visible; never self-report skipped checks as passing.
-- **No secrets or private data:** Never commit API keys, credentials, proprietary CAD/EDA files, or customer data.
+## One change per pull request
 
-## Engineering standards
+1. Read [AGENTS.md](AGENTS.md). Branch from current main. Honor pinned revisions and check again before submitting. Stop on a conflicting claim or contract.
+2. Show a failing test, implement the smallest complete change and run each proof command plus the suite. Use Linux CI or Cloud for heavy tests.
+3. Preserve units, tolerances, frames and source IDs. Separate assumptions, estimates, published data and measurements. Keep editable inputs and reject unsupported data explicitly.
+4. Include the ID, exact output, unrun checks, and a diff review. Use the branch or Quest link specified by Tanduna for a claimed PR. Explain any overage under “Size justification”. Leave unfinished or unclaimed maintainer work in draft and label it accurately.
+5. Require green CI and independent reviews on the current commit. For OpenAI-authored work, both Opus 5.5 and Gemini 4 Neon must approve. If authorship is unknown or unverified, require both approvals and block integration until the author and reviewer independence are verified on the current commit. For every author, require the full set of independent approvals specified by the applicable policy. A review from the author’s own family cannot count. Recheck after edits. Record completion only after merge and verified acceptance.
 
-- **Editable sources over opaque renders:** Mechanical and electronic adapters must preserve parametric sources (OpenSCAD, FreeCAD-Python, KiCad S-expressions, structured BOMs).
-- **Explicit units and tolerances:** Every critical dimension must carry units, tolerances, and a requirement or assumption reference.
-- **Human-gated spend:** Sourcing and manufacturing integrations prepare auditable quote/order packages and must never trigger purchases or fabrication orders without explicit human authorization.
-- **Coding agents welcome:** If you use an AI coding agent, give it one scoped quest, review the diff yourself, and include real test output. Accepted engineering quality matters more than generated volume.
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the repository's [GNU AGPL-3.0](LICENSE) license, with proper attribution and compatible third-party license records.
+Keep private data and credentials out of files. Preserve attribution and [AGPL-3.0](LICENSE) compatibility. No external submissions, purchases or certification claims.

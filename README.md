@@ -1,55 +1,85 @@
 # Matter Commons
 
-**Turn 8 weeks of industrial mechanical + PCB engineering into 10 minutes.**
-Matter Commons is building an open-source (AGPL-3.0) **AI hardware copilot** for **senior mechanical and electronics engineers in heavy and regulated industries** whose 12-month goal is generating **manufacturing-ready, editable enclosures and PCBs in one click**—complete with worst-case tolerance stackup checks, DFM/DFA and electrical/thermal gates, native FreeCAD/OpenSCAD and KiCad sources, and human-gated direct purchasing and fabrication handoff.
+**Will the insert still fit if I make it wider?** Matter Commons helps designers and the people reviewing their changes trace a fit decision back to a number in an editable file.
 
-> **Current state:** Pre-v0.1 active build. One-click synthesis (`MC-09`, Q2) and direct sourcing/order handoff (`MC-10`, Q3) are on the 12-month roadmap; **v0.1 (Q1, `MC-01`..`MC-05`)** is in active build to prove the reference **industrial environmental sensor (`MC-ENV-01`)** end-to-end (with `MC-06` and `MC-07` following in Q1). `MC-01` (reference spec + `matter-commons validate-spec`) is delivered; `MC-02`..`MC-05` are open quests.
+Take a two-piece desk organizer. Its tray opening is 80 mm wide. Both pieces can vary by ±0.2 mm. Subtract the widest insert from the narrowest opening.
 
-![Matter Commons: aspirational vision reference, not a product screenshot](assets/vision-concept.png)
+| Insert width | Worst total gap | Decision |
+| --- | --- | --- |
+| 79 mm | 79.8 − 79.2 = 0.6 mm | Fits |
+| 79.8 mm | 79.8 − 80 = −0.2 mm | Conflict |
+| 79.4 mm | 79.8 − 79.6 = 0.2 mm | Fits again |
 
-## Why this matters
+These are illustrative assumptions. The rule allows zero total gap. This checks one width only. It tells you nothing about depth, material or physical performance.
 
-By our project estimate, industrial hardware teams typically spend 6–14 weeks per revision on fragmented MCAD/ECAD handoffs, mounting-hole collisions found after cutting aluminum, uneditable AI meshes, and obsolete BOM parts caught at procurement. Our 12-month target is to compress that estimated 8-week engineering cycle into 10 minutes: Matter Commons is designed to replace that loop with one unified, traceable constraint graph that will compile directly into native FreeCAD/OpenSCAD and KiCad files and verify fit, tolerances, DFM, and sourcing before a single chip is cut.
+**Available on main at [17e082e](https://github.com/thepianistdirector/matter-commons/commit/17e082ee08cb775f48caa3ec55d3c92c1d13790f)** · A Python CLI validates a written specification. The [organizer demo](https://github.com/thepianistdirector/matter-commons/pull/35) is in review. To try it now, use the demo checkout below. It includes the fit engine and portable exports.
 
-- **12-Month Vision & Q1–Q4 Roadmap:** [ROADMAP.md](ROADMAP.md)
-- **Live progress:** [PROGRESS.md](PROGRESS.md)
-- **Pickable quests (Q1–Q4):** [tanduna/quests.json](tanduna/quests.json) and GitHub issues labeled [`quest`](https://github.com/thepianistdirector/matter-commons/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
-- **Owner-only blockers:** [BLOCKERS.md](BLOCKERS.md)
+## Try the organizer in review
 
-## Scope boundary
+This exercise uses a pinned draft of PR #35. From an empty parent directory with Python 3.11+ on Linux or macOS, run
 
-- **In scope (Year 1):** Unified MCAD/ECAD/BOM constraint graph, editable FreeCAD/OpenSCAD & KiCad generation, automated 3D fit/tolerance-stackup/DFM/electrical gates, one-click AI copilot synthesis, portable `.mcpack` archives, and direct purchasing & manufacturing integration (always gated by explicit human approval before any spend).
-- **Out of scope:** Regulated certification and safety-critical compliance signoff (e.g., UL, CE, FDA, ATEX, IEC 61508). Accredited labs and licensed engineers own formal certification.
+```sh
+git clone --no-checkout https://github.com/thepianistdirector/matter-commons.git
+cd matter-commons
+git checkout --detach 813701af2dfd950352f33bbecd9debf72a2cde3e
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+matter-commons workbench review.html
+```
+
+Open `review.html` offline. Follow the correction, then inspect a **synthetic** observation that contradicts the calculation. Review the 78.9 mm redesign, compare two fictional quotes and save a workshop ZIP. No supplier is contacted. No physical result is claimed.
+
+[Rebuild from the ZIP](https://github.com/thepianistdirector/matter-commons/blob/813701af2dfd950352f33bbecd9debf72a2cde3e/docs/feedback.md) · [Review an agent proposal](https://github.com/thepianistdirector/matter-commons/blob/813701af2dfd950352f33bbecd9debf72a2cde3e/docs/agent.md) · [Try the width slider](https://github.com/thepianistdirector/matter-commons/blob/813701af2dfd950352f33bbecd9debf72a2cde3e/docs/organizer.md)
+
+<details>
+<summary>Preview the conflict in the draft</summary>
+
+![The example insert is too wide at the tolerance limits by 0.2 mm](docs/assets/organizer-review.png)
+
+</details>
 
 ## How to run
 
-Requires Python 3.11+:
+Use Python 3.11+ and a POSIX shell. From the repository root, run
 
-```bash
+```sh
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest
-.venv/bin/matter-commons validate-spec specs/env-sensor-v1/spec.json
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+pytest
+matter-commons validate-spec specs/env-sensor-v1/spec.json
 ```
 
-All PRs run automated checks on GitHub Actions (`.github/workflows/ci.yml`, `ubuntu-latest`).
+Expect **14 requirements, 13 measurable, 1 unresolved and 4 physical tests required**. Open [the input](specs/env-sensor-v1/spec.json) and find `REQ-ENV-010`. An open question with a rationale is valid. All four physical tests are unrun. The validator checks the record, and leaves physical verification to people.
+
+Try a failure without editing the source. The following command should exit 1 and identify a missing rationale.
+
+```sh
+python - <<'PYTHON'
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+spec = json.loads(Path("specs/env-sensor-v1/spec.json").read_text())
+question = next(r for r in spec["requirements"] if r["status"] == "unresolved")
+del question["unresolved_rationale"]
+with tempfile.TemporaryDirectory() as folder:
+    copy = Path(folder) / "copy.json"
+    copy.write_text(json.dumps(spec))
+    raise SystemExit(subprocess.call(["matter-commons", "validate-spec", str(copy)]))
+PYTHON
+```
+
+## From the organizer to a sensor
+
+[Follow the design through six demos](docs/studio.md). Our 2036 goal is an open product engineering studio where you can describe an object, compare designs, build it and repair it after a supplier disappears. Keep the editable parametric source alongside STEP, 3MF and the bill of materials.
+
+The [2027 pilot](ROADMAP.md) follows one MC-ENV-01 revision through an editable enclosure, a KiCad board, a sourced parts list and manufacturing checks. By 30 November, an independent team should reproduce the files and a deliberate conflict. A computed gap is a prediction. Comparing it with a documented prototype measurement is a separate target. All four physical tests remain unrun.
 
 ## How to contribute
 
-Contribute via **[Tanduna](https://tanduna.com/projects/matter-commons)** or directly via a **GitHub Pull Request**:
+Try **MC-63**. Write a test that catches a nonexistent setup command in a copy of the contribution guide. Check [availability on Tanduna](https://tanduna.com/projects/matter-commons/quests) first, then follow the [quest cards](docs/quests.md) and [pull request guide](CONTRIBUTING.md).
 
-1. **Pick a quest:** Browse [Matter Commons on Tanduna](https://tanduna.com/projects/matter-commons), inspect [tanduna/quests.json](tanduna/quests.json), or claim an open GitHub issue labeled `quest` (`good first issue` marks zero-prerequisite starter quests).
-2. **Read the rules:** Review [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md).
-3. **Build test-first:** Create a focused branch, add a failing test before your change and prove it passes after, and keep edits inside the quest's declared `scope_paths`.
-4. **Submit a PR:** Open a GitHub PR referencing the quest ID (e.g., `Refs #3 (MC-01)`) with exact test output and acceptance-criteria evidence.
-
-## Open engineering foundations
-
-Matter Commons compiles to and interoperates with established open engineering tools rather than locking engineers into black-box geometry:
-
-- [FreeCAD](https://github.com/FreeCAD/FreeCAD) & [OpenSCAD](https://openscad.org/)
-- [KiCad](https://www.kicad.org/)
-
-## License
-
-Published under [GNU AGPL-3.0](LICENSE). See [assets/README.md](assets/README.md) for concept image provenance.
+[Progress](PROGRESS.md) · [Review gates](BLOCKERS.md) · [12-month roadmap](ROADMAP.md) · [AGPL-3.0](LICENSE)

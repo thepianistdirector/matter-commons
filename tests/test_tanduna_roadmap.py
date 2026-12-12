@@ -96,3 +96,100 @@ def test_images_manifest_lists_committed_images_with_one_cover_first() -> None:
         total += size
         assert len(img["altText"].strip()) >= 20, f"{img['file']} needs real alt text"
     assert total <= 8 * 1024 * 1024
+
+
+def test_delivery_graph_and_review_cards():
+    from graphlib import TopologicalSorter
+
+    waves = _load(QUARTER_PLAN)["waves"]
+    cards = (REPO_ROOT / "docs/quests.md").read_text()
+    graph = {}
+    retired = set()
+    for wave in waves:
+        assert wave["demo"] in cards
+        for quest in wave["quests"]:
+            key = quest["id"]
+            assert cards.count(f"/quests/{quest['taskId']})") == 1
+            assert f"### {key} " in cards
+            assert quest["revision"] >= 1
+            retired.update(quest.get("replaces", []))
+            deps = quest["dependsOn"] + quest.get("briefPrerequisites", [])
+            assert len(set(deps)) == len(deps)
+            assert all(dep in graph for dep in deps), f"Check order for {key}"
+            graph[key] = deps
+    assert len(graph) == 31 and len(retired) == 53
+    assert set(TopologicalSorter(graph).static_order()) == graph.keys()
+    for key in ("MC-64", "MC-67", "MC-70", "MC-79"):
+        assert "MC-25" in graph[key]
+    for key in ("MC-70", "MC-76"):
+        assert "MC-08" in graph[key]
+
+
+def test_public_targets_match_the_roadmap():
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    for quarter in _load(ROADMAP)["quarters"]:
+        assert quarter["theme"] in roadmap
+        for goal in quarter["goals"]:
+            assert goal in roadmap
+
+
+def test_studio_pilot_preserves_the_sensor_and_portable_source():
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    for target in ("2029", "2031", "2036", "MC-ENV-01", "30 November 2027", "two independent"):
+        assert target in roadmap
+    for i in range(1, 7):
+        assert guide.count(f"## Wave {i} ") == 1
+    for item in ("OpenSCAD", "STEP", "3MF", "CSV", "MC-74", "stale", "MCP"):
+        assert item in guide
+
+
+def test_review_checkout_points_to_the_complete_example():
+    readme = (REPO_ROOT / "README.md").read_text()
+    assert "matter-commons workbench review.html" in readme
+    assert "synthetic" in readme.lower()
+    assert "docs/feedback.md" in readme
+
+
+def test_checkout_and_demo_links_use_the_same_immutable_revision():
+    import re
+
+    readme = (REPO_ROOT / "README.md").read_text()
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    pins = re.findall(r"^git checkout --detach ([a-f0-9]{40})$", readme, re.MULTILINE)
+    assert len(pins) == 1 and "git clone --branch" not in readme
+    for text in (readme, guide):
+        links = re.findall(r"/blob/([^/]+)/docs/(?:agent|feedback|organizer)\.md", text)
+        assert len(links) >= 2 and set(links) == set(pins)
+    assert (REPO_ROOT / "docs/assets/organizer-review.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_historical_target_is_distinct_from_the_offline_pilot():
+    instructions = (REPO_ROOT / "AGENTS.md").read_text()
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    assert "Compress 8 weeks" in instructions and "into 10 minutes" in instructions
+    assert "Historical target" in roadmap and "offline pilot" in roadmap
+    project = _load(REPO_ROOT / "tanduna/quests.json")["project"]
+    assert project["status"].startswith("Historical milestone map")
+    assert project["north_star"].startswith("Compress 8 weeks of industrial hardware engineering into 10 minutes")
+
+
+def test_review_guides_preserve_author_relative_independence():
+    for name in ("CONTRIBUTING.md", "BLOCKERS.md"):
+        guide = (REPO_ROOT / name).read_text()
+        assert "For OpenAI-authored work" in guide
+        assert "Opus 5.5" in guide and "Gemini 4 Neon" in guide
+        assert "author’s own family" in guide
+
+
+def test_studio_installs_dev_dependencies_before_first_test():
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    install = "python -m pip install -e '.[dev]'"
+    assert install in guide and guide.index(install) < guide.index("pytest")
+
+
+def test_unknown_authorship_cannot_bypass_independent_review():
+    for name in ("CONTRIBUTING.md", "BLOCKERS.md"):
+        guide = (REPO_ROOT / name).read_text()
+        assert "If authorship is unknown or unverified" in guide
+        assert "require both approvals and block integration" in guide
