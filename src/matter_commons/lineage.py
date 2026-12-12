@@ -1,7 +1,7 @@
 """Validate sources and check one-dimensional, parallel spans in a shared frame."""
 
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, DecimalException
 
 from .units import LENGTH, Quantity, Tolerance, UnitError, exact_dimensions
 
@@ -72,6 +72,7 @@ def evaluate(graph: dict, requirements: set[str]) -> Report:
             return _text(assumptions.get(source))
         return source in requirements
 
+    parameter_fields = {"artifact", "value", "unit", "frame", "source", "toleranceSource", "minus", "plus"}
     bounds = {}
     for name, p in params.items():
         path = f"parameters.{name}"
@@ -79,6 +80,9 @@ def evaluate(graph: dict, requirements: set[str]) -> Report:
             result.errors.append(Issue("INVALID_PARAMETER", path, "", "Name the artifact"))
             continue
         source = p.get("source")
+        if set(p) - parameter_fields:
+            result.errors.append(Issue("INVALID_PARAMETER", path, str(source), "Unsupported parameter field"))
+            continue
         if not known(source):
             result.errors.append(Issue("ORPHAN", path, str(source), "Missing or unknown source"))
             continue
@@ -94,7 +98,7 @@ def evaluate(graph: dict, requirements: set[str]) -> Report:
             bounds[name] = Tolerance(p.get("minus"), p.get("plus")).bounds(nominal)
             if nominal.unit in LENGTH and bounds[name][0].value < 0:
                 raise UnitError("Span extends below zero")
-        except UnitError as exc:
+        except (UnitError, DecimalException) as exc:
             result.errors.append(Issue("INVALID_QUANTITY", path, source, str(exc)))
     if result.errors:
         return result
@@ -125,12 +129,18 @@ def evaluate(graph: dict, requirements: set[str]) -> Report:
             result.errors.append(Issue("UNIT_MISMATCH", f"{path}.{bad}", source,
                                        "Use the same explicit length unit for all spans"))
             continue
-        gap = bounds[opening][0].value - bounds[insert][1].value
-        if walls:
-            gap = gap / 2 - bounds[walls[0]][1].value
-        check = Clearance(name, source, unit, gap, bounds[minimum][1].value)
+        try:
+            gap = bounds[opening][0].value - bounds[insert][1].value
+            if walls:
+                gap = gap / 2 - bounds[walls[0]][1].value
+            check = Clearance(name, source, unit, gap, bounds[minimum][1].value)
+            margin = check.margin
+        except (DecimalException, UnitError):
+            result.errors.append(Issue("INVALID_QUANTITY", path, source,
+                                       "Cannot represent the clearance exactly"))
+            continue
         result.checks.append(check)
-        if check.margin < 0:
+        if margin < 0:
             result.errors.append(Issue("CLEARANCE_CONFLICT", path, source,
                                        f"Available {gap} {unit}, required {check.required} {unit}"))
     return result
