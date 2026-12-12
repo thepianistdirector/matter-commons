@@ -5,9 +5,12 @@ import sys
 from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .prototype import has_interior, prototype
 
 from .units import exact_dimensions
-from .organizer import _fmt, _mm, _unique, _validate, encoded, review, revision
+from .organizer import _fmt, _mm, _unique, _validate, encoded, publish_directory, review, revision
 
 
 def check(design):
@@ -33,11 +36,6 @@ def compare(design, widths):
 def label(text, field):
     if not isinstance(text, str) or not text.strip() or not text.isprintable() or len(text) > 120:
         raise ValueError(f"Expected 1–120 printable characters for {field}")
-
-
-def has_interior(width):
-    """The organizer insert has two illustrative 2 mm walls."""
-    return width > 4
 
 
 @exact_dimensions
@@ -79,10 +77,13 @@ def reconcile(design, observation):
     }
 
 
+EXPORTS = {"prototype.export": prototype}
 OPERATIONS = {"fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
 
 
 def calculate(operation, **inputs):
+    if operation in EXPORTS:
+        return EXPORTS[operation](**deepcopy(inputs))
     if operation not in OPERATIONS:
         raise ValueError("Unknown operation")
     return OPERATIONS[operation](**deepcopy(inputs))
@@ -96,9 +97,27 @@ def read_inputs(path):
     return inputs
 
 
+def write_new(files, destination):
+    target = Path(destination)
+    with TemporaryDirectory(dir=target.parent) as folder:
+        stage = Path(folder)
+        for name, data in files.items():
+            if Path(name).name != name or name in ("", ".", ".."):
+                raise ValueError("Expected a single file name")
+            (stage / name).write_bytes(data)
+        publish_directory(stage, target)
+
+
 def run(args):
     try:
         result = calculate(args.operation, **read_inputs(args.path))
+        if args.operation in EXPORTS:
+            if not args.out:
+                raise ValueError("Choose a new output folder with --out")
+            write_new(result, args.out)
+            result = {"ok": True, "files": sorted(result)}
+        elif args.out:
+            raise ValueError("Only exports take --out")
         print(encoded(result).decode(), end="")
         return 0 if result["ok"] else 1
     except (ValueError, TypeError, OSError, RecursionError) as exc:

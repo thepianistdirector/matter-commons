@@ -1,0 +1,17 @@
+{
+  "design": {
+    "frame": "tray-x",
+    "insert": {
+      "source": "Human example accepting 78.9 mm",
+      "tolerance": "0.2",
+      "width": "78.9"
+    },
+    "tray": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "80"
+    },
+    "unit": "mm",
+    "version": 1
+  }
+}
