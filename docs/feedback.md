@@ -30,3 +30,14 @@ Run `matter-commons studio quote.draft examples/studio/offers.json`. The unselec
 East costs 1,120 cents for one set and 8,800 for 25. South costs 3,200 and 8,000 respectively. These are setup plus quantity times the price per set. Freight and tax are unknown. The comparison says nothing about material performance.
 
 To select a scenario for a private draft, add `"choose": "East"` to a copy of the top-level object and rerun. The selected material is explicit. The proposal cannot authorize transmission. No network, quote submission or order path exists.
+
+## Give each reviewer only what they need
+
+```sh
+matter-commons studio packet.export examples/studio/workshop.json --out workshop
+matter-commons verify-packet workshop
+```
+
+A workshop receives the two neutral solids, OpenSCAD, 3MF, BOM, dimensions, editable input, assumed fit and request draft. Review source labels before sharing. The comparison, competitors and prices stay local. The design file holds the original nominal data. The fit file describes the selected shop scenario and can carry wider tolerances.
+
+Change `view` in a copy to `cost` for quantities and selected totals only, or `run` for quantity options and materials without pricing. Each view includes a Markdown guide and versioned SHA-256 manifest. These are offline files for a reviewer with or without MCP. No files are sent. A local comparison with the manifest detects drift. It provides no signature or trust guarantee. Never execute untrusted files.

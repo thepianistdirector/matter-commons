@@ -1,0 +1,56 @@
+{
+  "design": {
+    "frame": "tray-x",
+    "insert": {
+      "source": "Human example accepting 78.9 mm",
+      "tolerance": "0.2",
+      "width": "78.9"
+    },
+    "tray": {
+      "source": "Example assumption",
+      "tolerance": "0.2",
+      "width": "80"
+    },
+    "unit": "mm",
+    "version": 1
+  },
+  "material": "Cork",
+  "quantities": [
+    1,
+    25,
+    100
+  ],
+  "offers": [
+    {
+      "shop": "North",
+      "material": "Cork",
+      "available": false
+    },
+    {
+      "shop": "West",
+      "material": "PLA",
+      "available": true,
+      "width_tolerance_mm": "0.7",
+      "setup_cents": 1500,
+      "set_cents": 210
+    },
+    {
+      "shop": "East",
+      "material": "PLA",
+      "available": true,
+      "width_tolerance_mm": "0.25",
+      "setup_cents": 800,
+      "set_cents": 320
+    },
+    {
+      "shop": "South",
+      "material": "PETG",
+      "available": true,
+      "width_tolerance_mm": "0.3",
+      "setup_cents": 3000,
+      "set_cents": 200
+    }
+  ],
+  "choose": "East",
+  "view": "workshop"
+}
