@@ -12,7 +12,18 @@ import Mesh
 import Part
 
 
-def verify_component(source, component, part, wall):
+def opening_span(shape):
+    """Measure the channel at mid-length and mid-height in the imported geometry."""
+    box = shape.BoundBox
+    y, z = box.Center.y, box.Center.z
+    probe = Part.makeLine((box.XMin - 1, y, z), (box.XMax + 1, y, z))
+    hits = sorted(vertex.Point.x for vertex in shape.section(probe).Vertexes)
+    if len(hits) != 4:
+        raise ValueError("Expected two walls at the channel section")
+    return hits[2] - hits[1]
+
+
+def verify_component(source, component, part, wall, opening):
     box = component.BoundBox
     width, length, height = part["width"], part["length"], part["height"]
     expected = wall * length * (width + 2 * (height - wall))
@@ -21,7 +32,14 @@ def verify_component(source, component, part, wall):
             raise ValueError(f"{source} {part['name']} dimension {measured} differs from {target}")
     if not math.isclose(component.Volume, expected, rel_tol=1e-5):
         raise ValueError(f"{source} {part['name']} volume mismatch")
-    print(source, part["name"], "volume", round(component.Volume, 4))
+    shape = component
+    if isinstance(component, Mesh.Mesh):
+        shape = Part.Shape()
+        shape.makeShapeFromMesh(component.Topology, 1e-6)
+    span = opening_span(shape)
+    if not math.isclose(span, opening, abs_tol=0.0002):
+        raise ValueError(f"{source} {part['name']} opening {span} differs from {opening}")
+    print(source, part["name"], "volume", round(component.Volume, 4), "opening", round(span, 5))
 
 
 def check(directory):
@@ -32,6 +50,8 @@ def check(directory):
     wall = dimensions["wall"]
     if [p["name"] for p in parts] != ["tray", "insert"] or wall != 2:
         raise ValueError("Unexpected organizer section")
+    openings = {"tray": float(design["tray"]["width"]),
+                "insert": float(design["insert"]["width"]) - 2 * wall}
     for part in parts:
         name = part["name"]
         expected = float(design[name]["width"]) + (2 * wall if name == "tray" else 0)
@@ -40,7 +60,7 @@ def check(directory):
         shape = Part.read(str(directory / (name + ".step")))
         if not shape.isValid() or len(shape.Solids) != 1:
             raise ValueError(f"Expected one valid {name} solid")
-        verify_component("STEP", shape, part, wall)
+        verify_component("STEP", shape, part, wall, openings[name])
     with TemporaryDirectory() as temp:
         script = Path(temp) / "mesh.scad"
         script.write_text('import(' + json.dumps(str(directory / "organizer.3mf")) + ');')
@@ -53,7 +73,7 @@ def check(directory):
                 raise ValueError("Expected two closed components")
             print(source.name, "components", len(components))
             for component, part in zip(components, parts):
-                verify_component(source.name, component, part, wall)
+                verify_component(source.name, component, part, wall, openings[part["name"]])
 
 
 if __name__ == "__main__":

@@ -118,7 +118,9 @@ function quotes(){
   v.textContent='$'+(o.total_cents[n]/100).toFixed(2);b.append(v);
   b.onclick=()=>{selected=o.shop;quotes();};$('options').append(b);
  }
- $('next').disabled=!selected;
+ const decision=selected ? data.decisions[selected] : data.quote;
+ $('evidence').textContent=JSON.stringify(decision,null,2);
+ $('next').disabled=!decision.ok;
 }
 function render(){
  const row=steps[index], last=index===4;
@@ -132,7 +134,7 @@ function render(){
   $('margin').textContent=gap+' mm '+(Number(gap)<0?'conflict':'clearance');
   $('readout').classList.toggle('bad',Number(gap)<0);
  }
- $('evidence').textContent=JSON.stringify(last?data.quote:index===2?data.feedback:data.steps[index],null,2);
+ if(!last)$('evidence').textContent=JSON.stringify(index===2?data.feedback:data.steps[index],null,2);
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'));
  draw();
 }

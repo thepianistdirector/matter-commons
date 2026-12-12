@@ -15,7 +15,10 @@ def archive(files):
     buffer = BytesIO()
     with ZipFile(buffer, "w") as output:
         for name, contents in sorted(files.items()):
-            output.writestr(ZipInfo(name), contents, compress_type=ZIP_DEFLATED)
+            entry = ZipInfo(name)
+            entry.create_system = 3  # Unix regular file, private to the recipient.
+            entry.external_attr = 0o100600 << 16
+            output.writestr(entry, contents, compress_type=ZIP_DEFLATED)
     return base64.b64encode(buffer.getvalue()).decode()
 
 
@@ -59,6 +62,7 @@ def demo():
             calculate("fit.check", design=updated),
         ],
         "quote": quote, "packets": packets, "feedback": observed,
+        "decisions": {shop: calculate("quote.draft", **job, choose=shop) for shop in packets},
     }
 
 
