@@ -1,0 +1,35 @@
+name: Review bound
+
+on:
+  repository_dispatch:
+    types: [review-bound-v1]
+
+permissions: {}
+
+jobs:
+  consume:
+    if: github.event.sender.id == github.event.repository.owner.id && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: review-bound-${{ github.event.client_payload.receipt.subject.head }}
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - name: Load only the trusted consumer and policy
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/review_bound.py
+            /.github/review-models.json
+      - name: Bind the owner's receipt to the current PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/review_bound.py

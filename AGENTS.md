@@ -33,3 +33,7 @@ All strategic decisions below are recorded by Lucas (owner) on 2026-12-08:
 - Keep `ROADMAP.md`, `PROGRESS.md`, `BLOCKERS.md`, and `tanduna/quests.json` (plus matching GitHub `quest` issues) synchronized as milestones land.
 - Cross-family PR review allowlist lives in `.github/review-models.json`.
 - For current OpenAI work, use exactly `gpt-6.3-astra` at high effort or higher. The allowlist records providers only. Verify effort, authorship and independent cross-family review against the current head SHA separately. Preserve historical attribution as recorded.
+
+### Review preflight
+
+Before starting an audit, follow [the receipt procedure](docs/review-bound.md) on the trusted default branch. Require a successful owner preflight and run `python3 -I scripts/review_bound.py --preflight plan.json`. Stop if the consumer, exact models, effort, current commit pair or receipt path cannot be verified. A grouped outcome or builder correction cannot replace independent approval.
