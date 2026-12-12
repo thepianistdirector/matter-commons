@@ -7,12 +7,13 @@ from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .prototype import prototype
+from .prototype import has_interior, prototype
 from .quotes import draft
 
-from .organizer import _fmt, _mm, _unique, review
+from .organizer import _fmt, _mm, _unique, publish_directory, review
 from .records import encoded, label, resize, revision
 from .packet import packet
+from .units import exact_dimensions
 
 
 def check(design):
@@ -26,6 +27,7 @@ def compare(design, widths):
     return {"ok": any(o["ok"] for o in options), "base": revision(design), "options": options}
 
 
+@exact_dimensions
 def reconcile(design, observation):
     prediction = check(design)
     required = {"revision", "kind", "unit", "opening", "insert", "uncertainty", "source", "instrument"}
@@ -44,15 +46,19 @@ def reconcile(design, observation):
     low, high = gap - 2 * u, gap + 2 * u
     verdict = "clear" if low >= 0 else "conflict" if high < 0 else "inconclusive"
     proposal = None
+    blocked = None
     if verdict == "conflict" and prediction["ok"]:
         # Restore the original calculated margin under a constant-error hypothesis.
         width = Decimal(design["insert"]["width"]) + low - Decimal(prediction["gap_mm"])
-        if width > Decimal(design["insert"]["tolerance"]):
+        if not has_interior(width):
+            blocked = "ASM-SECTION"
+        elif width > Decimal(design["insert"]["tolerance"]):
             proposal = resize(design, _fmt(width), "Offset estimate from " + observation["kind"])
     return {
         "ok": prediction["ok"] and verdict == "clear",
         "prediction": prediction, "observation": observation, "observed_gap_mm": _fmt(gap),
         "interval_mm": [_fmt(low), _fmt(high)], "verdict": verdict, "proposal": proposal,
+        "proposal_blocked": blocked,
         "hypothesis": "Constant total width error on the next revision" if proposal else None,
         "requires_new_observation": verdict != "clear" or observation["kind"] == "synthetic",
     }
@@ -86,8 +92,7 @@ def write_new(files, destination):
             if Path(name).name != name or name in ("", ".", ".."):
                 raise ValueError("Expected a single file name")
             (stage / name).write_bytes(data)
-        target.mkdir()
-        stage.rename(target)
+        publish_directory(stage, target)
 
 
 def run(args):

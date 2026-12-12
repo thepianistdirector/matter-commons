@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from .units import LENGTH, Quantity, Tolerance, UnitError
+from .units import LENGTH, Quantity, Tolerance, UnitError, exact_dimensions
 
 
 @dataclass(frozen=True)
@@ -23,6 +23,7 @@ class Clearance:
     required: Decimal
 
     @property
+    @exact_dimensions
     def margin(self) -> Decimal:
         return self.available - self.required
 
@@ -41,9 +42,12 @@ def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+@exact_dimensions
 def evaluate(graph: dict, requirements: set[str]) -> Report:
     """Check parameter bounds and sources before comparing any spans.
 
+    Pass the IDs approved as sources. A bare ID carries no decision status.
+    Use an explicit empty clearances object for a lineage-only graph.
     A direct gap uses the full difference between the opening and insert.
     A centered fit divides the difference between both sides and deducts
     the thickest wall from each. Coordinates are never transformed implicitly.
@@ -51,10 +55,13 @@ def evaluate(graph: dict, requirements: set[str]) -> Report:
     result = Report()
     if not isinstance(graph, dict):
         return Report(errors=[Issue("INVALID_GRAPH", "$", "", "Expected an object")])
+    unknown = set(graph) - {"frames", "assumptions", "parameters", "clearances"}
+    if unknown or "clearances" not in graph:
+        return Report(errors=[Issue("INVALID_GRAPH", "$", "", "Check graph fields and clearances")])
     frames = graph.get("frames")
     assumptions = graph.get("assumptions", {})
     params = graph.get("parameters")
-    rules = graph.get("clearances", {})
+    rules = graph["clearances"]
     if not all(isinstance(v, dict) for v in (frames, assumptions, params, rules)) or not params:
         return Report(errors=[Issue("INVALID_GRAPH", "$", "", "Expected frames and parameters")])
 

@@ -1,6 +1,7 @@
 """Explicit export views. Verification reads bytes, never model code."""
 
 import json
+import re
 from hashlib import sha256
 from pathlib import Path
 
@@ -56,6 +57,13 @@ def packet(view, design, material, quantities, offers, choose=None):
 
 
 def verify(path):
+    result, _, _ = _snapshot(path)
+    return result
+
+
+def _snapshot(path):
+    """Return only the bytes used for the inventory and revision checks."""
+
     root = Path(path)
     if not root.is_dir() or root.is_symlink():
         raise ValueError("Expected a packet directory")
@@ -63,24 +71,31 @@ def verify(path):
     if any(p.is_symlink() or not p.is_file() for p in items):
         raise ValueError("Only regular files are allowed")
     manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=_unique)
-    if not isinstance(manifest, dict) or manifest.get("version") != 1 or manifest.get("status") != "draft":
+    if (not isinstance(manifest, dict) or type(manifest.get("version")) is not int
+            or manifest["version"] != 1 or manifest.get("status") != "draft"):
         raise ValueError("Unsupported manifest")
     expected = manifest["sha256"]
     names = VIEWS[manifest["view"]] | {"README.md"}
     if not isinstance(expected, dict) or set(expected) != names:
         raise ValueError("Unexpected inventory")
-    actual = {p.name: sha256(p.read_bytes()).hexdigest() for p in items if p.name != "manifest.json"}
-    changed = sorted(name for name in names | actual.keys() if expected.get(name) != actual.get(name))
+    present = {p.name for p in items} - {"manifest.json"}
+    contents = {name: (root / name).read_bytes() for name in names & present}
+    actual = hashes(contents)
+    changed = sorted((names ^ present) | {
+        name for name in names
+        if not isinstance(expected[name], str) or not re.fullmatch("[a-f0-9]{64}", expected[name])
+        or actual.get(name) != expected[name]
+    })
     if not changed:
         view = manifest["view"]
         if view == "workshop":
             actual_revision = actual["design.json"]
         else:
-            payload = json.loads((root / f"{view}.json").read_bytes(), object_pairs_hook=_unique)
+            payload = json.loads(contents[f"{view}.json"], object_pairs_hook=_unique)
             actual_revision = payload["revision"]
         if actual_revision != manifest["revision"]:
             changed.append("manifest.json")
-    return {"ok": not changed, "changed": changed}
+    return {"ok": not changed, "changed": changed}, manifest, contents
 
 
 def run(args):
