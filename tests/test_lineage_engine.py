@@ -143,3 +143,27 @@ def test_unresolved_reference_is_not_an_approved_source(reference):
     graph, requirements = reference
     graph["parameters"]["board_length"]["source"] = "REQ-ENV-010"
     assert evaluate(graph, requirements).errors[0].code == "ORPHAN"
+
+
+def test_misspelled_tolerance_provenance_cannot_disappear(reference):
+    graph, requirements = reference
+    board = graph["parameters"]["board_length"]
+    del board["toleranceSource"]
+    board["tolerance_source"] = "ASM-UNKNOWN"
+    report = evaluate(graph, requirements)
+    assert not report.ok and not report.checks
+    assert report.errors[0].code == "INVALID_PARAMETER"
+    assert report.errors[0].path == "parameters.board_length"
+
+
+@pytest.mark.parametrize("opening,insert", [(10**50 - 1, 0), (Decimal("1e30"), Decimal("1e-25"))])
+def test_unrepresentable_clearance_is_a_diagnostic(reference, opening, insert):
+    graph, requirements = reference
+    for key, value in (("outer_length", opening), ("board_length", insert),
+                       ("wall", 0), ("minimum_gap", 0)):
+        graph["parameters"][key].update(value=value, minus=0, plus=0)
+    result = evaluate(graph, requirements)
+    assert not result.ok
+    assert result.errors[0].code == "INVALID_QUANTITY"
+    assert result.errors[0].path == "clearances.length"
+    assert all(check.name != "length" for check in result.checks)
