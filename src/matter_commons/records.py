@@ -1,7 +1,6 @@
 """Portable organizer record primitives."""
 
 import json
-from copy import deepcopy
 from hashlib import sha256
 
 from .organizer import _validate
@@ -18,8 +17,9 @@ def revision(design):
 
 def resize(design, width, source):
     _validate(design)
-    candidate = deepcopy(design)
-    candidate["insert"].update(width=width, source=source)
+    # A Python caller can share a piece object. JSON always represents two values.
+    candidate = {**design, "tray": dict(design["tray"]),
+                 "insert": dict(design["insert"], width=width, source=source)}
     _validate(candidate)
     return candidate
 

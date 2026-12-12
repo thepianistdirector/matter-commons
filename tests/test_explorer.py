@@ -21,3 +21,16 @@ def test_offline_explorer_uses_the_same_checks(tmp_path):
     assert [cases[w]["gap_mm"] for w in ["79", "79.8", "79.4"]] == ["0.6", "-0.2", "0.2"]
     assert main(["explore", str(page)]) == 1
     assert page.read_text() == html
+
+
+def test_all_slider_steps_survive_low_precision():
+    from decimal import localcontext
+    from matter_commons.explorer import cases
+
+    with localcontext() as ctx:
+        ctx.prec = 2
+        steps = list(cases())
+    widths = [step["design"]["insert"]["width"] for step in steps]
+    assert len(set(widths)) == 31
+    assert widths[16] == "79.6" and steps[16]["gap_mm"] == "0"
+    assert [step["ok"] for step in steps] == [i <= 16 for i in range(31)]

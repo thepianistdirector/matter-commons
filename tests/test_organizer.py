@@ -122,3 +122,16 @@ def test_failed_publication_removes_only_owned_empty_directory(tmp_path, monkeyp
     with pytest.raises(OSError):
         export(review(example()), tmp_path / "export")
     assert not list(tmp_path.iterdir())
+
+
+def test_drawing_rejects_stale_geometry_and_stale_verdict():
+    from matter_commons.organizer import drawing, example, review
+
+    result = review(example())
+    assert "Fits" in drawing(result)
+    result["design"]["insert"]["width"] = "79.8"
+    with pytest.raises(ValueError):
+        drawing(result)
+    altered = {**review(example()), "gap_mm": "8"}
+    with pytest.raises(ValueError):
+        drawing(altered)

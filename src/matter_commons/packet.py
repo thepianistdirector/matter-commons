@@ -21,6 +21,10 @@ VIEWS = {
 }
 
 
+def _digest(value):
+    return isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value) is not None
+
+
 def hashes(files):
     return {name: sha256(content).hexdigest() for name, content in files.items()}
 
@@ -91,7 +95,7 @@ def _snapshot(path):
     actual = hashes(contents)
     changed = sorted((names ^ present) | {
         name for name in names
-        if not isinstance(expected[name], str) or not re.fullmatch("[a-f0-9]{64}", expected[name])
+        if not _digest(expected[name])
         or actual.get(name) != expected[name]
     })
     if not changed:
@@ -100,8 +104,8 @@ def _snapshot(path):
             actual_revision = actual["design.json"]
         else:
             payload = json.loads(contents[f"{view}.json"], object_pairs_hook=_unique)
-            actual_revision = payload["revision"]
-        if actual_revision != manifest["revision"]:
+            actual_revision = payload.get("revision") if isinstance(payload, dict) else None
+        if not _digest(actual_revision) or actual_revision != manifest.get("revision"):
             changed.append("manifest.json")
     return {"ok": not changed, "changed": changed}, manifest, contents
 

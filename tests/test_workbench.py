@@ -37,3 +37,17 @@ def test_feedback_keeps_the_exact_reviewed_revision():
     reviewed = data["steps"][1]["revision"]
     assert reviewed == data["feedback"]["prediction"]["revision"]
     assert reviewed == data["feedback"]["observation"]["revision"]
+
+
+def test_shop_evidence_matches_the_selected_workshop_zip():
+    from matter_commons.workbench import demo
+
+    data = demo()
+    assert data["quote"]["selected"] is None
+    for shop, views in data["packets"].items():
+        decision = data["decisions"][shop]
+        assert decision["ok"] and decision["selected"]["shop"] == shop
+        with ZipFile(BytesIO(base64.b64decode(views["workshop"]))) as archive:
+            assert json.loads(archive.read("fit.json")) == decision["selected"]["fit"]
+            assert json.loads(archive.read("manifest.json"))["revision"] == decision["revision"]
+            assert all((entry.external_attr >> 16) & 0o777 == 0o600 for entry in archive.infolist())
