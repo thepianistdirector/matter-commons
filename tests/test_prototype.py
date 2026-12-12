@@ -59,3 +59,16 @@ def test_resolution_and_rejection(tmp_path):
         design["insert"]["width"] = width
         with pytest.raises(ValueError):
             prototype(design)
+
+
+def test_export_cleans_up_reservation_on_error(tmp_path, monkeypatch):
+    from pathlib import Path
+    from matter_commons.studio import write_new
+
+    def fail(*args):
+        raise OSError("rename failed")
+
+    monkeypatch.setattr(Path, "rename", fail)
+    with pytest.raises(OSError):
+        write_new({"part": b"data"}, tmp_path / "output")
+    assert not list(tmp_path.iterdir())
