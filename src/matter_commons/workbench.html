@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencil tray · Matter Commons</title>
+<style>
+*{box-sizing:border-box} body{margin:0;color:#123736;background:#f6f5ef;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:22px 30px}header,.line,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #c8d4cb}header b{letter-spacing:-.04em;font-size:20px}
+small,.kicker{font:600 12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase}
+h1{font:normal clamp(38px,5vw,58px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:26px 0 8px}
+h2{font-size:24px;letter-spacing:-.04em;margin:6px 0}p{margin:0 0 15px}
+section{display:grid;grid-template-columns:1.14fr 1fr;border-radius:16px;overflow:hidden;border:1px solid #cad5cd;background:white}
+article{background:#e6eee8;display:flex;flex-direction:column;justify-content:space-between}
+article,aside{min-width:0;padding:25px}aside{display:flex;flex-direction:column}
+nav{margin:26px 0 12px;gap:8px}
+button,select{font:inherit;cursor:pointer;border:1px solid #bfcfc6;background:white;color:#123736;border-radius:8px;padding:10px 14px}
+button{font-size:14px;font-weight:600}button:hover{border-color:#155f53}
+nav button{flex:1;background:transparent;text-align:left;padding:12px}
+nav b{font:normal 13px monospace;margin-right:8px}
+[aria-current=step],.primary{background:#123f39;color:white;border-color:#123f39}
+:disabled{opacity:.45;cursor:default}
+#model{width:100%;max-height:370px;display:block}
+#readout{border-radius:10px;background:#e3f1e9;padding:14px 16px;margin:12px 0}
+#readout.bad{background:#fce9dd;color:#8b371a}
+#margin{font-size:30px;font-weight:600;letter-spacing:-.04em}
+#formula{font:14px monospace}#actions{margin-top:auto;padding-top:12px;flex-wrap:wrap}
+#context{font-size:14px}#insight{font-size:14px;min-height:44px}
+#options{display:grid;gap:6px;margin:10px 0}
+#options button{display:flex;justify-content:space-between}
+#options [aria-pressed=true]{border:2px solid #11604e;background:#ddf0e7}
+[hidden]{display:none!important}footer{font-size:14px;color:#445f57;margin:16px 0}
+details{margin-top:16px}summary{cursor:pointer}pre{max-height:250px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#fff}
+@media(max-width:760px){main{padding:14px}section{grid-template-columns:1fr}article,aside{padding:16px}
+nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:8px 10px}header small{font-size:10px;letter-spacing:0}header b{font-size:17px;white-space:nowrap}nav button:last-child{grid-column:span 2}
+#model{max-height:245px}.line{flex-wrap:wrap}#insight{min-height:0}}
+</style>
+<main>
+<header><b>◩ &nbsp;Matter Commons</b><small>Offline studio</small></header>
+<h1>A little more room for pencils</h1>
+<p>Widen a removable insert. Find out why a design that passes on screen can still stick.</p>
+<nav aria-label="Review steps"></nav>
+<section>
+<article>
+<div class="line"><small>Tray + insert · mm</small><button id="mode">Nest pieces</button></div>
+<svg id="model" viewBox="0 0 520 380" role="img" aria-label="An open-ended tray and its removable insert">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#adc8ba"/></pattern></defs>
+<rect width="520" height="380" fill="url(#grid)"/>
+<g id="solids"></g>
+</svg>
+<div id="insight"></div>
+</article>
+<aside>
+<small id="type"></small>
+<h2 id="title"></h2>
+<div aria-live="polite" id="readout"><div id="margin"></div><div id="formula"></div></div>
+<p id="explain"></p><div id="context"></div>
+<div id="shops" hidden>
+<label>Compare sets &nbsp;<select id="qty" aria-label="Number of sets"><option>1</option><option selected>25</option><option>100</option></select></label>
+<div id="options"></div>
+<label>Files &nbsp;<select id="view" aria-label="Packet contents"><option value="workshop">Workshop draft</option><option value="cost">Cost only</option><option value="run">Run only</option></select></label>
+</div>
+<div class="line" id="actions"><button id="back">Back</button><button id="next" class="primary"></button></div>
+</aside></section>
+<details><summary>Inspect the evidence and source revision</summary><pre id="evidence"></pre></details>
+<footer>Example data only. The width check covers one axis. No physical build, live price or order is implied.
+ The workshop ZIP includes OpenSCAD, STEP, 3MF, the materials CSV and a private request draft. Nothing leaves your device.</footer>
+</main>
+<script type="application/json" id="demo">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('demo').textContent);
+const labels=['Suggestion','Correction','Observation','Redesign','Draft'];
+const steps=[
+ ['Agent example','Too wide at the limits','79.8 − 80.0 mm','The suggested 79.8 mm insert looks smaller than the 80 mm opening. With ±0.2 mm on each piece, the edges can overlap.','Reject this suggestion and try 79.4 mm.','Try 79.4 mm →'],
+ ['Human edit','The calculation passes','79.8 − 79.6 mm','The narrower insert now leaves 0.2 mm of total space at the limits. That is a prediction.','Keep the same design revision when checking the example readings.','Inspect readings →'],
+ ['Synthetic readings','A failed example fit','79.5 − 79.7 mm','The example opening is smaller and the insert wider than expected. At ±0.05 mm per reading, the gap spans −0.3 to −0.1 mm.','The whole interval is negative. The original prediction remains in the record.','Review correction →'],
+ ['Proposal · new revision','Allow for the discrepancy','79.8 − 79.1 mm','Try 78.9 mm. This recovers the original 0.2 mm margin after allowing for the 0.3 mm worst observed deficit.','This assumes the error repeats. New physical evidence is required.','Use for a draft →'],
+ ['Private draft','Choose a material','', 'North has no cork. West fails the width check. Compare the remaining examples in USD before choosing a draft.','ZIP includes all quantities. Freight, tax and material performance are unknown.','Save ZIP']
+];
+let index=0, nested=false, selected='';
+function draw() {
+ const colors=['#173e3a','#40776a','#abcabe','#6c9d8d'];
+ const bad=index===0||index===2;
+ const dark=bad?['#8d371a','#c86437','#ffc3a0','#ed9363']:['#075a57','#188f84','#a4ecde','#51beb1'];
+ let svg='';
+ function channel(w,l,h,z,palette,frontOnly=false){
+  const pts=[[0,0],[w,0],[w,h],[w-2,h],[w-2,2],[2,2],[2,h],[0,h]];
+  function project(i,y){
+   const [x,d]=pts[i], a=x-w/2, b=y-l/2;
+   return [260+2.55*a+1.38*b, 233+.76*a-1.05*b-2.32*(d+z)];
+  }
+  function polygon(vertices,k){
+   svg+='<polygon points="'+vertices.map(p=>p.join(',')).join(' ')+'" fill="'+palette[k]+'" stroke="'+palette[0]+'" stroke-width=".85" stroke-linejoin="round"/>';
+  }
+  for(const [i,j,k] of [[5,6,1],[4,5,2],[6,7,3],[1,2,1],[2,3,3]]) {
+   if(frontOnly && i!==1 && i!==2)continue;
+   polygon([project(i,0),project(j,0),project(j,l),project(i,l)],k);
+  }
+  polygon(pts.map((_,i)=>project(i,0)),3);
+ }
+ channel(84,160,18,0,colors);
+ const width=[79.8,79.4,79.7,78.9,78.9][index];
+ channel(width,150,12,nested?2:40,dark);
+ if(nested)channel(84,160,18,0,colors,true);
+ $('solids').innerHTML=svg;
+ $('mode').textContent=nested?'Separate pieces':'Nest pieces';
+ $('insight').textContent='Insert '+width+' mm · '+(nested?'Nested view':'Exploded view')+'. Nominal illustration. Read the gap to see differences below 1 mm.';
+}
+function quotes(){
+ const n=$('qty').selectedIndex;
+ $('options').replaceChildren();
+ for (const o of data.quote.options.filter(o=>!o.reason)) {
+  const b=document.createElement('button');
+  b.setAttribute('aria-pressed',String(o.shop===selected));
+  b.textContent=o.shop+' · '+o.material+' · '+o.fit.gap_mm+' mm gap';
+  const v=document.createElement('b');
+  v.textContent='$'+(o.total_cents[n]/100).toFixed(2);b.append(v);
+  b.onclick=()=>{selected=o.shop;quotes();};$('options').append(b);
+ }
+ $('next').disabled=!selected;
+}
+function render(){
+ const row=steps[index], last=index===4;
+ $('type').textContent=row[0];$('title').textContent=row[1];$('formula').textContent=row[2];
+ $('explain').textContent=row[3];$('context').textContent=row[4];$('next').textContent=row[5];
+ $('shops').hidden=!last;$('readout').hidden=last;$('back').disabled=index===0;
+ $('next').disabled=false;
+ if(last)quotes();
+ else{
+  const gap=data.steps[index].gap_mm;
+  $('margin').textContent=gap+' mm '+(Number(gap)<0?'conflict':'clearance');
+  $('readout').classList.toggle('bad',Number(gap)<0);
+ }
+ $('evidence').textContent=JSON.stringify(last?data.quote:index===2?data.feedback:data.steps[index],null,2);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'));
+ draw();
+}
+labels.forEach((label,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<b>0'+(i+1)+'</b>'+label;
+ b.onclick=()=>{index=i;render();};document.querySelector('nav').append(b);
+});
+$('mode').onclick=()=>{nested=!nested;draw();};
+$('qty').onchange=quotes;
+$('back').onclick=()=>{index--;render();};
+$('next').onclick=()=>{
+ if(index<4){index++;render();return;}
+ if(!selected)return;
+ const view=$('view').value;
+ const bytes=Uint8Array.from(atob(data.packets[selected][view]),ch=>ch.charCodeAt(0));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
+ a.download='organizer-'+selected+'-'+view+'.zip';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script>
+</html>

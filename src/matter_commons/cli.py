@@ -5,7 +5,7 @@ import json
 import sys
 from typing import Sequence
 
-from matter_commons import assistant, explorer, organizer, packet, studio
+from matter_commons import assistant, explorer, organizer, packet, studio, workbench
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -69,6 +69,10 @@ def build_parser() -> argparse.ArgumentParser:
     accept.add_argument("--out", required=True)
     accept.add_argument("--digest", required=True)
     accept.set_defaults(func=assistant.accept)
+
+    bench = sub.add_parser("workbench", help="Write an offline organizer review and sample packets.")
+    bench.add_argument("path", help="New HTML file")
+    bench.set_defaults(func=workbench.run)
 
     return parser
 

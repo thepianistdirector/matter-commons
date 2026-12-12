@@ -1,0 +1,30 @@
+import base64
+import json
+import re
+from io import BytesIO
+from zipfile import ZipFile
+
+from matter_commons.cli import main
+from matter_commons.packet import verify
+
+
+def test_standalone_workbench_matches_export(tmp_path):
+    html = tmp_path / "index.html"
+    assert main(["workbench", str(html)]) == 0
+    assert main(["workbench", str(html)]) == 1
+    text = html.read_text()
+    assert "<script src=" not in text and "fetch(" not in text
+    data = json.loads(re.search(r'<script type="application/json" id="demo">(.*?)</script>', text)[1])
+    assert [s["gap_mm"] for s in data["steps"]] == ["-0.2", "0.2", "-0.2", "0.7"]
+    assert data["steps"][2]["kind"] == "synthetic"
+    assert set(data["packets"]) == {"East", "South"}
+    for name, views in data["packets"].items():
+        assert set(views) == {"workshop", "run", "cost"}
+        for key, payload in views.items():
+            path = tmp_path / (name + key)
+            path.mkdir()
+            with ZipFile(BytesIO(base64.b64decode(payload))) as z:
+                for item in z.namelist():
+                    assert "/" not in item
+                    (path / item).write_bytes(z.read(item))
+            assert verify(path)["ok"]
