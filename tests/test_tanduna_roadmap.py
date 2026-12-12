@@ -142,3 +142,10 @@ def test_studio_pilot_preserves_the_sensor_and_portable_source():
         assert guide.count(f"## Wave {i} ") == 1
     for item in ("OpenSCAD", "STEP", "3MF", "CSV", "MC-74", "stale", "MCP"):
         assert item in guide
+
+
+def test_review_checkout_points_to_the_complete_example():
+    readme = (REPO_ROOT / "README.md").read_text()
+    assert "matter-commons workbench review.html" in readme
+    assert "synthetic" in readme.lower()
+    assert "docs/feedback.md" in readme

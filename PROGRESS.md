@@ -13,3 +13,9 @@ The [original milestones](tanduna/quests.json) preserve issue history. Issues #4
 ## In review · separate from public completion
 
 [MC-60](https://github.com/thepianistdirector/matter-commons/pull/23) provides unit and lineage checks. The [organizer CLI](https://github.com/thepianistdirector/matter-commons/pull/24) and [offline explorer](https://github.com/thepianistdirector/matter-commons/pull/25) build on it as separate examples. [MC-62](https://github.com/thepianistdirector/matter-commons/pull/26) lists open questions and adds an editor schema. [MC-51](https://github.com/thepianistdirector/matter-commons/pull/27) explains the reference. Check these drafts before starting duplicate work. None reserves a Tanduna claim.
+
+## Studio drafts · 12 December UTC
+
+The [review checkout](https://github.com/thepianistdirector/matter-commons/pull/35) builds on #25. [Fit feedback](https://github.com/thepianistdirector/matter-commons/pull/28), [editable prototype files](https://github.com/thepianistdirector/matter-commons/pull/29), [offline quote comparisons](https://github.com/thepianistdirector/matter-commons/pull/30) and [selective packets](https://github.com/thepianistdirector/matter-commons/pull/31) lead into [proposal review](https://github.com/thepianistdirector/matter-commons/pull/32), [read-only API and MCP operations](https://github.com/thepianistdirector/matter-commons/pull/33), the [browser walkthrough](https://github.com/thepianistdirector/matter-commons/pull/34) and recipient replay. No new quest claim is implied.
+
+One Cloud installation regenerated six files from a workshop ZIP in a second environment. FreeCAD read two STEP solids. OpenSCAD rendered both the source and mesh. This establishes a local digital comparison only. The sensor pilot and independent physical builds remain targets.

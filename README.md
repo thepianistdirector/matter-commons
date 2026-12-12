@@ -12,27 +12,29 @@ Take a two-piece desk organizer. Its tray opening is 80 mm wide. Both pieces can
 
 These are illustrative assumptions. The rule allows zero total gap. This checks one width only. It tells you nothing about depth, material or physical performance.
 
-**Available on main at [17e082e](https://github.com/thepianistdirector/matter-commons/commit/17e082ee08cb775f48caa3ec55d3c92c1d13790f)** · A Python CLI validates a written specification. The [organizer demo](https://github.com/thepianistdirector/matter-commons/pull/25) is in review. To try it now, use the demo checkout below. It includes the fit engine and portable exports.
+**Available on main at [17e082e](https://github.com/thepianistdirector/matter-commons/commit/17e082ee08cb775f48caa3ec55d3c92c1d13790f)** · A Python CLI validates a written specification. The [organizer demo](https://github.com/thepianistdirector/matter-commons/pull/35) is in review. To try it now, use the demo checkout below. It includes the fit engine and portable exports.
 
 ## Try the organizer in review
 
 From an empty parent directory with Python 3.11+ on Linux or macOS, run
 
 ```sh
-git clone --branch feature/organizer-explorer https://github.com/thepianistdirector/matter-commons.git
+git clone --branch studio/rebuild https://github.com/thepianistdirector/matter-commons.git
 cd matter-commons
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
-matter-commons explore organizer.html
+matter-commons workbench review.html
 ```
 
-Open `organizer.html` locally. Select **Widen**, then **Correct**. Save the JSON and SVG. [Reopen the design in the CLI](https://github.com/thepianistdirector/matter-commons/blob/9cd7b35cb3ac7f512a62af1fb4d24e1896c7f99c/docs/organizer.md) and compare the results.
+Open `review.html` offline. Follow the correction, then inspect a **synthetic** observation that contradicts the calculation. Review the 78.9 mm redesign, compare two fictional quotes and save a workshop ZIP. No supplier is contacted. No physical result is claimed.
+
+[Rebuild from the ZIP](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/feedback.md) · [Review an agent proposal](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/agent.md) · [Try the width slider](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/organizer.md)
 
 <details>
 <summary>Preview the conflict in the draft</summary>
 
-![Two pieces with a 0.2 mm overlap and a suggested maximum insert width of 79.6 mm](docs/assets/organizer-review.png)
+![The example insert is too wide at the tolerance limits by 0.2 mm](docs/assets/organizer-review.png)
 
 </details>
 

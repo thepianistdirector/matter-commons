@@ -28,6 +28,10 @@ Run `quote.draft` with an unavailable material. Compare two offline scenarios, q
 
 Record the revision, both observed widths, instrument, source and uncertainty. First replay a synthetic pair whose predicted gap passes while the example observation fails. Reject a stale observation. Save the correction as a new proposal and retain the rejected version. Require fresh evidence for the new revision. Compare the package on a clean machine as in MC-83 and MC-85. Never upgrade a fixture to physical evidence.
 
+## Review the organizer drafts
+
+Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/49d925e0566087c283a2363c46dd36f004a26ee6/docs/feedback.md) uses hypothetical data.
+
 ## One operation, several clients
 
 Keep one typed operation contract for the module, CLI, application API and local MCP tools. Local analysis works offline. An assistant can request a calculation and return a bounded proposal. A human previews the diff, checks the base revision, accepts or rejects it and can reopen the prior file. Read access does not authorize edits. Protect manual changes on every path.
