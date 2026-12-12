@@ -4,20 +4,10 @@ import json
 import sys
 from copy import deepcopy
 from decimal import Decimal
-from hashlib import sha256
 from pathlib import Path
 
 from .units import exact_dimensions
-from .organizer import _fmt, _mm, _unique, _validate, review
-
-
-def encoded(value):
-    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
-
-
-def revision(design):
-    _validate(design)
-    return sha256(encoded(design)).hexdigest()
+from .organizer import _fmt, _mm, _unique, _validate, encoded, review, revision
 
 
 def check(design):

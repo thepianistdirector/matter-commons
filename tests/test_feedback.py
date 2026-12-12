@@ -114,3 +114,18 @@ def test_tolerance_explains_an_unavailable_revision(job):
     job["observation"].update(revision=revision(design), opening="20", insert="20.5", uncertainty="0")
     report = calculate("fit.reconcile", **job)
     assert report["proposal"] is None and report["proposal_blocked"] == "TOLERANCE"
+
+
+def test_fit_result_is_a_portable_organizer_review(job, tmp_path):
+    from matter_commons.organizer import drawing, export
+
+    result = json.loads(json.dumps(calculate("fit.check", design=job["design"])))
+    assert "0.2 mm total gap" in drawing(result)
+    export(result, tmp_path / "review")
+    assert json.loads((tmp_path / "review/report.json").read_bytes()) == result
+    result["design"]["insert"]["source"] = "Different source"
+    with pytest.raises(ValueError):
+        drawing(result)
+    with pytest.raises(ValueError):
+        export(result, tmp_path / "stale")
+    assert not (tmp_path / "stale").exists()
