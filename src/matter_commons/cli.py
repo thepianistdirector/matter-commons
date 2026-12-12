@@ -5,7 +5,7 @@ import json
 import sys
 from typing import Sequence
 
-from matter_commons import explorer, organizer, studio
+from matter_commons import explorer, organizer, packet, studio
 from matter_commons.spec_validator import validate_spec_file
 
 
@@ -58,6 +58,10 @@ def build_parser() -> argparse.ArgumentParser:
     operation.add_argument("path", help="JSON input file or - for stdin")
     operation.add_argument("--out", help="New directory for a file export")
     operation.set_defaults(func=studio.run)
+
+    verify = sub.add_parser("verify-packet", help="Compare a folder with its local manifest.")
+    verify.add_argument("path")
+    verify.set_defaults(func=packet.run)
 
     return parser
 

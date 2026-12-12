@@ -10,21 +10,14 @@ from tempfile import TemporaryDirectory
 from .prototype import has_interior, prototype
 from .quotes import draft
 
+from .organizer import _fmt, _mm, _unique, publish_directory, review
+from .records import encoded, label, resize, revision
+from .packet import packet
 from .units import exact_dimensions
-from .organizer import _fmt, _mm, _unique, _validate, encoded, publish_directory, review, revision
 
 
 def check(design):
     return {**review(design), "revision": revision(design)}
-
-
-def resize(design, width, source):
-    _validate(design)
-    # A Python caller can share a piece object. JSON always represents two values.
-    candidate = {**design, "tray": dict(design["tray"]),
-                 "insert": dict(design["insert"], width=width, source=source)}
-    _validate(candidate)
-    return candidate
 
 
 def compare(design, widths):
@@ -32,11 +25,6 @@ def compare(design, widths):
         raise ValueError("Provide 2 to 32 candidate widths")
     options = [check(resize(design, width, "Candidate")) for width in widths]
     return {"ok": any(o["ok"] for o in options), "base": revision(design), "options": options}
-
-
-def label(text, field):
-    if not isinstance(text, str) or not text.strip() or not text.isprintable() or len(text) > 120:
-        raise ValueError(f"Expected 1–120 printable characters for {field}")
 
 
 @exact_dimensions
@@ -78,7 +66,7 @@ def reconcile(design, observation):
     }
 
 
-EXPORTS = {"prototype.export": prototype}
+EXPORTS = {"packet.export": packet, "prototype.export": prototype}
 OPERATIONS = {"quote.draft": draft, "fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
 
 

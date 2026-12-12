@@ -6,7 +6,8 @@ import re
 from copy import deepcopy
 from decimal import Decimal
 
-from .organizer import _mm, encoded, review
+from .organizer import _mm, review
+from .records import encoded, revision
 from .prototype import has_interior
 
 
@@ -21,8 +22,6 @@ def _positive(values, minimum=1):
 
 
 def draft(design, material, quantities, offers, choose=None):
-    from .studio import revision
-
     _name(material)
     if not isinstance(quantities, list) or not 1 <= len(quantities) <= 12:
         raise ValueError("Supply 1 to 12 quantities")

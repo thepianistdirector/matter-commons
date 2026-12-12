@@ -6,6 +6,7 @@ from math import dist
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
+from .records import encoded, revision
 from .organizer import review
 
 WALL = 2
@@ -187,8 +188,6 @@ def step(part):
 
 
 def prototype(design):
-    from .studio import encoded, revision
-
     channels = parts(design)
     dimensions = {
         "revision": revision(design), "frame": design["frame"], "unit": "mm",
