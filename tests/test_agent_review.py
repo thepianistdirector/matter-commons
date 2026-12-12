@@ -112,3 +112,15 @@ def test_documented_digest_matches_the_example():
     digest = preview(**request)["digest"]
     instructions = (root / "docs/agent.md").read_text()
     assert re.findall(r"--digest ([0-9a-f]{64})", instructions) == [digest]
+
+
+def test_preview_of_shared_inputs_matches_json_and_changes_only_the_insert():
+    design = example()
+    design["tray"] = design["insert"] = dict(width="79", tolerance="0", source="Common")
+    candidate = proposal(design, "79.8")
+    result = preview(design, candidate)
+    assert result == preview(json.loads(json.dumps(design)), candidate)
+    assert not result["ok"] and result["gap_mm"] == "-0.8"
+    assert result["diff"]["insert.width"] == ["79", "79.8"]
+    assert set(result["diff"]) == {"insert.width", "insert.source"}
+    assert design["tray"]["width"] == design["insert"]["width"] == "79"
