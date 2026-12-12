@@ -135,3 +135,26 @@ def test_drawing_rejects_stale_geometry_and_stale_verdict():
     altered = {**review(example()), "gap_mm": "8"}
     with pytest.raises(ValueError):
         drawing(altered)
+
+
+def test_revision_bound_review_survives_export_but_not_an_edit(tmp_path):
+    from hashlib import sha256
+    from matter_commons.organizer import drawing, example, export, review
+
+    design = example()
+    design["insert"]["source"] = "Trial ± 0.2"
+    payload = (json.dumps(design, sort_keys=True, indent=2) + "\n").encode()
+    report = dict(review(design), revision=sha256(payload).hexdigest())
+    assert drawing(report) == drawing(review(design))
+    export(report, tmp_path / "good")
+    assert json.loads((tmp_path / "good/report.json").read_bytes()) == report
+
+    changed = json.loads(json.dumps(report))
+    changed["design"]["tray"]["source"] = "Revised assumption"
+    for invalid in (changed, dict(report, revision=None), dict(report, extra=True),
+                    dict(report, gap_mm="5"), dict(report, ok=1)):
+        with pytest.raises(ValueError):
+            drawing(invalid)
+        with pytest.raises(ValueError):
+            export(invalid, tmp_path / "bad")
+    assert not (tmp_path / "bad").exists()
