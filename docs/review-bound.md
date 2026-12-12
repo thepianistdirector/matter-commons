@@ -26,10 +26,12 @@ no model or effort declaration. The same-repository check still applies.
 ## Live reader
 
 An issue comment on an open PR or completion of CI or the unprivileged
-metadata notification wakes the trusted default-branch reader. Only a
-single `review-bound` commit status is written per evaluation. The reader
-never executes candidate code or evidence commands. The former dispatch
-channel is limited to read-only plan validation. A dispatch cannot record
+metadata notification wakes the trusted default-branch reader. The
+reader writes to the `review-bound` status on the evaluated head. After
+posting success it checks the PR, target, comments, withdrawal history and
+CI again. If confirmation fails or the evidence changes, it posts a failure
+on that same head. The reader never executes candidate code or evidence
+commands. The former dispatch channel is limited to read-only plan validation. A dispatch cannot record
 a vote or replace the launch check.
 
 Only the repository owner can attest records. Each original, unedited
@@ -38,6 +40,12 @@ JSON object in a fenced `json` block. Never include private reports, credentials
 personal names or session links. Check the private originals before attesting
 anything. The reader verifies bindings and structure, not the contents of
 private receipts. Record withdrawals explicitly and preserve the comment history.
+
+Deleting a marked owner comment or editing its original text records a
+failure with the comment ID. Later evaluations read the full status history
+for that PR and head. Only ordinary approvals posted after the highest such
+ID can count. A removed objection cannot restore an archived sequence.
+An unreadable history blocks success.
 
 For independent approvals include the following fields.
 
@@ -75,7 +83,13 @@ and `quota_evidence_sha256`. Omit `reviewer_model`. Use `kind` equal to
 Only #24 and #26 can use the pinned correction route. Keep all six original
 owner comments in chronological order. Include the exact provider digest
 for each round, the actual verdicts, matching historical body digests and
-all finding IDs. Use `kind` equal to `builder_correction`, `verdict` equal to
+all finding IDs. Each historical `pr_body_sha256` must match the trusted
+registry entry `body_sha256_by_head` for that reviewed head. The current
+registry lacks those originals, so this route remains blocked for both PRs.
+Neither the current description nor agreement between comments can replace
+the originals. Both round-three votes must carry the pinned `evidence_sha256`.
+
+Use `kind` equal to `builder_correction`, `verdict` equal to
 `BUILDER_FIXED` and the same final binding fields. Also include
 
 - `rounds` with three ordered entries containing `round`, `head_sha`,

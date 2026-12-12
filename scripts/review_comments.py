@@ -172,13 +172,12 @@ def archived(rows, subject, number, archive, api):
                     and vote["author_effort"] == subject["author_effort"])
             require(type(vote["round"]) is int and vote["round"] == i
                     and vote["head_sha"] == head and vote["base_sha"] == base)
-            digest(vote["pr_body_sha256"])
-            require(vote["pr_body_sha256"] == rows[step["technical"]]["pr_body_sha256"])
-            if i == 3 and "evidence_sha256" in vote:
+            # Two matching assertions cannot establish the original description.
+            original = pin["body_sha256_by_head"][head] if fixed else subject["pr_body_sha256"]
+            digest(original)
+            require(vote["pr_body_sha256"] == original)
+            if i == 3:
                 require(vote["evidence_sha256"] == pin["digest"])
-            if not fixed:
-                require(vote["pr_body_sha256"] == subject["pr_body_sha256"]
-                        and vote["evidence_sha256"] == pin["digest"])
             receipt = vote["review_id"]
             digest(receipt)
             require(receipt == archive["sources"][str(i)][source] and receipt not in sources)
@@ -206,7 +205,7 @@ def archived(rows, subject, number, archive, api):
     return "Verified historical correction" if fixed else "Verified historical pair"
 
 
-def decision(rows, subject, number, archive, api):
+def decision(rows, subject, number, archive, api, withdrawn=0):
     votes = {}
     for key, row in rows.items():
         if row.get("verdict") == "BUILDER_FIXED" and row.get("head_sha") == subject["head_sha"]:
@@ -231,8 +230,10 @@ def decision(rows, subject, number, archive, api):
             continue
         family(model, row["effort"])
         digest(row["evidence_sha256"])
-        votes[provider] = row["evidence_sha256"]
+        if key > withdrawn:
+            votes[provider] = row["evidence_sha256"]
     if rows and rows[max(rows)].get("mode") == MODE:
+        require(not withdrawn)
         return archived(rows, subject, number, archive, api)
     if len(set(votes.values())) >= 2:
         return "Two independent approvals"
@@ -241,6 +242,32 @@ def decision(rows, subject, number, archive, api):
 
 def stamp(number, subject):
     return f"PR {number} {subject['pr_body_sha256'][:20]} {subject['target_sha'][:16]}"
+
+
+def withdrawal(event, owner, number):
+    if event.get("action") not in ("edited", "deleted"):
+        return None
+    comment = event["comment"]
+    original = event.get("changes", {}).get("body", {}).get("from", comment["body"])
+    if comment["user"]["id"] == owner["id"] and original.lstrip().startswith(MARKER):
+        key = comment["id"]
+        require(type(key) is int and key > 0)
+        return f"PR {number} withdrawn through comment {key}"
+
+
+def withdrawn_through(api, head, number):
+    """Append-only failures can invalidate old votes, never confer approval."""
+    prefix = f"PR {number} withdrawn through comment "
+    cutoff = 0
+    for status in pages(api, f"commits/{head}/statuses?"):
+        if status["context"] != "review-bound" or status["state"] != "failure":
+            continue
+        description = status["description"] or ""
+        if description.startswith(prefix):
+            key = description[len(prefix):]
+            require(re.fullmatch("[1-9][0-9]*", key))
+            cutoff = max(cutoff, int(key))
+    return cutoff
 
 
 def verify(event, trusted, api, post, run_id, archive):
@@ -265,34 +292,55 @@ def verify(event, trusted, api, post, run_id, archive):
     if pr["state"] != "open" or pr["merged"] or event.get("workflow_run", {}).get("head_sha", head) != head:
         return
 
-    state, message = "failure", "Unverified review evidence or CI"
-    try:
-        require(pr["number"] == number)
-        subject = binding(pr, repo, trusted, api)
-        rows = records(api, number, repo["owner"])
-        verdict = decision(rows, subject, number, archive, api)
+    def publish(state, message):
+        data = dict(context="review-bound", state=state, description=message, target_url=RUNS + run_id)
+        response = post(head, data)
+        require(all(response.get(k) == v for k, v in data.items()), "Unconfirmed review status")
+        return state
+
+    def check_pr(current):
+        require(current["number"] == number and current["state"] == "open"
+                and not current["merged"] and current["head"]["sha"] == head)
+        require(current["body"] == pr["body"] and current["base"]["ref"] == pr["base"]["ref"]
+                and current["user"]["id"] == pr["user"]["id"])
+
+    def snapshot(current):
+        check_pr(current)
         matches = [p["number"] for p in pages(api, "pulls?state=open&") if p["head"]["sha"] == head]
-        require(matches == [number] and rows == records(api, number, repo["owner"]))
-        require(subject == binding(pr, repo, trusted, api))
-        if event.get("action") in ("edited", "deleted"):
-            comment = event["comment"]
-            original = event.get("changes", {}).get("body", {}).get("from", comment["body"])
-            require(comment["user"]["id"] != repo["owner"]["id"] or not original.lstrip().startswith(MARKER))
+        require(matches == [number])
+        rows = records(api, number, repo["owner"])
+        cutoff = withdrawn_through(api, head, number)
+        subject = binding(current, repo, trusted, api)
+        return subject, rows, cutoff
+
+    try:
+        removed = withdrawal(event, repo["owner"], number)
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return publish("failure", "Unverified comment event")
+    if removed:
+        # Record the event even if CI or the remaining comments are unreadable.
+        return publish("failure", removed)
+    try:
+        subject, rows, cutoff = original = snapshot(pr)
+        verdict = decision(rows, subject, number, archive, api, cutoff)
+        require(snapshot(api(path)) == original)
+        check_pr(api(path))
         message = verdict + " " + stamp(number, subject)
-        if verdict != MISSING:
-            state = "success"
-    except (KeyError, ValueError, TypeError, IndexError, AttributeError, RuntimeError, subprocess.SubprocessError):
-        pass
-    current = api(path)
-    if current["state"] != "open" or current["merged"] or current["head"]["sha"] != head:
-        return
-    if (pr["body"], pr["base"]["ref"], pr["user"]["id"]) != (
-            current["body"], current["base"]["ref"], current["user"]["id"]):
-        state, message = "failure", "PR changed during verification"
-    data = dict(context="review-bound", state=state, description=message, target_url=RUNS + run_id)
-    response = post(head, data)
-    require(all(response.get(k) == v for k, v in data.items()), "Unconfirmed review status")
-    return state
+    except (KeyError, ValueError, TypeError, IndexError, AttributeError, RuntimeError,
+            OSError, subprocess.SubprocessError):
+        return publish("failure", "Unverified review evidence or CI")
+    if verdict == MISSING:
+        return publish("failure", message)
+
+    try:
+        publish("success", message)
+        require(snapshot(api(path)) == original)
+        require(decision(rows, subject, number, archive, api, cutoff) == verdict)
+        check_pr(api(path))
+    except Exception:
+        # Even a lost POST response can leave a green status on the old head.
+        return publish("failure", "Review status or evidence changed during publication")
+    return "success"
 
 
 def launch(args, api):
