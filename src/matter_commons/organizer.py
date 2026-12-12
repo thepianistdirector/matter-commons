@@ -101,9 +101,18 @@ def review(design):
     return result
 
 
+def _current_review(result):
+    checked = review(result["design"])
+    if not checked["ok"] or checked != result:
+        raise ValueError("Expected a current, passing review")
+    return checked
+
+
 def drawing(result):
-    if not result["ok"]:
-        raise ValueError("A failed design has no fit drawing")
+    return _render(_current_review(result))
+
+
+def _render(result):
     with localcontext(Context(prec=50)):
         return _drawing(result)
 
@@ -148,17 +157,14 @@ def publish_directory(stage, target):
 
 def export(result, destination):
     """Stage a complete set before publishing it to a new, empty directory."""
-    checked = review(result["design"])
-    if not checked["ok"] or checked != result:
-        raise ValueError("Export requires a current, passing review")
-    result = checked
+    result = _current_review(result)
     target = Path(destination)
     with TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp)
         for name, data in [("report", result), ("design", result["design"])]:
             text = json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False)
             (stage / f"{name}.json").write_bytes((text + "\n").encode())
-        (stage / "fit.svg").write_bytes(drawing(result).encode())
+        (stage / "fit.svg").write_bytes(_render(result).encode())
         publish_directory(stage, target)
 
 
