@@ -2,6 +2,14 @@
 
 Use Python 3.11+ in a fresh environment on Linux or macOS. From the repository root on this branch, run `python -m pip install -e .`. This example runs offline after installation.
 
+## Try it in a browser
+
+Run `matter-commons explore organizer.html` and open the new file locally. Choose **Widen** to see the conflict and **Correct** to recover. The slider compares 31 widths from 78 to 81 mm. The diagram exaggerates the difference and labels both limiting values. Save the corrected design or drawing. Replay a downloaded JSON file with `matter-commons organizer --design design.json`.
+
+The self-contained page carries results from the Python engine and works offline. The CLI accepts other widths and custom tolerances.
+
+## Repeat from the terminal
+
 1. Run `matter-commons organizer`. The example tray has an 80 mm opening. The insert is 79 mm wide. Each width may vary by ±0.2 mm. At their limits the pieces leave 0.6 mm total space.
 2. Try `matter-commons organizer --insert 79.8`. The widest insert reaches 80 mm. The opening can be as small as 79.8 mm. Expect `CLEARANCE_CONFLICT`, −0.2 mm and exit 1. The largest nominal width allowed by this rule is 79.6 mm.
 3. Run `matter-commons organizer --insert 79.4 --out review`. Expect 0.2 mm. Open `review/fit.svg` in a browser and inspect `review/report.json` for the full input and decision.
