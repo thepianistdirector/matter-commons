@@ -22,3 +22,11 @@ The Python API is `matter_commons.studio.calculate(operation, **inputs)`. The CL
 The tray and insert are open-ended channels. Depth, height, wall and layout spacing are illustrative assumptions in mm. Only the width has a tolerance check. A closed mesh establishes neither printability on any particular machine nor physical fit.
 
 On Linux with OpenSCAD and FreeCAD Python modules installed, inspect your own trusted export with `PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 scripts/check_prototype.py prototype`. It checks solid counts and volumes using independent readers. Never run an untrusted CAD script.
+
+## What if the requested material is unavailable?
+
+Run `matter-commons studio quote.draft examples/studio/offers.json`. The unselected comparison exits 1. The shops, availability and costs are invented examples in US cents. North has no stock. West appears inexpensive but its wider variation makes the worst gap −0.3 mm. The checker keeps the larger of each design tolerance and the shop assumption.
+
+East costs 1,120 cents for one set and 8,800 for 25. South costs 3,200 and 8,000 respectively. These are setup plus quantity times the price per set. Freight and tax are unknown. The comparison says nothing about material performance.
+
+To select a scenario for a private draft, add `"choose": "East"` to a copy of the top-level object and rerun. The selected material is explicit. The proposal cannot authorize transmission. No network, quote submission or order path exists.
