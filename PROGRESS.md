@@ -9,3 +9,7 @@
 Six calendar windows group eight active wave records across those publications. The five older empty waves retain their history. See the [snapshot](tanduna/quarter-plan.json) and [review cards](docs/quests.md) for all links, including prerequisites named only in instructions. The proposed [long-term copy](tanduna/roadmap.json) is pending publication.
 
 The [original milestones](tanduna/quests.json) preserve issue history. Issues #4–9 correspond to MC-60, MC-71, MC-70, MC-80, MC-78 and MC-61 respectively through their replacement chains. #10 retains MC-08. #11, #14 and #15 have Q1 slices MC-81, MC-67 and MC-83. #12 remains later work. Check each card for narrower related tasks. No open issue implies a claim.
+
+## In review · separate from public completion
+
+[MC-60](https://github.com/thepianistdirector/matter-commons/pull/23) provides unit and lineage checks. The [organizer CLI](https://github.com/thepianistdirector/matter-commons/pull/24) and [offline explorer](https://github.com/thepianistdirector/matter-commons/pull/25) build on it as separate examples. [MC-62](https://github.com/thepianistdirector/matter-commons/pull/26) lists open questions and adds an editor schema. [MC-51](https://github.com/thepianistdirector/matter-commons/pull/27) explains the reference. Check these drafts before starting duplicate work. None reserves a Tanduna claim.

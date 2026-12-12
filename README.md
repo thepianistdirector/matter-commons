@@ -12,7 +12,29 @@ Take a two-piece desk organizer. Its tray opening is 80 mm wide. Both pieces can
 
 These are illustrative assumptions. The rule allows zero total gap. This checks one width only. It tells you nothing about depth, material or physical performance.
 
-**Available on main at [17e082e](https://github.com/thepianistdirector/matter-commons/commit/17e082ee08cb775f48caa3ec55d3c92c1d13790f)** · A Python CLI validates a written specification. The organizer above is a worked calculation. Interactive editing, fit reports and portable design exports are [development goals](ROADMAP.md).
+**Available on main at [17e082e](https://github.com/thepianistdirector/matter-commons/commit/17e082ee08cb775f48caa3ec55d3c92c1d13790f)** · A Python CLI validates a written specification. The [organizer demo](https://github.com/thepianistdirector/matter-commons/pull/25) is in review. To try it now, use the demo checkout below. It includes the fit engine and portable exports.
+
+## Try the organizer in review
+
+From an empty parent directory with Python 3.11+ on Linux or macOS, run
+
+```sh
+git clone --branch feature/organizer-explorer https://github.com/thepianistdirector/matter-commons.git
+cd matter-commons
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+matter-commons explore organizer.html
+```
+
+Open `organizer.html` locally. Select **Widen**, then **Correct**. Save the JSON and SVG. [Reopen the design in the CLI](https://github.com/thepianistdirector/matter-commons/blob/9cd7b35cb3ac7f512a62af1fb4d24e1896c7f99c/docs/organizer.md) and compare the results.
+
+<details>
+<summary>Preview the conflict in the draft</summary>
+
+![Two pieces with a 0.2 mm overlap and a suggested maximum insert width of 79.6 mm](docs/assets/organizer-review.png)
+
+</details>
 
 ## How to run
 
@@ -31,17 +53,24 @@ Expect **14 requirements, 13 measurable, 1 unresolved and 4 physical tests requi
 Try a failure without editing the source. The following command should exit 1 and identify a missing rationale.
 
 ```sh
-python -c 'import json,pathlib,tempfile,subprocess
-spec=json.loads(pathlib.Path("specs/env-sensor-v1/spec.json").read_text())
-next(r for r in spec["requirements"] if r["status"]=="unresolved").pop("unresolved_rationale")
-with tempfile.TemporaryDirectory() as d:
-    p=pathlib.Path(d)/"copy.json"
-    p.write_text(json.dumps(spec))
-    raise SystemExit(subprocess.call(["matter-commons","validate-spec",str(p)]))'
+python - <<'PYTHON'
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+spec = json.loads(Path("specs/env-sensor-v1/spec.json").read_text())
+question = next(r for r in spec["requirements"] if r["status"] == "unresolved")
+del question["unresolved_rationale"]
+with tempfile.TemporaryDirectory() as folder:
+    copy = Path(folder) / "copy.json"
+    copy.write_text(json.dumps(spec))
+    raise SystemExit(subprocess.call(["matter-commons", "validate-spec", str(copy)]))
+PYTHON
 ```
 
 ## How to contribute
 
-Start with **MC-51**. Compare the requirement IDs in the JSON file with a plain-language guide. Write a test that catches an invented ID. Check [availability on Tanduna](https://tanduna.com/projects/matter-commons/quests) first, then follow the [quest cards](docs/quests.md) and [pull request guide](CONTRIBUTING.md).
+Try **MC-63**. Write a test that catches a nonexistent setup command in a copy of the contribution guide. Check [availability on Tanduna](https://tanduna.com/projects/matter-commons/quests) first, then follow the [quest cards](docs/quests.md) and [pull request guide](CONTRIBUTING.md).
 
 [Progress](PROGRESS.md) · [Review gates](BLOCKERS.md) · [12-month roadmap](ROADMAP.md) · [AGPL-3.0](LICENSE)

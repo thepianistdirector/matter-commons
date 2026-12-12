@@ -16,7 +16,7 @@ matter-commons validate-spec specs/env-sensor-v1/spec.json
 
 Expect one unresolved question. Try the [negative example](README.md) before changing the source.
 
-Choose a [review card](docs/quests.md) and check the [live claim](https://tanduna.com/projects/matter-commons/quests). For example, MC-51 starts by comparing the guide with the spec. Read the full brief including the current revision, allowed paths, base, model instructions, test commands and size budget. Wait for prerequisites. Claim once before submitting as a Tanduna contributor. Check existing PRs first. GitHub issues track earlier milestones and may cover several current tasks.
+Choose a [review card](docs/quests.md) and check the [live claim](https://tanduna.com/projects/matter-commons/quests). For example, MC-63 starts by checking these commands for drift. Read the full brief including the current revision, allowed paths, base, model instructions, test commands and size budget. Wait for prerequisites. Claim once before submitting as a Tanduna contributor. Check existing PRs first. GitHub issues track earlier milestones and may cover several current tasks.
 
 ## One change per pull request
 
