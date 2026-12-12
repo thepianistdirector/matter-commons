@@ -18,7 +18,7 @@ Use `fit.check` on 79.8 mm with an 80 mm opening and ±0.2 mm on each piece. Exp
 
 ## Wave 4 · Reopen both parts
 
-Export editable OpenSCAD, STEP exchange geometry and a 3MF prototype from one accepted design. First compare the opening and insert with a native reader. Confirm two closed solids, units, reproducible output and an editable parameter. Stop on invalid geometry. MC-68–75 retain their enclosure, KiCad and native verification work. No physical result follows from a valid file.
+Export editable OpenSCAD, STEP exchange geometry and a 3MF prototype from one accepted design. First compare the opening and insert with a native reader. Confirm two closed solids, units, reproducible output and an editable parameter. Measure the interior span at mid-length and mid-height in each imported model. A single section cannot establish fit everywhere. Stop on invalid geometry. MC-68–75 retain their enclosure, KiCad and native verification work. No physical result follows from a valid file.
 
 ## Wave 5 · Recover from a sourcing failure
 
@@ -30,7 +30,7 @@ Record the revision, both observed widths, instrument, source and uncertainty. F
 
 ## Review the organizer drafts
 
-Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/f934795f6c389889b36d844982d014fd0dc45fa5/docs/feedback.md) uses hypothetical data.
+Use the [demo checkout](../README.md) from #35. For the first three steps, run `pytest tests/test_feedback.py tests/test_agent_review.py`. For the last three, run `pytest tests/test_prototype.py tests/test_quotes.py tests/test_packet.py tests/test_rebuild.py`. Check the [six example requests](https://github.com/thepianistdirector/matter-commons/blob/173c9e25090aba872bb38164cf5c2dc87c7ccdbb/docs/agent.md) with `pytest tests/test_studio_protocol.py` after installing the dev extra. The [walkthrough](https://github.com/thepianistdirector/matter-commons/blob/173c9e25090aba872bb38164cf5c2dc87c7ccdbb/docs/feedback.md) uses hypothetical data.
 
 ## One operation, several clients
 

@@ -169,3 +169,14 @@ def test_historical_target_is_distinct_from_the_offline_pilot():
     roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
     assert "Compress 8 weeks" in instructions and "into 10 minutes" in instructions
     assert "Historical target" in roadmap and "offline pilot" in roadmap
+    project = _load(REPO_ROOT / "tanduna/quests.json")["project"]
+    assert project["status"].startswith("Historical milestone map")
+    assert project["north_star"].startswith("Compress 8 weeks of industrial hardware engineering into 10 minutes")
+
+
+def test_review_guides_preserve_author_relative_independence():
+    for name in ("CONTRIBUTING.md", "BLOCKERS.md"):
+        guide = (REPO_ROOT / name).read_text()
+        assert "For OpenAI-authored work" in guide
+        assert "Opus 5.5" in guide and "Gemini 4 Neon" in guide
+        assert "author’s own family" in guide
