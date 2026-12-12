@@ -41,3 +41,9 @@ matter-commons verify-packet workshop
 A workshop receives the two neutral solids, OpenSCAD, 3MF, BOM, dimensions, editable input, assumed fit and request draft. Review source labels before sharing. The comparison, competitors and prices stay local. The design file holds the original nominal data. The fit file describes the selected shop scenario and can carry wider tolerances.
 
 Change `view` in a copy to `cost` for quantities and selected totals only, or `run` for quantity options and materials without pricing. Each view includes a Markdown guide and versioned SHA-256 manifest. These are offline files for a reviewer with or without MCP. No files are sent. A local comparison with the manifest detects drift. It provides no signature or trust guarantee. Never execute untrusted files.
+
+## Replay in a browser
+
+Run `matter-commons workbench review.html` on this branch and open the file offline. The five steps replay the wrong suggestion, correction, synthetic readings, estimated redesign and offline quotes above. Use **Nest pieces** to inspect the arrangement. Expand the evidence to see the numbers behind each decision.
+
+Select a shop and view before saving a ZIP. The quantity selector compares totals. Each ZIP retains all three quantities. The page contains the full demonstration, so share only the selected ZIP after checking its contents. This is a guided example with precomputed local results. Custom designs and agent replies use [the local API or CLI](agent.md).
