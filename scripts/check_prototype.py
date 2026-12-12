@@ -12,20 +12,35 @@ import Mesh
 import Part
 
 
+def verify_component(source, component, part, wall):
+    box = component.BoundBox
+    width, length, height = part["width"], part["length"], part["height"]
+    expected = wall * length * (width + 2 * (height - wall))
+    for measured, target in zip((box.XLength, box.YLength, box.ZLength), (width, length, height)):
+        if not math.isclose(measured, target, abs_tol=0.0002):
+            raise ValueError(f"{source} {part['name']} dimension {measured} differs from {target}")
+    if not math.isclose(component.Volume, expected, rel_tol=1e-5):
+        raise ValueError(f"{source} {part['name']} volume mismatch")
+    print(source, part["name"], "volume", round(component.Volume, 4))
+
+
 def check(directory):
     dimensions = json.loads((directory / "dimensions.json").read_text())
     print("FreeCAD", ".".join(FreeCAD.Version()[:3]))
-    total = 0
-    for part in dimensions["parts"]:
-        width, length, height = part["width"], part["length"], part["height"]
-        wall = dimensions["wall"]
-        expected = wall * length * (width + 2 * (height - wall))
-        shape = Part.read(str(directory / (part["name"] + ".step")))
-        assert shape.isValid() and len(shape.Solids) == 1
-        assert math.isclose(shape.Volume, expected)
-        assert math.isclose(shape.BoundBox.XLength, width)
-        total += expected
-        print(part["name"], "STEP volume", round(shape.Volume, 4))
+    design = json.loads((directory / "design.json").read_text())
+    parts = dimensions["parts"]
+    wall = dimensions["wall"]
+    if [p["name"] for p in parts] != ["tray", "insert"] or wall != 2:
+        raise ValueError("Unexpected organizer section")
+    for part in parts:
+        name = part["name"]
+        expected = float(design[name]["width"]) + (2 * wall if name == "tray" else 0)
+        if not math.isclose(part["width"], expected):
+            raise ValueError(f"{name} differs from the accepted design")
+        shape = Part.read(str(directory / (name + ".step")))
+        if not shape.isValid() or len(shape.Solids) != 1:
+            raise ValueError(f"Expected one valid {name} solid")
+        verify_component("STEP", shape, part, wall)
     with TemporaryDirectory() as temp:
         script = Path(temp) / "mesh.scad"
         script.write_text('import(' + json.dumps(str(directory / "organizer.3mf")) + ');')
@@ -33,9 +48,12 @@ def check(directory):
             output = source.name + ".stl"
             subprocess.run(["openscad", "-o", output, str(source)], cwd=temp, check=True)
             mesh = Mesh.Mesh(str(Path(temp) / output))
-            assert mesh.isSolid() and mesh.countComponents() == 2
-            assert math.isclose(mesh.Volume, total, rel_tol=1e-5)
-            print(source.name, "combined volume", round(mesh.Volume, 4))
+            components = sorted(mesh.getSeparateComponents(), key=lambda c: c.BoundBox.XMin)
+            if len(components) != 2 or not all(c.isSolid() for c in components):
+                raise ValueError("Expected two closed components")
+            print(source.name, "components", len(components))
+            for component, part in zip(components, parts):
+                verify_component(source.name, component, part, wall)
 
 
 if __name__ == "__main__":

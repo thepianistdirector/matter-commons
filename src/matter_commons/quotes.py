@@ -7,6 +7,7 @@ from copy import deepcopy
 from decimal import Decimal
 
 from .organizer import _mm, review
+from .prototype import has_interior
 
 
 def _name(value):
@@ -56,6 +57,12 @@ def draft(design, material, quantities, offers, choose=None):
         setup, price = offer["setup_cents"], offer["set_cents"]
         _positive((setup, price), minimum=0)
         tolerance = _mm(offer["width_tolerance_mm"], "width_tolerance_mm")
+        if not has_interior(Decimal(design["insert"]["width"])):
+            option["reason"] = "ASM-SECTION"
+            continue
+        if any(tolerance >= Decimal(design[k]["width"]) for k in ("tray", "insert")):
+            option["reason"] = "INVALID_TOLERANCE"
+            continue
         candidate = deepcopy(design)
         for key in ("tray", "insert"):
             piece = candidate[key]
@@ -87,6 +94,7 @@ def documents(result):
     rows.writerow(["part", "material", "units_per_set", "drawing", "revision"])
     for name in ("tray", "insert"):
         rows.writerow([name, selected["material"], 1, name + ".step", result["revision"]])
+    effective = selected["fit"]["design"]
     counts = ", ".join(map(str, result["quantities"]))
     text = f"""# Request for quotation · private draft
 
@@ -95,7 +103,8 @@ Please quote {counts} sets separately in {selected['material']}. List setup, uni
 lead time, material assumptions, freight and taxes separately. Flag unavailable stock.
 
 Dimensions in mm. See the two STEP solids and the source for nominal geometry.
-The assumed width variation is ±{selected['width_tolerance_mm']} mm per piece.
+Shop assumption ±{selected['width_tolerance_mm']} mm per piece.
+Effective fit tolerances are tray ±{effective['tray']['tolerance']} mm and insert ±{effective['insert']['tolerance']} mm.
 Confirm achievable tolerances and identify any changes before work begins.
 Other tolerances, finish and delivery terms are open. Fit is analytical only.
 

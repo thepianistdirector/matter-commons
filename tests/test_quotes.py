@@ -64,3 +64,26 @@ def test_draft_documents_do_not_leak_competing_offers(request_data):
     assert b"1, 50 sets" in files["request.md"]
     assert b"PETG" in files["materials.csv"] and b"PLA" not in files["materials.csv"]
     assert b"11000" not in files["request.md"]
+
+
+def test_document_distinguishes_shop_and_effective_tolerances(request_data):
+    from matter_commons.quotes import documents
+
+    request_data["design"]["tray"]["tolerance"] = "0.4"
+    request_data["offers"][2]["width_tolerance_mm"] = "0.1"
+    proposal = calculate("quote.draft", **request_data, choose="C")
+    text = documents(proposal)["request.md"].decode()
+    assert "Shop assumption ±0.1 mm" in text
+    assert "tray ±0.4 mm" in text and "insert ±0.2 mm" in text
+
+
+def test_impossible_offer_does_not_hide_valid_alternatives(request_data):
+    request_data["offers"][1]["width_tolerance_mm"] = "80"
+    result = calculate("quote.draft", **request_data, choose="C")
+    assert result["ok"] and result["options"][1]["reason"] == "INVALID_TOLERANCE"
+
+
+def test_width_without_interior_cannot_be_selected(request_data):
+    request_data["design"]["insert"]["width"] = "3.7"
+    result = calculate("quote.draft", **request_data, choose="C")
+    assert not result["ok"] and result["options"][2]["reason"] == "ASM-SECTION"
