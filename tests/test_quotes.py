@@ -87,3 +87,44 @@ def test_width_without_interior_cannot_be_selected(request_data):
     request_data["design"]["insert"]["width"] = "3.7"
     result = calculate("quote.draft", **request_data, choose="C")
     assert not result["ok"] and result["options"][2]["reason"] == "ASM-SECTION"
+
+
+@pytest.fixture
+def east():
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "examples/studio/offers.json"
+    return calculate("quote.draft", **json.loads(path.read_bytes()), choose="East")
+
+
+@pytest.mark.parametrize("replacement", ["West", "South", "North"])
+def test_documents_reject_replaced_selection(east, replacement):
+    from matter_commons.quotes import documents
+
+    options = {offer["shop"]: offer for offer in east["options"]}
+    assert options["West"]["fit"]["gap_mm"] == "-0.3"
+    east["selected"] = options[replacement]
+    with pytest.raises(ValueError):
+        documents(east)
+
+
+@pytest.mark.parametrize("change", ["fit", "tolerance", "revision", "quantity", "stock"])
+def test_documents_recheck_the_selected_scenario(east, change):
+    import json
+    from matter_commons.quotes import documents
+
+    assert documents(json.loads(json.dumps(east))) == documents(east)
+    selected = east["selected"]
+    if change == "fit":
+        selected["fit"]["design"]["insert"]["width"] = "79.9"
+    elif change == "tolerance":
+        selected["width_tolerance_mm"] = "0.9"
+    elif change == "revision":
+        east["revision"] = "0" * 64
+    elif change == "quantity":
+        east["quantities"][0] = 3
+    else:
+        selected["available"] = False
+    with pytest.raises(ValueError):
+        documents(east)
