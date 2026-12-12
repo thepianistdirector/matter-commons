@@ -32,3 +32,4 @@ All strategic decisions below are recorded by Lucas (owner) on 2026-12-08:
 - Run `pytest` on GitHub Actions CI (`ubuntu-latest`) or remote Linux runners—never heavy test suites on a local laptop.
 - Keep `ROADMAP.md`, `PROGRESS.md`, `BLOCKERS.md`, and `tanduna/quests.json` (plus matching GitHub `quest` issues) synchronized as milestones land.
 - Cross-family PR review allowlist lives in `.github/review-models.json`.
+- For current OpenAI work, use exactly `gpt-6.3-astra` at high effort or higher. The allowlist records providers only. Verify effort, authorship and independent cross-family review against the current head SHA separately. Preserve historical attribution as recorded.

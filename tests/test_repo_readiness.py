@@ -24,6 +24,24 @@ def test_required_contributor_files_exist() -> None:
     assert not missing, f"Missing required contributor-readiness files: {missing}"
 
 
+def test_review_models_use_exact_ids_and_distinct_provider_families() -> None:
+    path = REPO_ROOT / ".github/review-models.json"
+    models = json.loads(path.read_text(encoding="utf-8"))
+    assert models == {
+        "claude-opus-5-5": "anthropic",
+        "gpt-6.3-astra": "openai",
+        "gemini-4-neon": "google",
+        "gemini-4-neon-high": "google",
+        "gemini-4-neon-medium": "google",
+    }
+    for alias in ("gpt-6.2-astra", "gpt", "gpt-6.3", "gpt-6.3-astra-low", "GPT-6.3-ASTRA"):
+        assert alias not in models
+
+    # Different effort labels must never imply independent providers.
+    assert models["gemini-4-neon-high"] == models["gemini-4-neon-medium"]
+    assert models["gpt-6.3-astra"] != models["claude-opus-5-5"]
+
+
 def test_license_is_agpl_v3() -> None:
     text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "GNU AFFERO GENERAL PUBLIC LICENSE" in text
