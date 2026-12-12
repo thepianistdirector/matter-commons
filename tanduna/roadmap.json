@@ -1,5 +1,5 @@
 {
-  "vision": "Can a second person explain why a change fits? Start with a desk organizer, a tray and a removable insert. Show the worst gap, trace both widths to a source and let a reviewer reopen the file. Extend the same workflow to editable models, parts lists and design changes. Today the CLI validates a written specification. The milestones below are targets. No physical build, time saving or manufacturing result is claimed.",
+  "vision": "Start with two pieces on a desk. By 2036, anyone should be able to describe a product, compare editable designs, hold a working prototype and repair it years after the original supplier disappears. A maker and a company should be able to use the same open studio. The first test is whether someone else can explain and correct a fit failure. The reference sensor tests the whole chain from enclosure and electronics to sourcing and measured feedback. These are targets. Main validates a specification. The organizer is in review.",
   "horizons": [
     {
       "label": "5 years",
@@ -21,11 +21,12 @@
     },
     {
       "label": "12 months",
-      "summary": "By November 2027 a reviewer can change an input, question a result and rebuild the package offline.",
+      "summary": "By 30 November 2027, an independent team should be able to rebuild the MC-ENV-01 environmental sensor files from a pinned package, reproduce a fit conflict and compare the prediction with a documented prototype observation.",
       "goals": [
-        "Replay the organizer, the existing reference and one new desk accessory from documented inputs.",
-        "Have three independent reviewers reproduce the same hashes and the same deliberate failure.",
-        "Publish tool versions, commands and raw results before drawing any timing conclusions."
+        "Keep the organizer and card holder as portability examples. Use the sensor to test the full workflow.",
+        "Have three independent reviewers reproduce the sensor hashes and the same deliberate failure on two clean machines.",
+        "Record tool versions, commands, raw results and any discrepancy between predicted and measured fit.",
+        "Two independent builds must each report revision, predicted fit, measured fit, uncertainty and discrepancies. Record shortfalls even when the files reproduce."
       ]
     }
   ],
@@ -34,44 +35,48 @@
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
       "theme": "Explain a fit conflict and export the evidence",
-      "summary": "A contributor widens an insert, sees the deficit and shares the corrected drawing. Apply the same traceability to the existing environmental sensor reference.",
+      "summary": "A contributor widens the organizer insert and shares a corrected drawing. For MC-ENV-01, trace the enclosure, board and parts list to the same revision.",
       "goals": [
         "Reproduce total gaps of 0.6, −0.2 and 0.2 mm for the organizer.",
         "Trace every critical dimension to a requirement or assumption and reject an orphan.",
-        "Rebuild editable OpenSCAD, FreeCAD and KiCad sources and a parts list twice. Match hashes and isolate four seeded faults."
+        "Rebuild editable OpenSCAD, FreeCAD and KiCad sources and a parts list twice. Match hashes and isolate four seeded faults.",
+        "Propose two editable organizer variants from a need. Reject one wrong suggestion, keep the human correction and export native parameters, STEP, 3MF and a materials CSV."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
       "theme": "Turn a short brief into a reviewable proposal",
-      "summary": "A designer can ask for a different layout and inspect which dimensions would change before accepting it.",
+      "summary": "An engineer reviews a proposed change to the sensor and sees its effect on the enclosure, board and parts list before accepting it.",
       "goals": [
-        "Generate proposals for two desk layouts and explain an impossible pair of constraints by ID.",
-        "Show affected files and checks before applying. Preserve all original bytes on rejection.",
-        "Have three newcomers reproduce the example using only the guide."
+        "By 31 May, open the editable enclosure and KiCad board in their native tools and reconcile every board reference with the parts list.",
+        "Run the manufacturing rules and four computed fit checks on the reference and compact variant. Reject an incompatible edit without changing the source files.",
+        "Have three newcomers reproduce the example using only the guide.",
+        "Compare motion and assembly assumptions for a folding music stand. Check the same proposal through two independent clients and preserve the editable electronics."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
       "theme": "Review sources and costs offline",
-      "summary": "A reviewer compares two dated sample catalogs and examines a draft handoff without contacting a supplier.",
+      "summary": "A reviewer traces the sensor parts list to dated sourcing evidence and compares two offline manufacturing options.",
       "goals": [
-        "Flag every missing license, stale source and changed catalog entry in the fixture set.",
-        "Compare two offline quote examples and record assumptions separately from measurements.",
-        "Block unsigned or modified payloads in tests. Keep all outbound actions disabled."
+        "By 31 August, give each line a dated source and lifecycle status or an explicit gap. Flag missing licenses, stale data and changed catalog entries.",
+        "Compare two offline quote examples against the same revision. Show which manufacturing rules differ and identify any unsupported process.",
+        "Block unsigned or modified payloads in tests. Keep all outbound actions disabled.",
+        "Switch agents mid-revision, reject a stale change and recover offline. Recheck a substitute when a quoted material becomes unavailable."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
       "theme": "Reopen a design on another machine",
-      "summary": "A second team can reconstruct the organizer, a card holder and the reference from portable packages.",
+      "summary": "An independent team reopens the sensor package and checks a computed clearance against separately recorded physical evidence.",
       "goals": [
-        "Verify a versioned .mcpack manifest on two clean machines and reject tampering before extraction.",
-        "Round-trip provenance, units, tool versions and licenses for all three examples.",
-        "Publish a conformance suite and compare predictions with separately labelled observations where available."
+        "By 31 October, compare one predicted clearance with a measured value from the same prototype revision. Record units, method, uncertainty and source. Keep missing evidence marked unmeasured.",
+        "Record any discrepancy as a proposed tolerance change. Preserve the original prediction and rerun the fit report before accepting a revision.",
+        "By 30 November, rebuild the versioned .mcpack on two clean machines, compare hashes and reproduce one seeded fault. Reject tampering before extraction.",
+        "Seek two independent physical sensor builds. Have an outside contributor extend the workflow and report the evidence for each build separately."
       ]
     }
   ]

@@ -69,6 +69,12 @@ with tempfile.TemporaryDirectory() as folder:
 PYTHON
 ```
 
+## From the organizer to a sensor
+
+[Follow the design through six demos](docs/studio.md). Our 2036 goal is an open product engineering studio where you can describe an object, compare designs, build it and repair it after a supplier disappears. Keep the editable parametric source alongside STEP, 3MF and the bill of materials.
+
+The [2027 pilot](ROADMAP.md) follows one MC-ENV-01 revision through an editable enclosure, a KiCad board, a sourced parts list and manufacturing checks. By 30 November, an independent team should reproduce the files and a deliberate conflict. A computed gap is a prediction. Comparing it with a documented prototype measurement is a separate target. All four physical tests remain unrun.
+
 ## How to contribute
 
 Try **MC-63**. Write a test that catches a nonexistent setup command in a copy of the contribution guide. Check [availability on Tanduna](https://tanduna.com/projects/matter-commons/quests) first, then follow the [quest cards](docs/quests.md) and [pull request guide](CONTRIBUTING.md).

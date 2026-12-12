@@ -131,3 +131,14 @@ def test_public_targets_match_the_roadmap():
         assert quarter["theme"] in roadmap
         for goal in quarter["goals"]:
             assert goal in roadmap
+
+
+def test_studio_pilot_preserves_the_sensor_and_portable_source():
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text()
+    guide = (REPO_ROOT / "docs/studio.md").read_text()
+    for target in ("2029", "2031", "2036", "MC-ENV-01", "30 November 2027", "two independent"):
+        assert target in roadmap
+    for i in range(1, 7):
+        assert guide.count(f"## Wave {i} ") == 1
+    for item in ("OpenSCAD", "STEP", "3MF", "CSV", "MC-74", "stale", "MCP"):
+        assert item in guide

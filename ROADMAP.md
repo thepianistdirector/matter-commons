@@ -1,16 +1,19 @@
 # Roadmap · December 2026 to November 2027
 
-Can a second person explain why a change fits? Start with a desk organizer, a tray and a removable insert. Show the worst gap, trace both widths to a source and let a reviewer reopen the file. Extend the same workflow to editable models, parts lists and design changes. Today the CLI validates a written specification. The milestones below are targets. No physical build, time saving or manufacturing result is claimed.
+Start with two pieces on a desk. By 2036, anyone should be able to describe a product, compare editable designs, hold a working prototype and repair it years after the original supplier disappears. A maker and a company should be able to use the same open studio. The first test is whether someone else can explain and correct a fit failure. The reference sensor tests the whole chain from enclosure and electronics to sourcing and measured feedback. These are targets. Main validates a specification. The organizer is in review.
+
+[Follow the six organizer demos](docs/studio.md) alongside the published sensor work. The Q1 delivery windows stay anchored to December 2026. The independent pilot closes on 30 November 2027.
 
 The first audience is a designer and a reviewer sharing a file. Senior mechanical and electronics engineers can use the existing reference to test whether the same reasoning survives multiple tools. One click is a future interaction goal. Purchasing and manufacturing handoffs require explicit human approval. Regulated certification and safety-critical sign-off are excluded.
 
 ## Q1 · Dec 2026–Feb 2027 · Explain a fit conflict and export the evidence
 
-A contributor widens an insert, sees the deficit and shares the corrected drawing. Apply the same traceability to the existing environmental sensor reference.
+A contributor widens the organizer insert and shares a corrected drawing. For MC-ENV-01, trace the enclosure, board and parts list to the same revision.
 
 - Reproduce total gaps of 0.6, −0.2 and 0.2 mm for the organizer.
 - Trace every critical dimension to a requirement or assumption and reject an orphan.
 - Rebuild editable OpenSCAD, FreeCAD and KiCad sources and a parts list twice. Match hashes and isolate four seeded faults.
+- Propose two editable organizer variants from a need. Reject one wrong suggestion, keep the human correction and export native parameters, STEP, 3MF and a materials CSV.
 
 ### Six demos · [Review all 31 quests](docs/quests.md)
 
@@ -25,37 +28,47 @@ The last window crosses into March by one day. The organizer is a separate demon
 
 ## Q2 · Mar–May 2027 · Turn a short brief into a reviewable proposal
 
-A designer can ask for a different layout and inspect which dimensions would change before accepting it.
+An engineer reviews a proposed change to the sensor and sees its effect on the enclosure, board and parts list before accepting it.
 
-- Generate proposals for two desk layouts and explain an impossible pair of constraints by ID.
-- Show affected files and checks before applying. Preserve all original bytes on rejection.
+- By 31 May, open the editable enclosure and KiCad board in their native tools and reconcile every board reference with the parts list.
+- Run the manufacturing rules and four computed fit checks on the reference and compact variant. Reject an incompatible edit without changing the source files.
 - Have three newcomers reproduce the example using only the guide.
+- Compare motion and assembly assumptions for a folding music stand. Check the same proposal through two independent clients and preserve the editable electronics.
 
 ## Q3 · Jun–Aug 2027 · Review sources and costs offline
 
-A reviewer compares two dated sample catalogs and examines a draft handoff without contacting a supplier.
+A reviewer traces the sensor parts list to dated sourcing evidence and compares two offline manufacturing options.
 
-- Flag every missing license, stale source and changed catalog entry in the fixture set.
-- Compare two offline quote examples and record assumptions separately from measurements.
+- By 31 August, give each line a dated source and lifecycle status or an explicit gap. Flag missing licenses, stale data and changed catalog entries.
+- Compare two offline quote examples against the same revision. Show which manufacturing rules differ and identify any unsupported process.
 - Block unsigned or modified payloads in tests. Keep all outbound actions disabled.
+- Switch agents mid-revision, reject a stale change and recover offline. Recheck a substitute when a quoted material becomes unavailable.
 
 ## Q4 · Sep–Nov 2027 · Reopen a design on another machine
 
-A second team can reconstruct the organizer, a card holder and the reference from portable packages.
+An independent team reopens the sensor package and checks a computed clearance against separately recorded physical evidence.
 
-- Verify a versioned .mcpack manifest on two clean machines and reject tampering before extraction.
-- Round-trip provenance, units, tool versions and licenses for all three examples.
-- Publish a conformance suite and compare predictions with separately labelled observations where available.
+- By 31 October, compare one predicted clearance with a measured value from the same prototype revision. Record units, method, uncertainty and source. Keep missing evidence marked unmeasured.
+- Record any discrepancy as a proposed tolerance change. Preserve the original prediction and rerun the fit report before accepting a revision.
+- By 30 November, rebuild the versioned .mcpack on two clean machines, compare hashes and reproduce one seeded fault. Reject tampering before extraction.
+- Seek two independent physical sensor builds. Have an outside contributor extend the workflow and report the evidence for each build separately.
 
 ## Beyond the quarter plan
 
+- **2029** · Two independent workshops reproduce equivalent products with local substitutions and document the differences.
+- **2031** · Transfer a product line to a new supplier and recover a compatible replacement after a part disappears.
+- **2036** · A musician can take a folding stand from a backpack constraint to a working object, share the sources and reopen them years later for repair. A company can use the same records across a supply chain.
+
 ### 12 months
 
-By November 2027 a reviewer can change an input, question a result and rebuild the package offline.
+By 30 November 2027, an independent team should be able to rebuild the MC-ENV-01 environmental sensor files from a pinned package, reproduce a fit conflict and compare the prediction with a documented prototype observation.
 
-- Replay the organizer, the existing reference and one new desk accessory from documented inputs.
-- Have three independent reviewers reproduce the same hashes and the same deliberate failure.
-- Publish tool versions, commands and raw results before drawing any timing conclusions.
+- Keep the organizer and card holder as portability examples. Use the sensor to test the full workflow.
+- Have three independent reviewers reproduce the sensor hashes and the same deliberate failure on two clean machines.
+- Record tool versions, commands, raw results and any discrepancy between predicted and measured fit.
+- Two independent builds must each report revision, predicted fit, measured fit, uncertainty and discrepancies. Record shortfalls even when the files reproduce.
+
+A matching hash establishes file reproducibility. Physical validation requires a separate measurement record. Without one, the pilot remains open even if the rebuild passes.
 
 ### 3 years
 
@@ -79,12 +92,24 @@ The [original issue map](tanduna/quests.json) uses these anchors. Check [progres
 
 ## M1 · Inputs and lineage · Q1
 
+MC-01 supplies the reference. MC-25, MC-51 and MC-60–66 connect its record, explanations, evidence and source IDs.
+
 ## M2 · Editable files and rule catalogs · Q1–Q2
+
+MC-64 and MC-68–71 supply editable files. MC-08, MC-75 and MC-76 cover the rule catalog, native checks and manufacturing report.
 
 ## M3 · Fit and change review · Q1
 
+MC-72–74 compute fit. MC-77, MC-78 and MC-80 explain and review edits. MC-85 gathers evidence for review.
+
 ## M4 · Proposal generation · Q2
+
+MC-67 and MC-81 cover the Q1 budget and range checks. The broader MC-11 and MC-09 goals still need the Q2 sensor pilot.
 
 ## M5 · Human review of sourcing · Q3
 
+MC-61 and MC-79 supply catalog provenance. MC-10 tracks the later sourcing handoff. The Q3 comparison stays offline.
+
 ## M6 · Portable evidence · Q4
+
+MC-82–87 cover builds, transfer, variants, review and release preparation. MC-83 covers only the archive portion of MC-12. The measured comparison and independent rebuild remain separate targets.

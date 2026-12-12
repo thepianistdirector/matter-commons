@@ -1,5 +1,7 @@
 # Pick a reviewable change
 
+[See how the organizer demos relate to these contracts](studio.md). A proposal, an analytical check and a physical measurement are separate records.
+
 [Check live availability](https://tanduna.com/projects/matter-commons/quests) before starting. The first seven cards were open on 11 December. All others were waiting. No claim is reserved by this page.
 
 Each linked brief controls the revision, full acceptance checks, path limits, base, tools and size. Below are the first failing test, review focus and exact proof commands to run **after** implementation. Run each command separately from the repository root in an activated development environment. Some test files are deliverables.
