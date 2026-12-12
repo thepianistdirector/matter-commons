@@ -5,6 +5,7 @@ import re
 from copy import deepcopy
 from dataclasses import asdict
 from decimal import Context, Decimal, localcontext
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
@@ -101,9 +102,21 @@ def review(design):
     return result
 
 
+def encoded(value):
+    """Canonical bytes used for portable design revisions."""
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def revision(design):
+    _validate(design)
+    return sha256(encoded(design)).hexdigest()
+
+
 def _current_review(result):
     checked = review(result["design"])
-    if not checked["ok"] or checked != result:
+    if "revision" in result:
+        checked["revision"] = revision(checked["design"])
+    if result.get("ok") is not True or not checked["ok"] or checked != result:
         raise ValueError("Expected a current, passing review")
     return checked
 
