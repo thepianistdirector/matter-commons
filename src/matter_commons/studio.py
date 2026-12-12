@@ -6,6 +6,9 @@ from copy import deepcopy
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .prototype import prototype
 
 from .organizer import _fmt, _mm, _unique, _validate, review
 
@@ -75,10 +78,13 @@ def reconcile(design, observation):
     }
 
 
+EXPORTS = {"prototype.export": prototype}
 OPERATIONS = {"fit.check": check, "design.compare": compare, "fit.reconcile": reconcile}
 
 
 def calculate(operation, **inputs):
+    if operation in EXPORTS:
+        return EXPORTS[operation](**deepcopy(inputs))
     if operation not in OPERATIONS:
         raise ValueError("Unknown operation")
     return OPERATIONS[operation](**deepcopy(inputs))
@@ -92,9 +98,28 @@ def read_inputs(path):
     return inputs
 
 
+def write_new(files, destination):
+    target = Path(destination)
+    with TemporaryDirectory(dir=target.parent) as folder:
+        stage = Path(folder)
+        for name, data in files.items():
+            if Path(name).name != name or name in ("", ".", ".."):
+                raise ValueError("Expected a single file name")
+            (stage / name).write_bytes(data)
+        target.mkdir()
+        stage.rename(target)
+
+
 def run(args):
     try:
         result = calculate(args.operation, **read_inputs(args.path))
+        if args.operation in EXPORTS:
+            if not args.out:
+                raise ValueError("Choose a new output folder with --out")
+            write_new(result, args.out)
+            result = {"ok": True, "files": sorted(result)}
+        elif args.out:
+            raise ValueError("Only exports take --out")
         print(encoded(result).decode(), end="")
         return 0 if result["ok"] else 1
     except (ValueError, TypeError, OSError, RecursionError) as exc:

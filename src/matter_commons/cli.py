@@ -54,8 +54,9 @@ def build_parser() -> argparse.ArgumentParser:
     explore.set_defaults(func=explorer.run)
 
     operation = sub.add_parser("studio", help="Run an offline design operation.")
-    operation.add_argument("operation", choices=sorted(studio.OPERATIONS))
+    operation.add_argument("operation", choices=sorted(studio.OPERATIONS | studio.EXPORTS))
     operation.add_argument("path", help="JSON input file or - for stdin")
+    operation.add_argument("--out", help="New directory for a file export")
     operation.set_defaults(func=studio.run)
 
     return parser

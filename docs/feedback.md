@@ -14,3 +14,11 @@ The proposed 78.9 mm width assumes the same combined error on the next revision.
 For a real record use kind `measured` only with actual readings, instrument, source, uncertainty per reading, unit and the SHA-256 revision returned by `fit.check`. These labels are user declarations. The tool cannot verify the instrument. This check covers width alone.
 
 The Python API is `matter_commons.studio.calculate(operation, **inputs)`. The CLI accepts a JSON object by file or stdin (`-`). Use `{"design": ...}` for fit.check. Exit 0 indicates the requested check passed or a comparison includes a passing candidate, 1 a failed or inconclusive check, 2 invalid input. No design is changed.
+
+## Reopen the prototype
+
+`examples/studio/accepted.json` illustrates a person choosing the correction. Run `matter-commons studio prototype.export examples/studio/accepted.json --out prototype` with a fresh destination. Keep design.json and the editable organizer.scad with both STEP solids, the two-part organizer.3mf and dimensions.json. Change the input and regenerate to keep the files in sync. The side-by-side layout is for inspection. STEP files each use a local origin.
+
+The tray and insert are open-ended channels. Depth, height, wall and layout spacing are illustrative assumptions in mm. Only the width has a tolerance check. A closed mesh establishes neither printability on any particular machine nor physical fit.
+
+On Linux with OpenSCAD and FreeCAD Python modules installed, inspect your own trusted export with `PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 scripts/check_prototype.py prototype`. It checks solid counts and volumes using independent readers. Never run an untrusted CAD script.
