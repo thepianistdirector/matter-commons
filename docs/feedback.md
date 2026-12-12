@@ -47,3 +47,16 @@ Change `view` in a copy to `cost` for quantities and selected totals only, or `r
 Run `matter-commons workbench review.html` on this branch and open the file offline. The five steps replay the wrong suggestion, correction, synthetic readings, estimated redesign and offline quotes above. Use **Nest pieces** to inspect the arrangement. Expand the evidence to see the numbers behind each decision.
 
 Select a shop and view before saving a ZIP. The quantity selector compares totals. Each ZIP retains all three quantities. The page contains the full demonstration, so share only the selected ZIP after checking its contents. This is a guided example with precomputed local results. Custom designs and agent replies use [the local API or CLI](agent.md).
+
+## Rebuild as a recipient
+
+Use a trusted copy of this branch on a clean machine. Unpack a workshop ZIP into a new folder named `received` without running its scripts. From outside that folder, run
+
+```sh
+matter-commons verify-packet received
+matter-commons rebuild-packet received --out rebuilt
+```
+
+The first command checks inventory and hashes. The second regenerates six files from design.json using the locally installed implementation. It compares all six against the verified inventory before writing a separate folder. The received OpenSCAD file is treated as data. If a changed STEP has a matching updated manifest, simple verification may pass while regeneration reports drift and exits 1. A bad invocation exits 2.
+
+The cost and run views exclude the design. The receiver cannot reproduce private pricing or supplier assumptions. This replay checks digital artifacts only, cannot authenticate the original design, and does not count as an independent physical build.

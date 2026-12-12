@@ -91,3 +91,41 @@ def run(args):
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}))
         return 2
+
+
+def rebuild(source, destination):
+    """Regenerate geometry using local code, never evaluating the received scripts."""
+    from .studio import write_new
+
+    root = Path(source)
+    target = Path(destination)
+    if target.resolve().is_relative_to(root.resolve()):
+        raise ValueError("Choose an independent output directory")
+    integrity = verify(root)
+    if not integrity["ok"]:
+        return {**integrity, "stage": "inventory"}
+    manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=_unique)
+    if manifest["view"] != "workshop":
+        raise ValueError("Only workshop packets contain design inputs")
+    data = json.loads((root / "design.json").read_bytes(), object_pairs_hook=_unique)
+    generated = prototype(data)
+    changed = sorted(name for name, digest in hashes(generated).items()
+                     if manifest["sha256"].get(name) != digest)
+    if changed:
+        return {"ok": False, "stage": "regeneration", "changed": changed}
+    write_new(generated, target)
+    return {
+        "ok": True, "revision": manifest["revision"], "matches": sorted(generated),
+        "evidence": "Digital geometry replay only",
+        "not_rebuilt": sorted(set(manifest["sha256"]) - set(generated)),
+    }
+
+
+def run_rebuild(args):
+    try:
+        result = rebuild(args.path, args.out)
+        print(json.dumps(result))
+        return 0 if result["ok"] else 1
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 2

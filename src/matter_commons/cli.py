@@ -74,6 +74,11 @@ def build_parser() -> argparse.ArgumentParser:
     bench.add_argument("path", help="New HTML file")
     bench.set_defaults(func=workbench.run)
 
+    rebuild = sub.add_parser("rebuild-packet", help="Regenerate the six workshop design files locally.")
+    rebuild.add_argument("path", help="Unpacked workshop folder")
+    rebuild.add_argument("--out", required=True, help="Separate, new output directory")
+    rebuild.set_defaults(func=packet.run_rebuild)
+
     return parser
 
 
