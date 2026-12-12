@@ -21,7 +21,7 @@ The Python API is `matter_commons.studio.calculate(operation, **inputs)`. The CL
 
 The tray and insert are open-ended channels. Depth, height, wall and layout spacing are illustrative assumptions in mm. Only the width has a tolerance check. A closed mesh establishes neither printability on any particular machine nor physical fit.
 
-On Linux with OpenSCAD and FreeCAD Python modules installed, inspect your own trusted export with `PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 scripts/check_prototype.py prototype`. It checks solid counts and volumes using independent readers. Never run an untrusted CAD script.
+On Linux with OpenSCAD and FreeCAD Python modules installed, inspect your own trusted export with `PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 scripts/check_prototype.py prototype`. It checks solid counts, dimensions, volumes and the inner span halfway along each channel at mid-height. This single section cannot establish clearance along the entire channel. Never run an untrusted CAD script.
 
 ## What if the requested material is unavailable?
 

@@ -72,3 +72,43 @@ def test_export_cleans_up_reservation_on_error(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         write_new({"part": b"data"}, tmp_path / "output")
     assert not list(tmp_path.iterdir())
+
+
+def test_native_readers_reject_equal_volume_substitutions(tmp_path):
+    import os
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    modules = Path("/usr/lib/freecad/lib")
+    if not (modules / "FreeCAD.so").exists() or not shutil.which("openscad"):
+        pytest.skip("Requires the documented Linux FreeCAD and OpenSCAD installation")
+    data = json.loads((root / "examples/studio/accepted.json").read_bytes())
+    for name, content in prototype(**data).items():
+        (tmp_path / name).write_bytes(content)
+
+    def check():
+        return subprocess.run(
+            ["/usr/bin/python3", root / "scripts/check_prototype.py", tmp_path],
+            env={**os.environ, "PYTHONPATH": str(modules)}, capture_output=True, text=True,
+        )
+
+    baseline = check()
+    assert baseline.returncode == 0, baseline.stderr
+    source = tmp_path / "organizer.scad"
+    original = source.read_text()
+    source.write_text(original.replace("opening = 80;", "opening = 79.25;")
+                      .replace("insert_width = 78.9;", "insert_width = 79.7;"))
+    shifted = check()
+    assert shifted.returncode != 0 and "tray dimension" in shifted.stderr
+
+    # 78.125 * 16.384 == 80 * 16. The envelope and both volumes stay fixed.
+    source.write_text(original.replace(
+        "channel(opening + 2 * wall, tray_length, tray_height);",
+        """difference() {
+    cube([84, 160, 18]);
+    translate([2.9375, -1, 1.616]) cube([78.125, 162, 18]);
+}"""))
+    hollow = check()
+    assert hollow.returncode != 0 and "tray opening" in hollow.stderr

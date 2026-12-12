@@ -93,3 +93,24 @@ def test_feedback_interval_is_independent_of_caller_precision(job):
     with localcontext() as ctx:
         ctx.prec = 2
         assert calculate("fit.reconcile", **job) == expected
+
+
+def test_shared_piece_inputs_match_their_json_values():
+    design = example()
+    design["tray"] = design["insert"] = dict(width="79", tolerance="0", source="Common")
+    widths = ["79.8", "78.9"]
+    result = calculate("design.compare", design=design, widths=widths)
+    serialized = json.loads(json.dumps(design))
+    assert result == calculate("design.compare", design=serialized, widths=widths)
+    first = result["options"][0]
+    assert not first["ok"] and first["gap_mm"] == "-0.8"
+    assert first["design"]["tray"]["width"] == design["tray"]["width"] == "79"
+
+
+def test_tolerance_explains_an_unavailable_revision(job):
+    design = job["design"]
+    design["tray"].update(width="20", tolerance="0.1")
+    design["insert"].update(width="10", tolerance="5")
+    job["observation"].update(revision=revision(design), opening="20", insert="20.5", uncertainty="0")
+    report = calculate("fit.reconcile", **job)
+    assert report["proposal"] is None and report["proposal_blocked"] == "TOLERANCE"

@@ -52,7 +52,9 @@ def reconcile(design, observation):
         width = Decimal(design["insert"]["width"]) + low - Decimal(prediction["gap_mm"])
         if not has_interior(width):
             blocked = "ASM-SECTION"
-        elif width > Decimal(design["insert"]["tolerance"]):
+        elif width <= Decimal(design["insert"]["tolerance"]):
+            blocked = "TOLERANCE"
+        else:
             proposal = resize(design, _fmt(width), "Offset estimate from " + observation["kind"])
     return {
         "ok": prediction["ok"] and verdict == "clear",
