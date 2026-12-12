@@ -1,18 +1,8 @@
 """Portable organizer record primitives."""
 
-import json
-from hashlib import sha256
+from .organizer import _validate, encoded, revision
 
-from .organizer import _validate
-
-
-def encoded(value):
-    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
-
-
-def revision(design):
-    _validate(design)
-    return sha256(encoded(design)).hexdigest()
+__all__ = ["encoded", "label", "resize", "revision"]
 
 
 def resize(design, width, source):

@@ -7,7 +7,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 from matter_commons.api import request
-from matter_commons.organizer import example
+from matter_commons.organizer import drawing, example
 from matter_commons.records import revision
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples/studio"
@@ -36,6 +36,10 @@ async def round_trip():
             result = await session.call_tool(name, arguments={"inputs": inputs})
             assert not result.isError
             assert result.structuredContent == expected
+            if name == "fit.check":
+                report = result.structuredContent["result"]
+                assert report["revision"] == revision(inputs["design"])
+                assert "0.7 mm total gap" in drawing(report)
         design = example()
         design["tray"] = design["insert"] = dict(width="79", tolerance="0", source="Common")
         inputs = {"design": design, "proposal": {
