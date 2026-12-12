@@ -6,7 +6,7 @@ import re
 from copy import deepcopy
 from decimal import Decimal
 
-from .organizer import _mm, review
+from .organizer import _mm, encoded, review
 from .prototype import has_interior
 
 
@@ -76,7 +76,11 @@ def draft(design, material, quantities, offers, choose=None):
             selected = option
     if choose is not None and (not isinstance(choose, str) or choose not in shops):
         raise ValueError("Select a listed shop")
+    # Keep inputs independent of the mutable options, including the human choice.
+    inputs = deepcopy(dict(design=design, material=material, quantities=quantities,
+                           offers=offers, choose=choose)) if selected else None
     return {
+        "selection_inputs": inputs,
         "ok": selected is not None, "status": "draft", "transmission": "disabled",
         "revision": revision(design), "requested_material": material, "currency": "USD",
         "basis": "Offline estimates per two-piece set, excluding freight and tax",
@@ -86,9 +90,14 @@ def draft(design, material, quantities, offers, choose=None):
 
 def documents(result):
     """Only include the chosen scenario. Never send anything."""
+    try:
+        checked = draft(**result["selection_inputs"])
+        if not checked["ok"] or encoded(checked) != encoded(result):
+            raise ValueError("Expected an unchanged, passing choice")
+    except (KeyError, TypeError, RecursionError) as exc:
+        raise ValueError("An explicit, passing choice is required") from exc
+    result = checked
     selected = result["selected"]
-    if not result["ok"] or not selected:
-        raise ValueError("An explicit, passing choice is required")
     output = io.StringIO()
     rows = csv.writer(output, lineterminator="\n")
     rows.writerow(["part", "material", "units_per_set", "drawing", "revision"])

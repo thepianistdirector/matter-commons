@@ -17,7 +17,11 @@ def opening_span(shape):
     box = shape.BoundBox
     y, z = box.Center.y, box.Center.z
     probe = Part.makeLine((box.XMin - 1, y, z), (box.XMax + 1, y, z))
-    hits = sorted(vertex.Point.x for vertex in shape.section(probe).Vertexes)
+    # Adjacent triangles can report the same crossing on a shared edge.
+    hits = []
+    for x in sorted(vertex.Point.x for vertex in shape.section(probe).Vertexes):
+        if not hits or x - hits[-1] > 1e-6:
+            hits.append(x)
     if len(hits) != 4:
         raise ValueError("Expected two walls at the channel section")
     return hits[2] - hits[1]
@@ -46,6 +50,8 @@ def check(directory):
     dimensions = json.loads((directory / "dimensions.json").read_text())
     print("FreeCAD", ".".join(FreeCAD.Version()[:3]))
     design = json.loads((directory / "design.json").read_text())
+    if design.get("unit") != "mm" or dimensions.get("unit") != "mm":
+        raise ValueError("Both design.json and dimensions.json must declare mm")
     parts = dimensions["parts"]
     wall = dimensions["wall"]
     if [p["name"] for p in parts] != ["tray", "insert"] or wall != 2:
