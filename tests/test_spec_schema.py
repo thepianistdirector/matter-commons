@@ -43,3 +43,12 @@ def test_rejections(schema, spec, fault):
         spec["metadata"]["regulated_certification_excluded"] = False
     assert not schema.is_valid(spec)
     assert not validate_spec_data(spec).ok
+
+
+@pytest.mark.parametrize("key,bad", [("max", "unknown"), ("min", None), ("nominal", True)])
+def test_non_numeric_bound_is_invalid_even_with_a_valid_bound(schema, spec, key, bad):
+    check = spec["requirements"][0]["check"]
+    check.update(min=1, nominal=2, max=3)
+    check[key] = bad
+    assert not schema.is_valid(spec)
+    assert not validate_spec_data(spec).ok

@@ -168,7 +168,7 @@ def validate_spec_data(data: Any) -> ValidationResult:
                     metric = check.get("metric")
                     unit = check.get("unit")
                     method = check.get("verification_method")
-                    has_bound = any(_is_number(check.get(k)) for k in ("nominal", "min", "max"))
+                    bounds = [check[k] for k in ("nominal", "min", "max") if k in check]
                     if (
                         not isinstance(metric, str)
                         or not metric.strip()
@@ -176,7 +176,8 @@ def validate_spec_data(data: Any) -> ValidationResult:
                         or not unit.strip()
                         or not isinstance(method, str)
                         or method not in VALID_VERIFICATION_METHODS
-                        or not has_bound
+                        or not bounds
+                        or not all(_is_number(value) for value in bounds)
                     ):
                         errors.append(
                             ValidationIssue(

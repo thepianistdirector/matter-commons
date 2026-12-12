@@ -45,3 +45,12 @@ def test_no_decisions_and_multiline_input(tmp_path, capsys):
     path.write_text(json.dumps(obj))
     assert main(args + ["--json"]) == 0
     assert json.loads(capsys.readouterr().out) == []
+
+
+def test_invalid_utf8_is_reported_as_a_read_error(tmp_path, capsys):
+    path = tmp_path / "invalid.json"
+    path.write_bytes(b"\xff")
+    assert main(["validate-spec", str(path)]) == 1
+    assert "SPEC_READ_ERROR" in capsys.readouterr().out
+    assert main(["validate-spec", str(path), "--unresolved", "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["errors"][0]["code"] == "SPEC_READ_ERROR"
